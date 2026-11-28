@@ -14,7 +14,8 @@ Many dog owners in Uzbekistan can't easily reach a vet, and many illnesses are o
 
 - **Symptoms.** The owner picks a complaint, such as "Itching, skin, ears" or "Pale gums, bleeding, bruises". The app asks a few questions and ranks the most likely causes. For each cause it shows *why it thinks so*, *what the vet will check* and *what the owner can safely do now*.
 - **Just checking.** A 5–10 minute monthly home check-up, plus seasonal items: ticks, fleas, grass seeds, heat and cold.
-- **Profile.** Reminders for vaccines and parasite treatments, tips by breed type, an "ate something?" dose-per-weight checker, and a one-page summary to show the vet.
+- **Ate something?** A dose-per-weight checker for chocolate, grapes, xylitol, onion, human painkillers and other common poisons.
+- **Profile.** Reminders for vaccines and parasite treatments, tips by breed type, and a one-page summary for the vet that automatically collects the latest results of every module.
 
 ## How it works
 

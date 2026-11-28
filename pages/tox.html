@@ -1,0 +1,78 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ate something?</title>
+<link rel="stylesheet" href="../css/theme.css">
+<style>
+#pp{max-width:420px;margin:0 auto;color:var(--text-primary);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#pp *{box-sizing:border-box}
+#pp .hd{display:none;display:flex;justify-content:space-between;align-items:center;padding:10px 4px;border-bottom:1px solid var(--border);margin-bottom:10px;font-weight:700}
+#pp .hd small{font-weight:400;color:var(--text-muted)}
+#pp .tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:12px}
+#pp .tabs button{font:inherit;font-size:13.5px;padding:9px 4px;border-radius:10px;border:1.5px solid var(--border);background:transparent;color:var(--text-primary);cursor:pointer}
+#pp .tabs button.on{border-color:var(--text-accent);color:var(--text-accent);font-weight:650}
+#pp h1{font-size:20px;margin:2px 0 6px}
+#pp .mute{color:var(--text-secondary)}#pp .small{font-size:12px;color:var(--text-muted)}
+#pp label{display:block;font-size:13px;color:var(--text-secondary);margin-top:10px}
+#pp input,#pp select,#pp textarea{width:100%;font:inherit;padding:9px 10px;border-radius:10px;border:1.5px solid var(--border);background:var(--surface-1);color:var(--text-primary);margin-top:3px}
+#pp textarea{min-height:64px;resize:vertical}
+#pp .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#pp .box{background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-top:10px;font-size:14px}
+#pp .box b{display:block;margin-bottom:3px}
+#pp .rem{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-top:1px solid var(--border)}#pp .rem:first-of-type{border-top:0}
+#pp .st{font-size:12px;font-weight:650;white-space:nowrap}
+#pp .bad{color:var(--text-danger)}#pp .warn{color:var(--text-warning)}#pp .good{color:var(--text-success)}#pp .gray{color:var(--text-muted)}
+#pp .tip{border-left:3px solid var(--text-accent);padding-left:8px;margin:6px 0}
+#pp .btn{display:block;width:100%;font:inherit;font-weight:650;padding:12px;border-radius:12px;cursor:pointer;text-align:center;margin-top:12px;border:1.5px solid var(--text-accent);background:var(--text-accent);color:var(--surface-1)}
+#pp .res{border-radius:12px;padding:12px;margin-top:12px;border:1px solid var(--border);border-left-width:6px;background:var(--surface-1)}
+#pp .res b{display:block;font-size:17px;margin-bottom:4px}
+#pp .sum{white-space:pre-wrap;font-size:13.5px}
+#pp .disc{font-size:12px;color:var(--text-muted);margin-top:16px;border-top:1px solid var(--border);padding-top:8px}
+</style></head>
+<body class="page"><div id="pp"><div id="pv"></div></div>
+<script src="../js/common.js"></script>
+<script>
+// "Ate something?" page. Toxic foods and dose thresholds: data/toxins.json.
+// The dog's weight is shared with the Profile page.
+const TXT={
+ ru:{toxTitle:'Собака что-то съела?',toxIntro:'Укажите, что и сколько. Приложение оценит, опасна ли доза для собаки такого веса.',what:'Что съела',dogKg:'Вес собаки, кг',
+  grams:'Сколько, граммов',pieces:'Сколько ягод',tablets:'Сколько таблеток',mgTab:'Миллиграммов в одной таблетке',bar:'Плитка шоколада обычно весит 90–100 г.',check:'Оценить',
+  toxDisc:'Пороги примерные, по ветеринарным справочникам, и ещё не проверены ветеринаром. Не вызывайте рвоту сами без указания врача. При любых сомнениях звоните ветеринару.',
+  levels:{emergency:'ЭКСТРЕННО: везите к врачу сейчас',urgent:'СРОЧНО: звоните врачу прямо сейчас',call:'Позвоните врачу за советом',low:'Скорее всего неопасно'},
+  err:'Укажите вес собаки и количество.',units:{grams:' г',pieces:' шт.',tablets:' таб.'}},
+ en:{toxTitle:'Did the dog eat something?',toxIntro:'Enter what and how much. The app estimates whether the dose is dangerous for a dog of this weight.',what:'What it ate',dogKg:"Dog's weight, kg",
+  grams:'How much, grams',pieces:'How many grapes',tablets:'How many tablets',mgTab:'Milligrams per tablet',bar:'A chocolate bar usually weighs 90–100 g.',check:'Check',
+  toxDisc:"Thresholds are approximate estimates from veterinary references and are not yet checked by a vet. Don't induce vomiting yourself without a vet's instruction. If in doubt, call a vet.",
+  levels:{emergency:'EMERGENCY: take the dog to a vet now',urgent:'URGENT: call a vet right now',call:'Call a vet for advice',low:'Most likely not dangerous'},
+  err:"Enter the dog's weight and the amount.",units:{grams:' g',pieces:' pcs',tablets:' tab.'}}};
+const t=TXT[LANG];
+const LVCOL={emergency:'var(--text-danger)',urgent:'var(--text-warning)',call:'var(--text-accent)',low:'var(--text-success)'};
+const V=document.getElementById('pv');let TOX=null;
+function prof(){try{return JSON.parse(localStorage.getItem('ct_prof'))||{}}catch(e){return {}}}
+function setKg(v){const p=prof();p.kg=v;try{localStorage.setItem('ct_prof',JSON.stringify(p))}catch(e){}}
+const byId=(arr,id)=>arr.find(x=>x.id===id)||arr[0];
+let tf={food:'choc_dark',amt:'',mg:''};
+function tox(){const f=byId(TOX,tf.food);
+ const amt=f.amount==='none'?'<div></div>':`<label>${t[f.amount]}<input data-tf="amt" type="number" min="0"${f.amount==='tablets'?' step="0.5"':''} value="${esc(tf.amt)}"></label>`;
+ V.innerHTML=`<h1>${t.toxTitle}</h1><div class="mute">${t.toxIntro}</div>
+<label>${t.what}<select data-tf="food">${TOX.map(x=>`<option value="${x.id}"${tf.food===x.id?' selected':''}>${esc(x.name)}</option>`).join('')}</select></label>
+<div class="two"><label>${t.dogKg}<input data-kg type="number" min="0.5" step="0.1" value="${esc(prof().kg||'')}"></label>${amt}</div>
+${f.amount==='tablets'?`<label>${t.mgTab}<input data-tf="mg" type="number" min="0" value="${esc(tf.mg||f.mg_per_tablet_default)}"></label>`:''}
+<div class="small" style="margin-top:6px">${t.bar}</div>
+<button class="btn" data-a="calc">${t.check}</button><div id="tres"></div>
+<div class="disc">${t.toxDisc}</div>`}
+// Dose = amount × mg per unit ÷ weight (or grams ÷ weight). The level is the last threshold in data/toxins.json whose "from" is not above the dose.
+function calc(){const f=byId(TOX,tf.food);const kg=parseFloat(prof().kg);const a=parseFloat(tf.amt);let d=0,dose='';
+ if(f.dose!=='none'&&!(kg>0&&a>=0&&tf.amt!==''))return {err:t.err};
+ if(f.dose==='mg_per_kg'){const mg=f.amount==='tablets'?parseFloat(tf.mg||f.mg_per_tablet_default):f.mg_per_unit;d=a*mg/kg;dose=`≈ ${d.toFixed(f.amount==='tablets'?0:1)} ${f.dose_label}`}
+ else if(f.dose==='g_per_kg'){d=a/kg;dose=`≈ ${d.toFixed(1)} ${f.dose_label}`}
+ let L=f.levels[0];for(const l of f.levels)if(d>=l.from)L=l;
+ return {lv:L.level,head:t.levels[L.level],msg:L.message,dose,food:f.name,amt:f.amount==='none'?'':tf.amt+t.units[f.amount]}}
+function showRes(r){const el=document.getElementById('tres');if(r.err){el.innerHTML=`<div class="box warn">${r.err}</div>`;return}
+ const c=LVCOL[r.lv];el.innerHTML=`<div class="res" style="border-left-color:${c}"><b style="color:${c}">${r.head}</b>${r.dose?`<div class="small">${esc(r.dose)}</div>`:''}<div style="margin-top:6px">${esc(r.msg)}</div></div>${savedNote()}`}
+V.addEventListener('input',e=>{const el=e.target;if('kg' in el.dataset)setKg(el.value);
+ if(el.dataset.tf){tf[el.dataset.tf]=el.value;if(el.dataset.tf==='food'){tf.amt='';tf.mg='';tox()}}});
+V.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;
+ if(el.dataset.a==='calc'){const r=calc();if(!r.err)saveResult('tox',r);showRes(r)}});
+window.addEventListener('message',e=>{if(e.data&&e.data.refresh&&TOX){const i=V.querySelector('[data-kg]');if(i&&document.activeElement!==i)i.value=prof().kg||''}});
+loadData('toxins').then(x=>{TOX=x.substances;tox()}).catch(e=>showLoadError(V,e));
+</script></body></html>

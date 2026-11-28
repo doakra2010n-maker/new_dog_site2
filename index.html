@@ -18,8 +18,8 @@ iframe,.pane{position:absolute;inset:0;width:100%;height:100%;border:0;display:n
 .card{background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:10px 14px;margin-top:10px}
 .lang{display:flex;gap:4px;flex-shrink:0}.lang button{font:inherit;font-size:13px;padding:5px 12px;border-radius:999px;border:1px solid var(--border);background:var(--surface-1);color:var(--text-primary)}
 .lang button.sel{border-color:var(--text-accent);color:var(--text-accent);font-weight:650}
-nav{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--border);background:var(--surface-1);padding-bottom:env(safe-area-inset-bottom)}
-nav button{font:inherit;font-size:11.5px;padding:8px 2px 9px;border:0;background:none;color:var(--text-muted);cursor:pointer}
+nav{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--border);background:var(--surface-1);padding-bottom:env(safe-area-inset-bottom)}
+nav button{font:inherit;font-size:11px;line-height:1.2;padding:8px 2px 9px;border:0;background:none;color:var(--text-muted);cursor:pointer}
 nav button i{display:block;font-style:normal;font-size:20px;line-height:1.2}
 nav button.sel{color:var(--text-accent);font-weight:650}
 .brand{display:flex;align-items:center;gap:10px}.logo{width:44px;height:44px;border-radius:50%;object-fit:cover;background:#fff;border:1px solid var(--border)}
@@ -35,7 +35,7 @@ nav button.sel{color:var(--text-accent);font-weight:650}
  <div class="card"><b>Что внутри</b><ul>
  <li><b>Симптомы:</b> владелец выбирает, что беспокоит. Программа задаёт несколько вопросов и показывает самые вероятные причины, почему она так думает, что проверит врач и что можно сделать дома.</li>
  <li><b>Проверить:</b> домашний осмотр раз в месяц плюс сезонные пункты (клещи, блохи, жара, холод).</li>
- <li><b>Профиль:</b> напоминания о прививках и обработках, проверка «Съела что-то?» с расчётом дозы на вес, сводка для врача.</li></ul></div>
+ <li><b>Съел что-то?:</b> оценка опасности съеденного с расчётом дозы на вес собаки.</li><li><b>Профиль:</b> напоминания о прививках и обработках и сводка для врача, куда сами попадают результаты всех модулей.</li></ul></div>
  <div class="card"><b>Как это работает</b><p>Байесовская модель: у каждой причины есть начальная вероятность, и каждый ответ её пересчитывает. Следующим идёт вопрос, который лучше всего разделяет оставшиеся причины. Опасные признаки проверяются отдельными правилами, и они важнее подсчёта.</p></div>
  <div class="card"><b>Честно об ограничениях</b><ul>
  <li>Это прототип. Он не заменяет ветеринара и не ставит диагноз.</li>
@@ -50,7 +50,7 @@ nav button.sel{color:var(--text-accent);font-weight:650}
  <div class="card"><b>What's inside</b><ul>
  <li><b>Symptoms:</b> the owner picks a complaint. The app asks a few questions, then shows the most likely causes, why it thinks so, what a vet will check, and what to do at home.</li>
  <li><b>Check:</b> a monthly home check-up plus seasonal items (ticks, fleas, heat, cold).</li>
- <li><b>Profile:</b> vaccine and parasite reminders, an "ate something" dose-per-weight checker, and a summary for the vet.</li></ul></div>
+ <li><b>Ate something?:</b> checks how dangerous the eaten food or medicine is, using a dose-per-weight calculation.</li><li><b>Profile:</b> vaccine and parasite reminders, and a summary for the vet that collects the results of all modules automatically.</li></ul></div>
  <div class="card"><b>How it works</b><p>A Bayesian model. Each cause starts with a prior probability, and every answer updates it. The next question is the one that best separates the remaining causes. Separate red-flag rules catch danger signs and override the ranking.</p></div>
  <div class="card"><b>Honest limits</b><ul>
  <li>This is a prototype. It is not a diagnosis and does not replace a vet.</li>
@@ -61,19 +61,21 @@ nav button.sel{color:var(--text-accent);font-weight:650}
  </div>
 </div>
 </main>
-<nav id="nav"><button data-p="sym"><i>🩺</i><span data-i="sym"></span></button><button data-p="chk"><i>✅</i><span data-i="chk"></span></button><button data-p="prof"><i>🐶</i><span data-i="prof"></span></button><button data-p="about"><i>ℹ️</i><span data-i="about"></span></button></nav>
+<nav id="nav"><button data-p="sym"><i>🩺</i><span data-i="sym"></span></button><button data-p="tox"><i>🍫</i><span data-i="tox"></span></button><button data-p="chk"><i>✅</i><span data-i="chk"></span></button><button data-p="prof"><i>🐶</i><span data-i="prof"></span></button><button data-p="about"><i>ℹ️</i><span data-i="about"></span></button></nav>
 </div>
 <script>
 // App shell: header, language switch and bottom tabs.
 // Each tab is a separate page in pages/. The language is passed as ?lang=en or ?lang=ru.
-const PAGES={sym:'pages/symptoms.html',chk:'pages/check.html',prof:'pages/profile.html'};
-const I={ru:{sub:'Помощник для владельцев собак · демо',sym:'Симптомы',chk:'Проверить',prof:'Профиль',about:'О проекте'},
-         en:{sub:'A helper for dog owners · demo',sym:'Symptoms',chk:'Check',prof:'Profile',about:'About'}};
-const main=document.getElementById('main');let F={},cur='sym',lang='en';
+const PAGES={sym:'pages/symptoms.html',tox:'pages/tox.html',chk:'pages/check.html',prof:'pages/profile.html'};
+const I={ru:{sub:'Помощник для владельцев собак · демо',sym:'Симптомы',tox:'Съел что-то?',chk:'Проверить',prof:'Профиль',about:'О проекте'},
+         en:{sub:'A helper for dog owners · demo',sym:'Symptoms',tox:'Ate something?',chk:'Check',prof:'Profile',about:'About'}};
+const main=document.getElementById('main');let F={},cur='sym',lang='en',openVet=false;
 try{const l=localStorage.getItem('ct_lang');if(l==='ru'||l==='en')lang=l}catch(e){}
 function show(p){cur=p;for(const el of main.children)el.classList.remove('on');
  if(p==='about'){document.getElementById('about').classList.add('on')}
- else{if(!F[p]){const f=document.createElement('iframe');f.title=p;f.setAttribute('allow','clipboard-write');f.src=PAGES[p]+'?lang='+lang;main.appendChild(f);F[p]=f}F[p].classList.add('on')}
+ else{if(!F[p]){const f=document.createElement('iframe');f.title=p;f.setAttribute('allow','clipboard-write');f.src=PAGES[p]+'?lang='+lang+(p==='prof'&&openVet?'#vet':'');main.appendChild(f);F[p]=f}
+  else{try{F[p].contentWindow.postMessage(openVet&&p==='prof'?{tab:'vet'}:{refresh:true},'*')}catch(e){}}F[p].classList.add('on')}
+ openVet=false;
  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('sel',b.dataset.p===p))}
 function setLang(l){lang=l;try{localStorage.setItem('ct_lang',l)}catch(e){}
  document.documentElement.lang=l;for(const k in F)F[k].remove();F={};
@@ -83,5 +85,7 @@ function setLang(l){lang=l;try{localStorage.setItem('ct_lang',l)}catch(e){}
  show(cur)}
 document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.p)});
 document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.l!==lang)setLang(b.dataset.l)});
+// A page asks to open Profile → For the vet (the "Summary saved" button).
+window.addEventListener('message',e=>{if(e.data&&e.data.go==='vet'){openVet=true;show('prof')}});
 setLang(lang);
 </script></body></html>

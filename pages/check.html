@@ -38,13 +38,13 @@ const TXT={
   title:'Просто проверить',intro:'Короткий осмотр дома, 5–10 минут. Помогает заметить болезнь раньше, чем она изменит поведение собаки. Делайте раз в месяц, а сезонное — после прогулок.',
   of:'из',season:'Сейчас сезон',monthly:'Каждый месяц',done:'Готово',disc:'Сезоны указаны предварительно; их нужно уточнить у ветеринаров Ташкента. Это не диагноз.',
   sum:'Итог проверки',nOk:'норма',nBad:'находки',nNa:'не проверено',todo:'Что делать',allOk:'Ничего тревожного не найдено. Следующая полная проверка через месяц.',
-  diary:'📒 Дневник',diaryTxt:'В приложении итог сохранится с датой. Через несколько месяцев видно, что изменилось: вес, шишки, цвет дёсен. Этот дневник можно показать врачу.',
+  diary:'📒 Дневник',diaryTxt:'Скоро здесь будет история всех проверок с датами: через несколько месяцев будет видно, что изменилось (вес, шишки, цвет дёсен).',
   back:'Назад к списку',proto:'Учебный прототип. Не заменяет ветеринара.'},
  en:{months:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],ok:'Normal',bad:'Found something',na:"Couldn't check",
   title:'Just checking',intro:"A short home check-up, 5–10 minutes. It helps notice illness before it changes the dog's behavior. Do it once a month, and the seasonal items after walks.",
   of:'of',season:'In season now',monthly:'Every month',done:'Done',disc:'Seasons are preliminary and need to be confirmed with Tashkent vets. This is not a diagnosis.',
   sum:'Check-up summary',nOk:'normal',nBad:'findings',nNa:'not checked',todo:'What to do',allOk:'Nothing worrying found. Next full check in a month.',
-  diary:'📒 Diary',diaryTxt:'In the app, the summary will be saved with the date. After a few months you can see what changed: weight, lumps, gum color. You can show this diary to the vet.',
+  diary:'📒 Diary',diaryTxt:'Coming soon: a history of all check-ups with dates, so after a few months you can see what changed (weight, lumps, gum color).',
   back:'Back to the list',proto:'Educational prototype. Does not replace a vet.'}};
 const t=TXT[LANG],MN=t.months;
 const V=document.getElementById('cv');let month=new Date().getMonth()+1;const st={};let ITEMS=[];
@@ -61,8 +61,10 @@ ${se.length?`<div class="sec">${t.season} (${MN[month-1]})</div>${se.map(card).j
 <button class="btn" data-a="done">${t.done}</button>
 <div class="disc">${t.disc}</div>`}
 function done(){const L=list();const bad=L.filter(x=>st[x.id]==='bad'),ok=L.filter(x=>st[x.id]==='ok'),na=L.filter(x=>!st[x.id]||st[x.id]==='na');
+ saveResult('check',{findings:bad.map(x=>x.title),ok:ok.length,notChecked:na.length});
  V.innerHTML=`<h1>${t.sum}</h1><div class="sum"><div><b style="color:var(--text-success)">${ok.length}</b>${t.nOk}</div><div><b style="color:var(--text-warning)">${bad.length}</b>${t.nBad}</div><div><b style="color:var(--text-muted)">${na.length}</b>${t.nNa}</div></div>
 ${bad.length?`<div class="sec">${t.todo}</div>${bad.map(x=>`<div class="it"><b>${x.icon} ${esc(x.title)}</b><div class="adv">${esc(x.if_found)}</div></div>`).join('')}`:`<div class="it" style="margin-top:12px">${t.allOk}</div>`}
+${savedNote()}
 <div class="it"><b>${t.diary}</b><div class="small">${t.diaryTxt}</div></div>
 <button class="btn sec2" data-a="back">${t.back}</button>
 <div class="disc">${t.proto}</div>`}

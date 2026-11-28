@@ -135,7 +135,14 @@ function detail(x){const m=mod();const inf=m.info[x.id]||m.def||{confirm:'',home
   return `<div class="det">${w.length?`<u>${t.why}</u><ul class="why">${w.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`:''}
 <p><u>${t.vetChecks}</u> ${esc(inf.confirm)}</p><p><u>${t.doNow}</u> ${esc(inf.home)}</p></div>`}
 let last=null;
-function result(u,head,fl,rk){last={u,head,fl,rk};drawResult(0)}
+function answerList(){const M=mod().E.M;const out=[`${t.howOld} ${t.ages[st.answers.age_class]}`];
+  for(const f of st.order){const F=M.features[f];const o=st.answers[f];
+    const lab=o==='skip'?t.dk:F.kind==='binary'?(o==='yes'?t.yes:t.no):(F.options[o]||o);out.push(`${F.text} — ${lab}`)}
+  return out}
+// Save the result so it appears in Profile → For the vet.
+function result(u,head,fl,rk){last={u,head,fl,rk};
+  saveResult('symptoms',{module:t[st.mod],urgency:u,headline:head,top:rk.list.map(x=>({name:x.name,pct:Math.round(100*x.w)})),flags:fl.map(f=>f.message),answers:answerList()});
+  drawResult(0)}
 function drawResult(open){const {u,head,fl,rk}=last;const m=mod();
   const R=`<div class="box" style="margin-top:0"><b>${t.likely}</b><div class="small">${t.likelySub}</div>
 ${rk.list.length?rk.list.map((x,i)=>`<div class="rk" data-a="exp" data-i="${i}"><div class="row"><span>${esc(x.name)}</span><span>${Math.round(100*x.w)}%</span></div><div class="pb"><i style="width:${Math.round(100*x.w)}%"></i></div>${i===open?detail(x):''}</div>`).join('')
@@ -147,7 +154,7 @@ const W=`<div class="scale" style="margin-top:12px">${['emergency','urgent','che
 <div class="banner" style="color:${COL[u]};border-left-color:${COL[u]}">${esc(head)}</div>
 ${fl.length?`<div class="box"><b>${t.important}</b>${fl.map(f=>`<div class="flag${f.level==='note'?' n':''}">${esc(f.message)}</div>`).join('')}</div>`:''}<div style="height:12px"></div>`;
 const hot=u==='emergency'||u==='urgent';
-V.innerHTML=`<div class="top"><button class="back" data-a="back">‹</button><h2>${t.result}</h2></div>${hot?W+R:R+W}
+V.innerHTML=`<div class="top"><button class="back" data-a="back">‹</button><h2>${t.result}</h2></div>${hot?W+R:R+W}${savedNote()}
 <button class="btn" data-a="clinics">${hot?t.findClinicNow:t.findClinic}</button>
 <button class="btn sec" data-a="home">${t.restart}</button><div class="disc">${t.proto}</div>`}
 function clinics(){V.innerHTML=`<div class="top"><button class="back" data-a="home">‹</button><h2>${t.clinics}</h2></div>
