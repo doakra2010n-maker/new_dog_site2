@@ -1,0 +1,288 @@
+{
+ "how_to_edit": {
+  "ru": "months — в какие месяцы показывать пункт (1 = январь). null — каждый месяц. Сезоны предварительные, их нужно уточнить у ветеринаров.",
+  "en": "months: which months to show the item (1 = January). null means every month. Seasons are preliminary and must be confirmed by vets."
+ },
+ "items": [
+  {
+   "id": "ticks",
+   "icon": "🕷",
+   "title": {
+    "ru": "Клещи после прогулки",
+    "en": "Ticks after walks"
+   },
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "how_to_check": {
+    "ru": "Прощупайте голову, уши, шею, подмышки, пах и между пальцами. Клещ похож на твёрдую бородавку.",
+    "en": "Feel the head, ears, neck, armpits, groin and between the toes. A tick feels like a hard wart."
+   },
+   "if_found": {
+    "ru": "Удалите клеща клещедёром или пинцетом, выкручивая; не мажьте маслом. Клещи переносят пироплазмоз, поэтому 3 недели каждый день смотрите дёсны и цвет мочи. Вялость, жар, тёмная моча или бледные дёсны — к врачу в тот же день.",
+    "en": "Remove the tick with a tick twister or tweezers by twisting; don't cover it with oil. Ticks carry babesiosis, so check the gums and urine color every day for 3 weeks. Lethargy, fever, dark urine or pale gums: see a vet the same day."
+   }
+  },
+  {
+   "id": "fleas",
+   "icon": "🐜",
+   "title": {
+    "ru": "Блохи",
+    "en": "Fleas"
+   },
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "how_to_check": {
+    "ru": "Расчешите шерсть у хвоста над белой салфеткой. Чёрные крупинки на мокрой бумаге краснеют.",
+    "en": "Comb the fur near the tail over a white tissue. Black specks turn red on wet paper."
+   },
+   "if_found": {
+    "ru": "Обработайте всех животных в доме средством, которое подобрал врач, и постирайте лежанку. Если сильный зуд, откройте модуль «Зуд, кожа, уши».",
+    "en": "Treat all pets at home with a product your vet chose and wash the bedding. If itching is strong, open the “Itching, skin, ears” module."
+   }
+  },
+  {
+   "id": "awns",
+   "icon": "🌾",
+   "title": {
+    "ru": "Ости травы",
+    "en": "Grass seeds"
+   },
+   "months": [
+    5,
+    6,
+    7,
+    8
+   ],
+   "how_to_check": {
+    "ru": "После прогулки по траве проверьте между пальцами, уши и нос.",
+    "en": "After walks in grass, check between the toes, the ears and the nose."
+   },
+   "if_found": {
+    "ru": "Ость, которую видно целиком, можно аккуратно убрать. Если она ушла в кожу или собака трясёт головой или чихает после травы, не трогайте сами — к врачу сегодня или завтра.",
+    "en": "A grass seed you can see completely can be gently removed. If it has gone into the skin, or the dog shakes its head or sneezes after grass, don't touch it: see a vet today or tomorrow."
+   }
+  },
+  {
+   "id": "heat",
+   "icon": "☀️",
+   "title": {
+    "ru": "Жара",
+    "en": "Heat"
+   },
+   "months": [
+    6,
+    7,
+    8
+   ],
+   "how_to_check": {
+    "ru": "Приложите ладонь к асфальту на 7 секунд: если руке горячо, лапам тоже. Гуляйте рано утром и вечером, берите воду.",
+    "en": "Put your palm on the asphalt for 7 seconds: if it's too hot for your hand, it's too hot for paws. Walk early in the morning and in the evening, and take water."
+   },
+   "if_found": {
+    "ru": "Тяжёлое дыхание, шатается, ярко-красные дёсны после жары — экстренно. Охлаждайте прохладной (не ледяной) водой и сразу везите к врачу.",
+    "en": "Heavy breathing, wobbling, bright red gums after heat: emergency. Cool with cool (not ice-cold) water and drive to a vet immediately."
+   }
+  },
+  {
+   "id": "mosq",
+   "icon": "🦟",
+   "title": {
+    "ru": "Комары",
+    "en": "Mosquitoes"
+   },
+   "months": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "how_to_check": {
+    "ru": "Комары переносят дирофиляриоз (сердечного червя). Узнайте у врача, нужна ли профилактика.",
+    "en": "Mosquitoes carry heartworm (dirofilariasis). Ask your vet whether prevention is needed."
+   },
+   "if_found": {
+    "ru": "Если профилактики нет, обсудите её с врачом на ближайшем визите.",
+    "en": "If there is no prevention, discuss it with the vet at the next visit."
+   }
+  },
+  {
+   "id": "cold",
+   "icon": "❄️",
+   "title": {
+    "ru": "Холод и лапы",
+    "en": "Cold and paws"
+   },
+   "months": [
+    12,
+    1,
+    2
+   ],
+   "how_to_check": {
+    "ru": "После прогулки вытрите лапы: соль и реагенты раздражают подушечки. Проверьте трещины.",
+    "en": "Wipe the paws after walks: salt and de-icing chemicals irritate the pads. Check for cracks."
+   },
+   "if_found": {
+    "ru": "Промойте трещины тёплой водой и высушите. Если кровоточат или не заживают неделю — покажите врачу.",
+    "en": "Rinse cracks with warm water and dry them. If they bleed or don't heal within a week, show the vet."
+   }
+  },
+  {
+   "id": "feast",
+   "icon": "🍫",
+   "title": {
+    "ru": "Праздничный стол",
+    "en": "Holiday table"
+   },
+   "months": [
+    12,
+    1,
+    3
+   ],
+   "how_to_check": {
+    "ru": "Убедитесь, что собака не достаёт шоколад, виноград, изюм, кости и жвачку с ксилитом.",
+    "en": "Make sure the dog can't reach chocolate, grapes, raisins, bones or xylitol gum."
+   },
+   "if_found": {
+    "ru": "Если собака съела шоколад, виноград, изюм или ксилит, звоните врачу сразу, даже если она выглядит нормально.",
+    "en": "If the dog ate chocolate, grapes, raisins or xylitol, call a vet right away, even if it looks fine."
+   }
+  },
+  {
+   "id": "gums",
+   "icon": "👄",
+   "title": {
+    "ru": "Дёсны",
+    "en": "Gums"
+   },
+   "months": null,
+   "how_to_check": {
+    "ru": "Приподнимите губу: норма — розовые и влажные. Нажмите пальцем: цвет возвращается за 2 секунды. Сфотографируйте, чтобы знать «норму» своей собаки.",
+    "en": "Lift the lip: normal gums are pink and moist. Press with a finger: the color returns within 2 seconds. Take a photo so you know your dog's “normal”."
+   },
+   "if_found": {
+    "ru": "Бледные, жёлтые, синеватые или ярко-красные дёсны — откройте модуль «Бледные дёсны, кровь» или звоните врачу сегодня.",
+    "en": "Pale, yellow, bluish or bright red gums: open the “Pale gums, bleeding” module or call a vet today."
+   }
+  },
+  {
+   "id": "ears",
+   "icon": "👂",
+   "title": {
+    "ru": "Уши",
+    "en": "Ears"
+   },
+   "months": null,
+   "how_to_check": {
+    "ru": "Загляните и понюхайте: норма — светло-розовые, без запаха и грязи.",
+    "en": "Look and smell: normal ears are light pink, with no smell or dirt."
+   },
+   "if_found": {
+    "ru": "Запах, тёмные крошки или выделения — откройте модуль «Зуд, кожа, уши». Ничего не капайте до осмотра.",
+    "en": "Smell, dark crumbs or discharge: open the “Itching, skin, ears” module. Don't put any drops in before the exam."
+   }
+  },
+  {
+   "id": "skin",
+   "icon": "✋",
+   "title": {
+    "ru": "Кожа и шишки",
+    "en": "Skin and lumps"
+   },
+   "months": null,
+   "how_to_check": {
+    "ru": "Проведите руками по всему телу. Ищите новые шишки, ранки, лысые пятна, корочки.",
+    "en": "Run your hands over the whole body. Look for new lumps, wounds, bald patches, crusts."
+   },
+   "if_found": {
+    "ru": "Новую шишку измерьте и сфотографируйте. Покажите врачу, если она больше горошины, растёт или держится больше месяца.",
+    "en": "Measure and photograph any new lump. Show a vet if it is bigger than a pea, growing, or lasts more than a month."
+   }
+  },
+  {
+   "id": "eyes",
+   "icon": "👁",
+   "title": {
+    "ru": "Глаза",
+    "en": "Eyes"
+   },
+   "months": null,
+   "how_to_check": {
+    "ru": "Норма — чистые и блестящие, без красноты и гноя.",
+    "en": "Normal: clean and shiny, no redness or pus."
+   },
+   "if_found": {
+    "ru": "Покраснение или гной — к врачу в ближайшие дни. Если глаз внезапно помутнел, болит или собака его не открывает — сегодня.",
+    "en": "Redness or pus: see a vet in the next few days. If an eye suddenly turns cloudy, hurts or the dog won't open it: today."
+   }
+  },
+  {
+   "id": "teeth",
+   "icon": "🦷",
+   "title": {
+    "ru": "Зубы и запах изо рта",
+    "en": "Teeth and breath"
+   },
+   "months": null,
+   "how_to_check": {
+    "ru": "Посмотрите на задние зубы: есть ли жёлтый или коричневый налёт, сильный запах?",
+    "en": "Look at the back teeth: is there yellow or brown tartar, a strong smell?"
+   },
+   "if_found": {
+    "ru": "Налёт и запах — признак болезни дёсен. Обсудите чистку зубов с врачом на плановом визите.",
+    "en": "Tartar and smell are signs of gum disease. Discuss tooth cleaning with the vet at a routine visit."
+   }
+  },
+  {
+   "id": "weight",
+   "icon": "⚖️",
+   "title": {
+    "ru": "Вес",
+    "en": "Weight"
+   },
+   "months": null,
+   "how_to_check": {
+    "ru": "Рёбра должны легко прощупываться, но не торчать. Сверху видна «талия».",
+    "en": "Ribs should be easy to feel but not stick out. From above you can see a “waist”."
+   },
+   "if_found": {
+    "ru": "Если рёбра не прощупываются или торчат, обсудите корм с врачом. Быстрое похудение без причины — к врачу.",
+    "en": "If you can't feel the ribs or they stick out, discuss food with the vet. Rapid weight loss for no reason: see a vet."
+   }
+  },
+  {
+   "id": "paws",
+   "icon": "🐾",
+   "title": {
+    "ru": "Лапы и когти",
+    "en": "Paws and nails"
+   },
+   "months": null,
+   "how_to_check": {
+    "ru": "Когти не стучат по полу, подушечки без трещин, собака не хромает.",
+    "en": "Nails don't click on the floor, pads have no cracks, the dog doesn't limp."
+   },
+   "if_found": {
+    "ru": "Длинные когти подстригите или попросите врача. Хромота дольше 2 дней — к врачу.",
+    "en": "Trim long nails or ask the vet. Limping for more than 2 days: see a vet."
+   }
+  }
+ ]
+}
