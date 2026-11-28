@@ -1,0 +1,126 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Profile</title>
+<link rel="stylesheet" href="../css/theme.css">
+<style>
+#pp{max-width:420px;margin:0 auto;color:var(--text-primary);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#pp *{box-sizing:border-box}
+#pp .hd{display:none;display:flex;justify-content:space-between;align-items:center;padding:10px 4px;border-bottom:1px solid var(--border);margin-bottom:10px;font-weight:700}
+#pp .hd small{font-weight:400;color:var(--text-muted)}
+#pp .tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:12px}
+#pp .tabs button{font:inherit;font-size:13.5px;padding:9px 4px;border-radius:10px;border:1.5px solid var(--border);background:transparent;color:var(--text-primary);cursor:pointer}
+#pp .tabs button.on{border-color:var(--text-accent);color:var(--text-accent);font-weight:650}
+#pp h1{font-size:20px;margin:2px 0 6px}
+#pp .mute{color:var(--text-secondary)}#pp .small{font-size:12px;color:var(--text-muted)}
+#pp label{display:block;font-size:13px;color:var(--text-secondary);margin-top:10px}
+#pp input,#pp select,#pp textarea{width:100%;font:inherit;padding:9px 10px;border-radius:10px;border:1.5px solid var(--border);background:var(--surface-1);color:var(--text-primary);margin-top:3px}
+#pp textarea{min-height:64px;resize:vertical}
+#pp .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#pp .box{background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-top:10px;font-size:14px}
+#pp .box b{display:block;margin-bottom:3px}
+#pp .rem{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-top:1px solid var(--border)}#pp .rem:first-of-type{border-top:0}
+#pp .st{font-size:12px;font-weight:650;white-space:nowrap}
+#pp .bad{color:var(--text-danger)}#pp .warn{color:var(--text-warning)}#pp .good{color:var(--text-success)}#pp .gray{color:var(--text-muted)}
+#pp .tip{border-left:3px solid var(--text-accent);padding-left:8px;margin:6px 0}
+#pp .btn{display:block;width:100%;font:inherit;font-weight:650;padding:12px;border-radius:12px;cursor:pointer;text-align:center;margin-top:12px;border:1.5px solid var(--text-accent);background:var(--text-accent);color:var(--surface-1)}
+#pp .res{border-radius:12px;padding:12px;margin-top:12px;border:1px solid var(--border);border-left-width:6px;background:var(--surface-1)}
+#pp .res b{display:block;font-size:17px;margin-bottom:4px}
+#pp .sum{white-space:pre-wrap;font-size:13.5px}
+#pp .disc{font-size:12px;color:var(--text-muted);margin-top:16px;border-top:1px solid var(--border);padding-top:8px}
+</style></head>
+<body class="page"><div id="pp">
+<div class="tabs"><button data-t="prof" id="tb1"></button><button data-t="tox" id="tb2"></button><button data-t="vet" id="tb3"></button></div><div id="pv"></div></div>
+<script src="../js/common.js"></script>
+<script>
+// Profile, "Ate something?" and summary for the vet.
+// Breeds, ages and reminder intervals: data/profile.json. Toxic foods and dose thresholds: data/toxins.json.
+const TXT={
+ ru:{tabs:['Профиль','Съел что-то?','Для врача'],months:['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'],
+  setDate:'укажите дату',overdue:'просрочено',thisMonth:'в этом месяце',until:'до ',reminders:'Напоминания',remNote:'Интервалы примерные: точный график назначает врач и зависит от препарата.',tips:'Советы',
+  profTitle:'Профиль собаки',profIntro:'Заполните один раз. Приложение будет напоминать о прививках и обработках и подстроит советы под породу.',
+  name:'Кличка',age:'Возраст',kg:'Вес, кг',breed:'Тип породы',local:'Демо. Данные хранятся только на этом устройстве.',
+  toxTitle:'Собака что-то съела?',toxIntro:'Укажите, что и сколько. Приложение оценит, опасна ли доза для собаки такого веса.',what:'Что съела',dogKg:'Вес собаки, кг',
+  grams:'Сколько, граммов',pieces:'Сколько ягод',tablets:'Сколько таблеток',mgTab:'Миллиграммов в одной таблетке',bar:'Плитка шоколада обычно весит 90–100 г.',check:'Оценить',
+  toxDisc:'Пороги примерные, по ветеринарным справочникам, и ещё не проверены ветеринаром. Не вызывайте рвоту сами без указания врача. При любых сомнениях звоните ветеринару.',
+  levels:{emergency:'ЭКСТРЕННО: везите к врачу сейчас',urgent:'СРОЧНО: звоните врачу прямо сейчас',call:'Позвоните врачу за советом',low:'Скорее всего неопасно'},
+  err:'Укажите вес собаки и количество.',units:{grams:' г',pieces:' шт.',tablets:' таб.'},
+  date:'Дата',dog:'Собака',noKg:'вес не указан',kgU:' кг',ate:'Съела',worryL:'Что беспокоит',medsL:'Лекарства и корм',
+  vetTitle:'Сводка для врача',vetIntro:'Одна страница, которую можно показать в клинике или отправить врачу в Telegram.',worry:'Что беспокоит и с какого дня',meds:'Лекарства, корм, что ели необычного',
+  summary:'Сводка',copy:'Скопировать текст',copied:'Скопировано.',copyFail:'Не удалось скопировать: выделите текст вручную.',copyManual:'Выделите текст вручную.',
+  vetNote:'В приложении сюда добавятся результаты «Просто проверить» и ответы из модулей симптомов.'},
+ en:{tabs:['Profile','Ate something?','For the vet'],months:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+  setDate:'enter a date',overdue:'overdue',thisMonth:'this month',until:'until ',reminders:'Reminders',remNote:'Intervals are approximate: the exact schedule is set by the vet and depends on the product.',tips:'Tips',
+  profTitle:'Dog profile',profIntro:'Fill in once. The app will remind you about vaccinations and treatments and adapt tips to the breed.',
+  name:'Name',age:'Age',kg:'Weight, kg',breed:'Breed type',local:'Demo. Data is stored only on this device.',
+  toxTitle:'Did the dog eat something?',toxIntro:'Enter what and how much. The app estimates whether the dose is dangerous for a dog of this weight.',what:'What it ate',dogKg:"Dog's weight, kg",
+  grams:'How much, grams',pieces:'How many grapes',tablets:'How many tablets',mgTab:'Milligrams per tablet',bar:'A chocolate bar usually weighs 90–100 g.',check:'Check',
+  toxDisc:"Thresholds are approximate estimates from veterinary references and are not yet checked by a vet. Don't induce vomiting yourself without a vet's instruction. If in doubt, call a vet.",
+  levels:{emergency:'EMERGENCY: take the dog to a vet now',urgent:'URGENT: call a vet right now',call:'Call a vet for advice',low:'Most likely not dangerous'},
+  err:"Enter the dog's weight and the amount.",units:{grams:' g',pieces:' pcs',tablets:' tab.'},
+  date:'Date',dog:'Dog',noKg:'weight not given',kgU:' kg',ate:'Ate',worryL:'Concern',medsL:'Medicines and food',
+  vetTitle:'Summary for the vet',vetIntro:'One page you can show at the clinic or send to the vet on Telegram.',worry:'What worries you and since when',meds:'Medicines, food, anything unusual eaten',
+  summary:'Summary',copy:'Copy text',copied:'Copied.',copyFail:'Could not copy: select the text manually.',copyManual:'Select the text manually.',
+  vetNote:'In the app, results from “Just checking” and answers from the symptom modules will be added here.'}};
+const t=TXT[LANG],MN=t.months;
+const LVCOL={emergency:'var(--text-danger)',urgent:'var(--text-warning)',call:'var(--text-accent)',low:'var(--text-success)'};
+['tb1','tb2','tb3'].forEach((id,i)=>document.getElementById(id).textContent=t.tabs[i]);
+const V=document.getElementById('pv');let tab='prof';let P=null,TOX=null;
+let S={name:'',age:'adult',kg:'',breed:'mid',vac:'',worm:'',tick:'',worry:'',meds:'',tox:null};
+try{const s=localStorage.getItem('ct_prof');if(s)S=Object.assign(S,JSON.parse(s))}catch(e){}
+const save=()=>{try{localStorage.setItem('ct_prof',JSON.stringify(S))}catch(e){}};
+const byId=(arr,id)=>arr.find(x=>x.id===id)||arr[0];
+function stat(r){const m=S[r.id];if(!m)return {t:r.label,s:t.setDate,c:'gray'};const [y,mo]=m.split('-').map(Number);const d=new Date(y,mo-1+r.months,1);
+ const now=new Date();const diff=(d.getFullYear()-now.getFullYear())*12+d.getMonth()-now.getMonth();const when=MN[d.getMonth()]+' '+d.getFullYear();
+ if(diff<0)return {t:r.label,s:t.overdue+' ('+when+')',c:'bad'};if(diff===0)return {t:r.label,s:t.thisMonth,c:'warn'};return {t:r.label,s:t.until+when,c:'good'}}
+function rems(){return P.reminders.map(stat)}
+function remHTML(){const r=rems();const tips=[...byId(P.breeds,S.breed).tips,...byId(P.ages,S.age).tips];
+ return `<div class="box"><b>${t.reminders}</b>${r.map(x=>`<div class="rem"><span>${esc(x.t)}</span><span class="st ${x.c}">${x.s}</span></div>`).join('')}<div class="small">${t.remNote}</div></div>
+${tips.length?`<div class="box"><b>${t.tips}${S.name?': '+esc(S.name):''}</b>${tips.map(x=>`<div class="tip">${esc(x)}</div>`).join('')}</div>`:''}`}
+function sel(id,arr){return `<select data-f="${id}">${arr.map(x=>`<option value="${x.id}"${S[id]===x.id?' selected':''}>${esc(x.name)}</option>`).join('')}</select>`}
+function month(r){return `<label>${esc(r.field)}<input data-f="${r.id}" type="month" value="${esc(S[r.id])}"></label>`}
+function prof(){const R=P.reminders;V.innerHTML=`<h1>${t.profTitle}</h1><div class="mute">${t.profIntro}</div>
+<label>${t.name}<input data-f="name" value="${esc(S.name)}"></label>
+<div class="two"><label>${t.age}${sel('age',P.ages)}</label><label>${t.kg}<input data-f="kg" type="number" min="0.5" step="0.1" value="${esc(S.kg)}"></label></div>
+<label>${t.breed}${sel('breed',P.breeds)}</label>
+${R.length?month(R[0]):''}<div class="two">${R.slice(1).map(month).join('')}</div>
+<div id="rem">${remHTML()}</div><div class="disc">${t.local}</div>`}
+let tf={food:'choc_dark',amt:'',mg:''};
+function tox(){const f=byId(TOX,tf.food);
+ const amt=f.amount==='none'?'<div></div>':`<label>${t[f.amount]}<input data-tf="amt" type="number" min="0"${f.amount==='tablets'?' step="0.5"':''} value="${esc(tf.amt)}"></label>`;
+ V.innerHTML=`<h1>${t.toxTitle}</h1><div class="mute">${t.toxIntro}</div>
+<label>${t.what}<select data-tf="food">${TOX.map(x=>`<option value="${x.id}"${tf.food===x.id?' selected':''}>${esc(x.name)}</option>`).join('')}</select></label>
+<div class="two"><label>${t.dogKg}<input data-f="kg" type="number" min="0.5" step="0.1" value="${esc(S.kg)}"></label>${amt}</div>
+${f.amount==='tablets'?`<label>${t.mgTab}<input data-tf="mg" type="number" min="0" value="${esc(tf.mg||f.mg_per_tablet_default)}"></label>`:''}
+<div class="small" style="margin-top:6px">${t.bar}</div>
+<button class="btn" data-a="calc">${t.check}</button><div id="tres"></div>
+<div class="disc">${t.toxDisc}</div>`}
+// Dose = amount × mg per unit ÷ weight (or grams ÷ weight). The level is the last threshold in data/toxins.json whose "from" is not above the dose.
+function calc(){const f=byId(TOX,tf.food);const kg=parseFloat(S.kg);const a=parseFloat(tf.amt);let d=0,dose='';
+ if(f.dose!=='none'&&!(kg>0&&a>=0&&tf.amt!==''))return {err:t.err};
+ if(f.dose==='mg_per_kg'){const mg=f.amount==='tablets'?parseFloat(tf.mg||f.mg_per_tablet_default):f.mg_per_unit;d=a*mg/kg;dose=`≈ ${d.toFixed(f.amount==='tablets'?0:1)} ${f.dose_label}`}
+ else if(f.dose==='g_per_kg'){d=a/kg;dose=`≈ ${d.toFixed(1)} ${f.dose_label}`}
+ let L=f.levels[0];for(const l of f.levels)if(d>=l.from)L=l;
+ return {lv:L.level,msg:L.message,dose,food:f.name,amt:f.amount==='none'?'':tf.amt+t.units[f.amount]}}
+function showRes(r){const el=document.getElementById('tres');if(r.err){el.innerHTML=`<div class="box warn">${r.err}</div>`;return}
+ const c=LVCOL[r.lv];el.innerHTML=`<div class="res" style="border-left-color:${c}"><b style="color:${c}">${t.levels[r.lv]}</b>${r.dose?`<div class="small">${esc(r.dose)}</div>`:''}<div style="margin-top:6px">${esc(r.msg)}</div></div>`}
+function summary(){const r=rems();const L=[];const d=new Date();L.push(`${t.date}: ${d.getDate()} ${MN[d.getMonth()]} ${d.getFullYear()}`);
+ L.push(`${t.dog}: ${S.name||'—'}, ${byId(P.ages,S.age).name.toLowerCase()}, ${S.kg?S.kg+t.kgU:t.noKg}`);L.push(`${t.breed}: ${byId(P.breeds,S.breed).name}`);
+ L.push('');r.forEach(x=>L.push(`${x.t}: ${x.s}`));
+ if(S.tox&&S.tox.lv){L.push('');L.push(`${t.ate}: ${S.tox.food}${S.tox.amt?', '+S.tox.amt:''}${S.tox.dose?' ('+S.tox.dose+')':''}`)}
+ if(S.worry){L.push('');L.push(t.worryL+': '+S.worry)}if(S.meds){L.push(t.medsL+': '+S.meds)}return L.join('\n')}
+function vet(){V.innerHTML=`<h1>${t.vetTitle}</h1><div class="mute">${t.vetIntro}</div>
+<label>${t.worry}<textarea data-f="worry">${esc(S.worry)}</textarea></label>
+<label>${t.meds}<textarea data-f="meds">${esc(S.meds)}</textarea></label>
+<div class="box"><b>${t.summary}</b><div class="sum" id="sum">${esc(summary())}</div></div>
+<button class="btn" data-a="copy">${t.copy}</button><div class="small" id="cpy"></div>
+<div class="disc">${t.vetNote}</div>`}
+function draw(){document.querySelectorAll('#pp .tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));if(tab==='prof')prof();else if(tab==='tox')tox();else vet()}
+document.querySelector('#pp .tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b&&P){tab=b.dataset.t;draw()}});
+V.addEventListener('input',e=>{const el=e.target;if(el.dataset.f){S[el.dataset.f]=el.value;save();const r=document.getElementById('rem');if(r)r.innerHTML=remHTML();const s=document.getElementById('sum');if(s)s.textContent=summary()}
+ if(el.dataset.tf){tf[el.dataset.tf]=el.value;if(el.dataset.tf==='food'){tf.amt='';tf.mg='';tox()}}});
+V.addEventListener('change',e=>{const el=e.target;if(el.tagName==='SELECT'&&el.dataset.f){S[el.dataset.f]=el.value;save();const r=document.getElementById('rem');if(r)r.innerHTML=remHTML()}});
+V.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;const cp=document.getElementById('cpy');
+ if(el.dataset.a==='calc'){const r=calc();if(!r.err){S.tox=r;save()}showRes(r)}
+ if(el.dataset.a==='copy'){try{navigator.clipboard.writeText(summary()).then(()=>{cp.textContent=t.copied},()=>{cp.textContent=t.copyFail})}catch(_){cp.textContent=t.copyManual}}});
+Promise.all([loadData('profile'),loadData('toxins')]).then(([p,x])=>{P=p;TOX=x.substances;draw()}).catch(e=>showLoadError(V,e));
+</script></body></html>

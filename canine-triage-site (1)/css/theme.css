@@ -1,0 +1,16 @@
+/* Colours and fonts for the whole app. Change them here to apply a new design everywhere. */
+:root{
+  --text-primary:#1d2421; --text-secondary:#4d5753; --text-muted:#7c8580;
+  --text-accent:#2f6f63;  /* main brand colour: buttons, active tabs */
+  --text-danger:#c0392b;  /* EMERGENCY: keep it red */
+  --text-warning:#b8650a; /* URGENT */
+  --text-success:#2b8a3e; /* normal / fine */
+  --surface-1:#ffffff; --border:#dde3e0; --bg:#f4f7f5;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --text-primary:#e8ecea; --text-secondary:#b7c0bc; --text-muted:#8e9894; --text-accent:#6fc2b0;
+  --text-danger:#ff7b6b; --text-warning:#f0a54a; --text-success:#6fcf7f;
+  --surface-1:#1c2321; --border:#34403c; --bg:#121816}}
+html,body{margin:0;background:var(--bg)}
+.page{padding:8px 14px 28px}

@@ -1,0 +1,73 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Just checking</title>
+<link rel="stylesheet" href="../css/theme.css">
+<style>
+#cc{max-width:420px;margin:0 auto;color:var(--text-primary);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#cc *{box-sizing:border-box}
+#cc .hd{display:none;display:flex;justify-content:space-between;align-items:center;padding:10px 4px;border-bottom:1px solid var(--border);margin-bottom:12px;font-weight:700}
+#cc .hd small{font-weight:400;color:var(--text-muted)}
+#cc h1{font-size:21px;margin:4px 0 6px}#cc h2{font-size:17px;margin:0}
+#cc .mute{color:var(--text-secondary)}#cc .small{font-size:12px;color:var(--text-muted)}
+#cc .months{display:flex;gap:5px;overflow-x:auto;margin:10px 0 4px;padding-bottom:4px}
+#cc .months button{font:inherit;font-size:13px;padding:5px 9px;border-radius:999px;border:1px solid var(--border);background:var(--surface-1);color:var(--text-primary);cursor:pointer;white-space:nowrap}
+#cc .months button.on{border-color:var(--text-accent);color:var(--text-accent);font-weight:650}
+#cc .sec{font-weight:650;margin:14px 0 4px}
+#cc .it{background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-top:8px}
+#cc .it.season{border-left:4px solid var(--text-warning)}
+#cc .it b{display:block}
+#cc .row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:8px}
+#cc .row button{font:inherit;font-size:13px;padding:8px 4px;border-radius:10px;border:1.5px solid var(--border);background:transparent;color:var(--text-primary);cursor:pointer}
+#cc .row button.ok.on{border-color:var(--text-success);color:var(--text-success);font-weight:650}
+#cc .row button.bad.on{border-color:var(--text-warning);color:var(--text-warning);font-weight:650}
+#cc .row button.na.on{border-color:var(--text-muted);color:var(--text-muted);font-weight:650}
+#cc .adv{margin-top:8px;font-size:13.5px;border-left:3px solid var(--text-warning);padding-left:8px}
+#cc .btn{display:block;width:100%;font:inherit;font-weight:650;padding:13px;border-radius:12px;cursor:pointer;text-align:center;margin-top:12px;border:1.5px solid var(--text-accent);background:var(--text-accent);color:var(--surface-1)}
+#cc .btn.sec2{background:transparent;color:var(--text-accent)}
+#cc .prog{height:6px;border-radius:3px;background:var(--border);overflow:hidden;margin-top:8px}#cc .prog i{display:block;height:100%;background:var(--text-accent)}
+#cc .sum{display:flex;gap:8px;margin-top:10px}#cc .sum div{flex:1;background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:10px;text-align:center}
+#cc .sum b{display:block;font-size:22px}
+#cc .disc{font-size:12px;color:var(--text-muted);margin-top:16px;border-top:1px solid var(--border);padding-top:8px}
+</style></head>
+<body class="page"><div id="cc"><div id="cv"></div></div>
+<script src="../js/common.js"></script>
+<script>
+// "Just checking" page. Check-up items and seasons: data/checkup.json.
+const TXT={
+ ru:{months:['Янв','Фев','Мар','Апр','Май','Июн','Июл','Авг','Сен','Окт','Ноя','Дек'],ok:'Норма',bad:'Что-то нашёл',na:'Не смог',
+  title:'Просто проверить',intro:'Короткий осмотр дома, 5–10 минут. Помогает заметить болезнь раньше, чем она изменит поведение собаки. Делайте раз в месяц, а сезонное — после прогулок.',
+  of:'из',season:'Сейчас сезон',monthly:'Каждый месяц',done:'Готово',disc:'Сезоны указаны предварительно; их нужно уточнить у ветеринаров Ташкента. Это не диагноз.',
+  sum:'Итог проверки',nOk:'норма',nBad:'находки',nNa:'не проверено',todo:'Что делать',allOk:'Ничего тревожного не найдено. Следующая полная проверка через месяц.',
+  diary:'📒 Дневник',diaryTxt:'В приложении итог сохранится с датой. Через несколько месяцев видно, что изменилось: вес, шишки, цвет дёсен. Этот дневник можно показать врачу.',
+  back:'Назад к списку',proto:'Учебный прототип. Не заменяет ветеринара.'},
+ en:{months:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],ok:'Normal',bad:'Found something',na:"Couldn't check",
+  title:'Just checking',intro:"A short home check-up, 5–10 minutes. It helps notice illness before it changes the dog's behavior. Do it once a month, and the seasonal items after walks.",
+  of:'of',season:'In season now',monthly:'Every month',done:'Done',disc:'Seasons are preliminary and need to be confirmed with Tashkent vets. This is not a diagnosis.',
+  sum:'Check-up summary',nOk:'normal',nBad:'findings',nNa:'not checked',todo:'What to do',allOk:'Nothing worrying found. Next full check in a month.',
+  diary:'📒 Diary',diaryTxt:'In the app, the summary will be saved with the date. After a few months you can see what changed: weight, lumps, gum color. You can show this diary to the vet.',
+  back:'Back to the list',proto:'Educational prototype. Does not replace a vet.'}};
+const t=TXT[LANG],MN=t.months;
+const V=document.getElementById('cv');let month=new Date().getMonth()+1;const st={};let ITEMS=[];
+const list=()=>ITEMS.filter(x=>!x.months||x.months.includes(month));
+function card(x){const s=st[x.id];const b=(v,c,tx)=>`<button class="${c}${s===v?' on':''}" data-a="set" data-id="${x.id}" data-v="${v}">${tx}</button>`;
+ return `<div class="it${x.months?' season':''}"><b>${x.icon} ${esc(x.title)}</b><div class="small">${esc(x.how_to_check)}</div>
+<div class="row">${b('ok','ok',t.ok)}${b('bad','bad',t.bad)}${b('na','na',t.na)}</div>${s==='bad'?`<div class="adv">${esc(x.if_found)}</div>`:''}</div>`}
+function main(){const L=list();const done=L.filter(x=>st[x.id]).length;const se=L.filter(x=>x.months),al=L.filter(x=>!x.months);
+ V.innerHTML=`<h1>${t.title}</h1><div class="mute">${t.intro}</div>
+<div class="months">${MN.map((n,i)=>`<button data-a="mon" data-v="${i+1}" class="${i+1===month?'on':''}">${n}</button>`).join('')}</div>
+<div class="prog"><i style="width:${Math.round(100*done/L.length)}%"></i></div><div class="small">${done} ${t.of} ${L.length}</div>
+${se.length?`<div class="sec">${t.season} (${MN[month-1]})</div>${se.map(card).join('')}`:''}
+<div class="sec">${t.monthly}</div>${al.map(card).join('')}
+<button class="btn" data-a="done">${t.done}</button>
+<div class="disc">${t.disc}</div>`}
+function done(){const L=list();const bad=L.filter(x=>st[x.id]==='bad'),ok=L.filter(x=>st[x.id]==='ok'),na=L.filter(x=>!st[x.id]||st[x.id]==='na');
+ V.innerHTML=`<h1>${t.sum}</h1><div class="sum"><div><b style="color:var(--text-success)">${ok.length}</b>${t.nOk}</div><div><b style="color:var(--text-warning)">${bad.length}</b>${t.nBad}</div><div><b style="color:var(--text-muted)">${na.length}</b>${t.nNa}</div></div>
+${bad.length?`<div class="sec">${t.todo}</div>${bad.map(x=>`<div class="it"><b>${x.icon} ${esc(x.title)}</b><div class="adv">${esc(x.if_found)}</div></div>`).join('')}`:`<div class="it" style="margin-top:12px">${t.allOk}</div>`}
+<div class="it"><b>${t.diary}</b><div class="small">${t.diaryTxt}</div></div>
+<button class="btn sec2" data-a="back">${t.back}</button>
+<div class="disc">${t.proto}</div>`}
+V.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;const a=el.dataset.a;
+ if(a==='mon'){month=+el.dataset.v;main()}else if(a==='set'){st[el.dataset.id]=st[el.dataset.id]===el.dataset.v?undefined:el.dataset.v;main()}
+ else if(a==='done')done();else if(a==='back')main()});
+loadData('checkup').then(d=>{ITEMS=d.items;main()}).catch(e=>showLoadError(V,e));
+</script></body></html>
