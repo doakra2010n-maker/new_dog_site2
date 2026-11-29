@@ -405,7 +405,32 @@
     "people_itch": 0.12,
     "hairloss_noitch": 0.03,
     "lethargy_gain": 0.04
-   }
+   },
+   "src": {
+    "age_class": "estimate",
+    "danger": "estimate",
+    "itch": "estimate",
+    "location": "estimate",
+    "head_shake": "estimate",
+    "one_ear": "estimate",
+    "sudden_grass": "estimate",
+    "ear_dark": "estimate",
+    "ear_smell": "estimate",
+    "fleas_seen": "estimate",
+    "flea_prev": "estimate",
+    "night_itch": "estimate",
+    "seasonal": "estimate",
+    "gi_signs": "estimate",
+    "moist_patch": "estimate",
+    "round_patches": "estimate",
+    "pustules": "estimate",
+    "people_itch": "estimate",
+    "hairloss_noitch": "estimate",
+    "lethargy_gain": "estimate"
+   },
+   "refs": [
+    "merck_flea"
+   ]
   },
   {
    "id": "atopy",
@@ -456,7 +481,33 @@
     "people_itch": 0.03,
     "hairloss_noitch": 0.03,
     "lethargy_gain": 0.05
-   }
+   },
+   "src": {
+    "age_class": "estimate",
+    "danger": "estimate",
+    "itch": "estimate",
+    "location": "estimate",
+    "head_shake": "estimate",
+    "one_ear": "estimate",
+    "sudden_grass": "estimate",
+    "ear_dark": "estimate",
+    "ear_smell": "estimate",
+    "fleas_seen": "estimate",
+    "flea_prev": "estimate",
+    "night_itch": "estimate",
+    "seasonal": "estimate",
+    "gi_signs": "estimate",
+    "moist_patch": "estimate",
+    "round_patches": "estimate",
+    "pustules": "estimate",
+    "people_itch": "estimate",
+    "hairloss_noitch": "estimate",
+    "lethargy_gain": "estimate"
+   },
+   "refs": [
+    "merck_atopy",
+    "merck_allergy_owner"
+   ]
   },
   {
    "id": "food_allergy",
@@ -507,7 +558,33 @@
     "people_itch": 0.03,
     "hairloss_noitch": 0.03,
     "lethargy_gain": 0.05
-   }
+   },
+   "src": {
+    "age_class": "estimate",
+    "danger": "estimate",
+    "itch": "estimate",
+    "location": "estimate",
+    "head_shake": "estimate",
+    "one_ear": "estimate",
+    "sudden_grass": "estimate",
+    "ear_dark": "estimate",
+    "ear_smell": "estimate",
+    "fleas_seen": "estimate",
+    "flea_prev": "estimate",
+    "night_itch": "estimate",
+    "seasonal": "estimate",
+    "gi_signs": "estimate",
+    "moist_patch": "estimate",
+    "round_patches": "estimate",
+    "pustules": "estimate",
+    "people_itch": "estimate",
+    "hairloss_noitch": "estimate",
+    "lethargy_gain": "estimate"
+   },
+   "refs": [
+    "merck_food",
+    "merck_allergy_owner"
+   ]
   },
   {
    "id": "otitis",
@@ -558,7 +635,33 @@
     "people_itch": 0.03,
     "hairloss_noitch": 0.03,
     "lethargy_gain": 0.08
-   }
+   },
+   "src": {
+    "age_class": "estimate",
+    "danger": "estimate",
+    "itch": "estimate",
+    "location": "estimate",
+    "head_shake": "estimate",
+    "one_ear": "estimate",
+    "sudden_grass": "estimate",
+    "ear_dark": "estimate",
+    "ear_smell": "estimate",
+    "fleas_seen": "estimate",
+    "flea_prev": "estimate",
+    "night_itch": "estimate",
+    "seasonal": "estimate",
+    "gi_signs": "estimate",
+    "moist_patch": "estimate",
+    "round_patches": "estimate",
+    "pustules": "estimate",
+    "people_itch": "estimate",
+    "hairloss_noitch": "estimate",
+    "lethargy_gain": "estimate"
+   },
+   "refs": [
+    "merck_otitis",
+    "merck_otitis_owner"
+   ]
   },
   {
    "id": "ear_mites",
@@ -609,7 +712,33 @@
     "people_itch": 0.3,
     "hairloss_noitch": 0.03,
     "lethargy_gain": 0.08
-   }
+   },
+   "src": {
+    "age_class": "estimate",
+    "danger": "estimate",
+    "itch": "estimate",
+    "location": "estimate",
+    "head_shake": "estimate",
+    "one_ear": "estimate",
+    "sudden_grass": "estimate",
+    "ear_dark": "estimate",
+    "ear_smell": "estimate",
+    "fleas_seen": "estimate",
+    "flea_prev": "estimate",
+    "night_itch": "estimate",
+    "seasonal": "estimate",
+    "gi_signs": "estimate",
+    "moist_patch": "estimate",
+    "round_patches": "estimate",
+    "pustules": "estimate",
+    "people_itch": "estimate",
+    "hairloss_noitch": "estimate",
+    "lethargy_gain": "estimate"
+   },
+   "refs": [
+    "merck_mange",
+    "merck_otitis"
+   ]
   },
   {
    "id": "sarcoptes",
@@ -660,7 +789,33 @@
     "people_itch": 0.5,
     "hairloss_noitch": 0.03,
     "lethargy_gain": 0.08
-   }
+   },
+   "src": {
+    "age_class": "estimate",
+    "danger": "estimate",
+    "itch": "estimate",
+    "location": "estimate",
+    "head_shake": "estimate",
+    "one_ear": "estimate",
+    "sudden_grass": "estimate",
+    "ear_dark": "estimate",
+    "ear_smell": "estimate",
+    "fleas_seen": "estimate",
+    "flea_prev": "estimate",
+    "night_itch": "estimate",
+    "seasonal": "estimate",
+    "gi_signs": "estimate",
+    "moist_patch": "estimate",
+    "round_patches": "estimate",
+    "pustules": "estimate",
+    "people_itch": "estimate",
+    "hairloss_noitch": "estimate",
+    "lethargy_gain": "estimate"
+   },
+   "refs": [
+    "merck_mange",
+    "merck_mites_owner"
+   ]
   },
   {
    "id": "hot_spot",
@@ -711,7 +866,32 @@
     "people_itch": 0.03,
     "hairloss_noitch": 0.03,
     "lethargy_gain": 0.08
-   }
+   },
+   "src": {
+    "age_class": "estimate",
+    "danger": "estimate",
+    "itch": "estimate",
+    "location": "estimate",
+    "head_shake": "estimate",
+    "one_ear": "estimate",
+    "sudden_grass": "estimate",
+    "ear_dark": "estimate",
+    "ear_smell": "estimate",
+    "fleas_seen": "estimate",
+    "flea_prev": "estimate",
+    "night_itch": "estimate",
+    "seasonal": "estimate",
+    "gi_signs": "estimate",
+    "moist_patch": "estimate",
+    "round_patches": "estimate",
+    "pustules": "estimate",
+    "people_itch": "estimate",
+    "hairloss_noitch": "estimate",
+    "lethargy_gain": "estimate"
+   },
+   "refs": [
+    "merck_pyoderma"
+   ]
   },
   {
    "id": "ringworm",
@@ -762,7 +942,32 @@
     "people_itch": 0.35,
     "hairloss_noitch": 0.3,
     "lethargy_gain": 0.08
-   }
+   },
+   "src": {
+    "age_class": "estimate",
+    "danger": "estimate",
+    "itch": "estimate",
+    "location": "estimate",
+    "head_shake": "estimate",
+    "one_ear": "estimate",
+    "sudden_grass": "estimate",
+    "ear_dark": "estimate",
+    "ear_smell": "estimate",
+    "fleas_seen": "estimate",
+    "flea_prev": "estimate",
+    "night_itch": "estimate",
+    "seasonal": "estimate",
+    "gi_signs": "estimate",
+    "moist_patch": "estimate",
+    "round_patches": "estimate",
+    "pustules": "estimate",
+    "people_itch": "estimate",
+    "hairloss_noitch": "estimate",
+    "lethargy_gain": "estimate"
+   },
+   "refs": [
+    "merck_ringworm"
+   ]
   },
   {
    "id": "demodex",
@@ -813,7 +1018,33 @@
     "people_itch": 0.03,
     "hairloss_noitch": 0.5,
     "lethargy_gain": 0.08
-   }
+   },
+   "src": {
+    "age_class": "estimate",
+    "danger": "estimate",
+    "itch": "estimate",
+    "location": "estimate",
+    "head_shake": "estimate",
+    "one_ear": "estimate",
+    "sudden_grass": "estimate",
+    "ear_dark": "estimate",
+    "ear_smell": "estimate",
+    "fleas_seen": "estimate",
+    "flea_prev": "estimate",
+    "night_itch": "estimate",
+    "seasonal": "estimate",
+    "gi_signs": "estimate",
+    "moist_patch": "estimate",
+    "round_patches": "estimate",
+    "pustules": "estimate",
+    "people_itch": "estimate",
+    "hairloss_noitch": "estimate",
+    "lethargy_gain": "estimate"
+   },
+   "refs": [
+    "merck_mange",
+    "merck_mites_owner"
+   ]
   },
   {
    "id": "pyoderma",
@@ -864,7 +1095,32 @@
     "people_itch": 0.03,
     "hairloss_noitch": 0.1,
     "lethargy_gain": 0.08
-   }
+   },
+   "src": {
+    "age_class": "estimate",
+    "danger": "estimate",
+    "itch": "estimate",
+    "location": "estimate",
+    "head_shake": "estimate",
+    "one_ear": "estimate",
+    "sudden_grass": "estimate",
+    "ear_dark": "estimate",
+    "ear_smell": "estimate",
+    "fleas_seen": "estimate",
+    "flea_prev": "estimate",
+    "night_itch": "estimate",
+    "seasonal": "estimate",
+    "gi_signs": "estimate",
+    "moist_patch": "estimate",
+    "round_patches": "estimate",
+    "pustules": "estimate",
+    "people_itch": "estimate",
+    "hairloss_noitch": "estimate",
+    "lethargy_gain": "estimate"
+   },
+   "refs": [
+    "merck_pyoderma"
+   ]
   },
   {
    "id": "hypothyroid",
@@ -915,7 +1171,33 @@
     "people_itch": 0.03,
     "hairloss_noitch": 0.8,
     "lethargy_gain": 0.7
-   }
+   },
+   "src": {
+    "age_class": "estimate",
+    "danger": "estimate",
+    "itch": "estimate",
+    "location": "estimate",
+    "head_shake": "estimate",
+    "one_ear": "estimate",
+    "sudden_grass": "estimate",
+    "ear_dark": "estimate",
+    "ear_smell": "estimate",
+    "fleas_seen": "estimate",
+    "flea_prev": "estimate",
+    "night_itch": "estimate",
+    "seasonal": "estimate",
+    "gi_signs": "estimate",
+    "moist_patch": "estimate",
+    "round_patches": "estimate",
+    "pustules": "estimate",
+    "people_itch": "estimate",
+    "hairloss_noitch": "estimate",
+    "lethargy_gain": "estimate"
+   },
+   "refs": [
+    "merck_hypothyroid",
+    "merck_alopecia_owner"
+   ]
   },
   {
    "id": "foreign_body_ear",
@@ -966,7 +1248,32 @@
     "people_itch": 0.03,
     "hairloss_noitch": 0.1,
     "lethargy_gain": 0.08
-   }
+   },
+   "src": {
+    "age_class": "estimate",
+    "danger": "estimate",
+    "itch": "estimate",
+    "location": "estimate",
+    "head_shake": "estimate",
+    "one_ear": "estimate",
+    "sudden_grass": "estimate",
+    "ear_dark": "estimate",
+    "ear_smell": "estimate",
+    "fleas_seen": "estimate",
+    "flea_prev": "estimate",
+    "night_itch": "estimate",
+    "seasonal": "estimate",
+    "gi_signs": "estimate",
+    "moist_patch": "estimate",
+    "round_patches": "estimate",
+    "pustules": "estimate",
+    "people_itch": "estimate",
+    "hairloss_noitch": "estimate",
+    "lethargy_gain": "estimate"
+   },
+   "refs": [
+    "merck_otitis"
+   ]
   },
   {
    "id": "other",
@@ -1017,7 +1324,103 @@
     "people_itch": 0.04,
     "hairloss_noitch": 0.1,
     "lethargy_gain": 0.08
-   }
+   },
+   "src": {
+    "age_class": "estimate",
+    "danger": "estimate",
+    "itch": "estimate",
+    "location": "estimate",
+    "head_shake": "estimate",
+    "one_ear": "estimate",
+    "sudden_grass": "estimate",
+    "ear_dark": "estimate",
+    "ear_smell": "estimate",
+    "fleas_seen": "estimate",
+    "flea_prev": "estimate",
+    "night_itch": "estimate",
+    "seasonal": "estimate",
+    "gi_signs": "estimate",
+    "moist_patch": "estimate",
+    "round_patches": "estimate",
+    "pustules": "estimate",
+    "people_itch": "estimate",
+    "hairloss_noitch": "estimate",
+    "lethargy_gain": "estimate"
+   },
+   "refs": [
+    "merck_pruritus"
+   ]
   }
- ]
+ ],
+ "sources": {
+  "merck_flea": {
+   "short": "Merck: Flea Allergy Dermatitis",
+   "citation": "Merck Veterinary Manual, Flea Allergy Dermatitis",
+   "url": "https://www.merckvetmanual.com/integumentary-system/fleas-and-flea-allergy-dermatitis/flea-allergy-dermatitis-in-dogs-and-cats"
+  },
+  "merck_atopy": {
+   "short": "Merck: Atopic Dermatitis in Dogs",
+   "citation": "Merck Veterinary Manual, Atopic Dermatitis in Dogs",
+   "url": "https://www.merckvetmanual.com/integumentary-system/atopic-skin-conditions-in-dogs-and-cats/atopic-dermatitis-in-dogs"
+  },
+  "merck_food": {
+   "short": "Merck: Cutaneous Food Allergy",
+   "citation": "Merck Veterinary Manual, Cutaneous Food Allergy",
+   "url": "https://www.merckvetmanual.com/integumentary-system/food-allergy/cutaneous-food-allergy-in-animals"
+  },
+  "merck_allergy_owner": {
+   "short": "Merck (owners): Allergies in Dogs",
+   "citation": "Merck Veterinary Manual, Allergies in Dogs",
+   "url": "https://www.merckvetmanual.com/dog-owners/skin-disorders-of-dogs/allergies-in-dogs"
+  },
+  "merck_otitis": {
+   "short": "Merck: Otitis Externa",
+   "citation": "Merck Veterinary Manual, Otitis Externa",
+   "url": "https://www.merckvetmanual.com/ear-disorders/otitis-externa/otitis-externa-in-animals"
+  },
+  "merck_otitis_owner": {
+   "short": "Merck (owners): Ear Infections and Otitis Externa in Dogs",
+   "citation": "Merck Veterinary Manual, Ear Infections and Otitis Externa in Dogs",
+   "url": "https://www.merckvetmanual.com/dog-owners/ear-disorders-of-dogs/ear-infections-and-otitis-externa-in-dogs"
+  },
+  "merck_mange": {
+   "short": "Merck: Mange in Dogs and Cats",
+   "citation": "Merck Veterinary Manual, Mange in Dogs and Cats",
+   "url": "https://www.merckvetmanual.com/integumentary-system/mange/mange-in-dogs-and-cats"
+  },
+  "merck_mites_owner": {
+   "short": "Merck (owners): Mite Infestation in Dogs",
+   "citation": "Merck Veterinary Manual, Mite Infestation in Dogs",
+   "url": "https://www.merckvetmanual.com/dog-owners/skin-disorders-of-dogs/mite-infestation-mange-acariasis-scabies-in-dogs"
+  },
+  "merck_ringworm": {
+   "short": "Merck: Dermatophytosis in Dogs and Cats",
+   "citation": "Merck Veterinary Manual, Dermatophytosis in Dogs and Cats",
+   "url": "https://www.merckvetmanual.com/integumentary-system/dermatophytosis/dermatophytosis-in-dogs-and-cats"
+  },
+  "merck_pyoderma": {
+   "short": "Merck: Pyoderma in Dogs and Cats",
+   "citation": "Merck Veterinary Manual, Pyoderma in Dogs and Cats",
+   "url": "https://www.merckvetmanual.com/integumentary-system/pyoderma/pyoderma-in-dogs-and-cats"
+  },
+  "merck_hypothyroid": {
+   "short": "Merck: Hypothyroidism in Animals",
+   "citation": "Merck Veterinary Manual, Hypothyroidism in Animals",
+   "url": "https://www.merckvetmanual.com/endocrine-system/the-thyroid-gland/hypothyroidism"
+  },
+  "merck_alopecia_owner": {
+   "short": "Merck (owners): Hair Loss in Dogs",
+   "citation": "Merck Veterinary Manual, Hair Loss in Dogs",
+   "url": "https://www.merckvetmanual.com/dog-owners/skin-disorders-of-dogs/hair-loss-alopecia-in-dogs"
+  },
+  "merck_pruritus": {
+   "short": "Merck: Pruritus in Animals",
+   "citation": "Merck Veterinary Manual, Pruritus in Animals",
+   "url": "https://www.merckvetmanual.com/integumentary-system/integumentary-system-introduction/pruritus-in-animals"
+  }
+ },
+ "sources_note": {
+  "ru": "src — откуда взято каждое число p: список id статей из sources, «estimate» = экспертная оценка (ещё не проверена), «qualitative» = в статье есть только описание без процентов. refs — где почитать про болезнь в целом (это не значит, что числа взяты оттуда). Когда проверили число по источнику, замените «estimate» на id источника.",
+  "en": "src: where each p value comes from: a list of source ids from sources, \"estimate\" = expert estimate (not yet checked), \"qualitative\" = the paper describes the sign but gives no percentage. refs: where to read about the disease in general (the numbers are not necessarily taken from there). When you check a value against a source, replace \"estimate\" with that source id."
+ }
 }
