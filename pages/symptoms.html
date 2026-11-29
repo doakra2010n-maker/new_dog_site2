@@ -55,7 +55,7 @@
 // Interface texts for both languages are in TXT below.
 const TXT={
  ru:{title:'Что беспокоит?',intro:'Выберите, что вы видите. Помощник задаст несколько вопросов и покажет, на что это больше всего похоже и что делать.',
-  skin:'Зуд, кожа, уши',skinSub:'демо-модуль',anemia:'Бледные дёсны, кровь, синяки',anemiaSub:'модуль Доно',
+  skin:'Зуд, кожа, уши',skinSub:'демо-модуль',anemia:'Бледные дёсны, кровь, синяки',anemiaSub:'модуль Доно',gi:'Рвота и понос',giSub:'демо-модуль',
   soon:'скоро',vomit:'Рвота, понос',limp:'Хромота',noeat:'Не ест, вялость',eyes:'Глаза',
   findClinic:'Найти ветклинику',findClinicNow:'Найти клинику сейчас',
   homeDisc:'Это не диагноз. Если собаке тяжело дышать, она падает или сильно кровоточит, сразу звоните ветеринару.',
@@ -63,7 +63,7 @@ const TXT={
   yes:'Да',no:'Нет',dk:'Не знаю',hint:'картинка-подсказка',screening:'Сначала проверяем опасные признаки. ',notDx:'Это не диагноз.',
   yesShort:'да',noShort:'нет',why:'Почему так думаем',vetChecks:'Что проверит врач:',doNow:'Что можно сделать сейчас:',srcT:'Откуда эти числа:',srcLit:(k,n)=>`${k} из ${n} чисел взяты из исследований`,srcNone:'все числа пока экспертные оценки, ещё не проверены',srcRest:'остальные экспертные оценки',readMore:'Почитать:',
   likely:'На что это больше всего похоже',likelySub:'По вашим ответам. Это не диагноз. Нажмите на строку, чтобы открыть подробности.',
-  noCause:'Ответы не указывают на конкретную причину из этого модуля.',
+  noCause:'Ответы не указывают на конкретную причину из этого модуля.',noRankEmerg:'Сначала к врачу: опасный признак найден в самом начале, поэтому причину мы не угадываем.',
   lowConf:'Ответы подходят к нескольким причинам примерно одинаково. Отличить их может только осмотр врача.',
   nulAnemia:'Вероятность, что анемии или кровотечения нет: ',nulOther:'Другая причина, которой нет в модуле: ',
   demo:'Демо: цифры модуля — предварительные оценки, ещё не проверены ветеринаром.',important:'Важно',result:'Результат',
@@ -71,7 +71,7 @@ const TXT={
   clinicsNote:'Здесь будет проверенный список клиник с часами работы и кнопкой «Позвонить». Пока это пример.',
   clinicEx:'Клиника (пример) ',until22:'до 22:00',addr:'адрес · расстояние'},
  en:{title:"What's wrong?",intro:'Choose what you see. The helper asks a few questions and shows what it most likely is and what to do.',
-  skin:'Itching, skin, ears',skinSub:'demo module',anemia:'Pale gums, bleeding, bruises',anemiaSub:"Dono's module",
+  skin:'Itching, skin, ears',skinSub:'demo module',anemia:'Pale gums, bleeding, bruises',anemiaSub:"Dono's module",gi:'Vomiting and diarrhea',giSub:'demo module',
   soon:'coming soon',vomit:'Vomiting, diarrhea',limp:'Limping',noeat:'Not eating, lethargy',eyes:'Eyes',
   findClinic:'Find a vet clinic',findClinicNow:'Find a clinic now',
   homeDisc:'This is not a diagnosis. If the dog struggles to breathe, collapses or bleeds heavily, call a vet right away.',
@@ -79,7 +79,7 @@ const TXT={
   yes:'Yes',no:'No',dk:"Don't know",hint:'hint picture',screening:'First we check for danger signs. ',notDx:'This is not a diagnosis.',
   yesShort:'yes',noShort:'no',why:'Why we think so',vetChecks:'What the vet will check:',doNow:'What you can do now:',srcT:'Where these numbers come from:',srcLit:(k,n)=>`${k} of ${n} numbers come from studies`,srcNone:'all numbers are expert estimates, not yet checked',srcRest:'the rest are expert estimates',readMore:'Read more:',
   likely:'What it most likely is',likelySub:'Based on your answers. This is not a diagnosis. Tap a row to see details.',
-  noCause:"Your answers don't point to a specific cause in this module.",
+  noCause:"Your answers don't point to a specific cause in this module.",noRankEmerg:'Go to the vet first: a danger sign was found right at the start, so we do not guess the cause.',
   lowConf:'Your answers fit several causes about equally. Only a vet exam can tell them apart.',
   nulAnemia:'Probability that there is no anemia or bleeding: ',nulOther:'Another cause not in this module: ',
   demo:'Demo: the numbers in this module are preliminary estimates, not yet checked by a vet.',important:'Important',result:'Result',
@@ -113,12 +113,14 @@ function step(){const m=mod(),E=m.E,a=st.answers;const post=E.replay(a);const fl
   const s=m.set;const early=s.stop_when_top_cause_reaches!=null&&st.order.length>=s.min_answers_before_stop&&top>=s.stop_when_top_cause_reaches;
   const stop=fl.some(r=>r.level==='emergency')||st.order.length>=s.max_questions||early;
   if(!stop){const q=E.nextQ(post,a);if(q.id){const f=E.M.features[q.id];return question({id:q.id,text:f.text,kind:f.kind,options:f.options||{},img:f.image,screening:q.reason==='screening'})}}
-  let u;if(s.urgency==='assess')u=E.assess(a,post).urgency;else u=fl.some(r=>r.level==='urgent')?'urgent':'check';
-  result(u,E.M.heads[u],fl,ranking(post))}
+  let u;if(s.urgency==='assess')u=E.assess(a,post).urgency;else{const lv=new Set(fl.map(r=>r.level));u=lv.has('emergency')?'emergency':lv.has('urgent')?'urgent':lv.has('check')?'check':(s.default_urgency||'check')}
+  let rk=ranking(post);if(u==='emergency'&&s.urgency!=='assess'&&st.order.length<s.min_answers_before_stop)rk={list:[],nul:rk.nul,early:true};
+  result(u,E.M.heads[u],fl,rk)}
 function home(){V.innerHTML=`<h1>${t.title}</h1><div class="mute">${t.intro}</div>
 <div class="tiles"><button class="tile" data-a="age" data-m="skin"><span class="ic">🐕</span>${t.skin}<small>${t.skinSub}</small></button>
+<button class="tile" data-a="age" data-m="gi"><span class="ic">🤢</span>${t.gi}<small>${t.giSub}</small></button>
 <button class="tile" data-a="age" data-m="anemia"><span class="ic">🩸</span>${t.anemia}<small>${t.anemiaSub}</small></button>
-<div class="tile off"><span class="ic">🤢</span>${t.vomit}<small>${t.soon}</small></div><div class="tile off"><span class="ic">🦴</span>${t.limp}<small>${t.soon}</small></div>
+<div class="tile off"><span class="ic">🦴</span>${t.limp}<small>${t.soon}</small></div>
 <div class="tile off"><span class="ic">🍽</span>${t.noeat}<small>${t.soon}</small></div><div class="tile off"><span class="ic">👁</span>${t.eyes}<small>${t.soon}</small></div></div>
 <button class="btn sec" data-a="clinics">${t.findClinic}</button>
 <div class="disc">${t.homeDisc}</div>`}
@@ -152,9 +154,9 @@ function result(u,head,fl,rk){last={u,head,fl,rk};
 function drawResult(open){const {u,head,fl,rk}=last;const m=mod();
   const R=`<div class="box" style="margin-top:0"><b>${t.likely}</b><div class="small">${t.likelySub}</div>
 ${rk.list.length?rk.list.map((x,i)=>`<div class="rk" data-a="exp" data-i="${i}"><div class="row"><span>${esc(x.name)}</span><span>${Math.round(100*x.w)}%</span></div><div class="pb"><i style="width:${Math.round(100*x.w)}%"></i></div>${i===open?detail(x):''}</div>`).join('')
- :`<div class="note">${t.noCause}</div>`}
+ :`<div class="note">${rk.early?t.noRankEmerg:t.noCause}</div>`}
 ${rk.list.length&&rk.list[0].w<0.5?`<div class="note" style="color:var(--text-warning)">${t.lowConf}</div>`:''}
-<div class="note">${m.set.urgency==='assess'?t.nulAnemia:t.nulOther}${Math.round(100*rk.nul)}%</div>
+${rk.early?'':`<div class="note">${m.set.urgency==='assess'?t.nulAnemia:t.nulOther}${Math.round(100*rk.nul)}%</div>`}
 ${m.set.demo?`<div class="note">${t.demo}</div>`:''}</div>`;
 const W=`<div class="scale" style="margin-top:12px">${['emergency','urgent','check','watch'].map(o=>`<span style="${o===u?'background:'+COL[o]:''}"></span>`).join('')}</div>
 <div class="banner" style="color:${COL[u]};border-left-color:${COL[u]}">${esc(head)}</div>
@@ -173,5 +175,5 @@ V.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)retu
   else if(a==='ans'){st.answers[el.dataset.id]=el.dataset.v;st.order.push(el.dataset.id);step()}
   else if(a==='exp'){drawResult(+el.dataset.i)}
   else if(a==='back'){if(!st||!st.order||!st.order.length){age();return}delete st.answers[st.order.pop()];step()}});
-Promise.all([loadData('skin'),loadData('anemia')]).then(([s,a])=>{MODS.skin=buildModule(s);MODS.anemia=buildModule(a);home()}).catch(e=>showLoadError(V,e));
+Promise.all([loadData('skin'),loadData('anemia'),loadData('gi')]).then(([s,a,g])=>{MODS.skin=buildModule(s);MODS.anemia=buildModule(a);MODS.gi=buildModule(g);home()}).catch(e=>showLoadError(V,e));
 </script></body></html>

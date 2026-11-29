@@ -1,0 +1,1669 @@
+{
+ "about": {
+  "ru": "Модуль «Рвота и понос». ДЕМО: все вероятности — предварительные оценки, ещё не проверены ветеринаром.",
+  "en": "Vomiting and diarrhea module. DEMO: all probabilities are preliminary estimates, not yet checked by a vet."
+ },
+ "how_to_edit": {
+  "ru": "prior — начальная вероятность причины. p — вероятность ответа «да» на каждый вопрос при этой причине (для вопросов с вариантами — вероятность каждого варианта; сумма по вариантам = 1). red_flags — правила опасных признаков, они важнее вероятностей. default_urgency — что показать, если ни одно правило не сработало.",
+  "en": "prior: starting probability of the cause. p: probability of answering yes to each question for this cause (for multiple-choice questions, the probability of each option; options add up to 1). red_flags: danger-sign rules; they override the probabilities. default_urgency: what to show when no rule fires."
+ },
+ "settings": {
+  "max_questions": 12,
+  "stop_when_top_cause_reaches": 0.85,
+  "min_answers_before_stop": 5,
+  "demo": true,
+  "urgency": "flags",
+  "default_urgency": "watch",
+  "w": 0.7,
+  "min_gain": 0.01,
+  "null_class": "other"
+ },
+ "screening": [
+  "danger",
+  "toxin",
+  "vaccinated"
+ ],
+ "red_flags": [
+  {
+   "id": "danger",
+   "level": "emergency",
+   "all": [
+    "danger"
+   ],
+   "message": {
+    "ru": "Опасные признаки: это может быть вздутие и заворот желудка, сильное кровотечение или отравление. Поезжайте к врачу сейчас и позвоните в клинику по дороге.",
+    "en": "Danger signs: this may be bloat with a twisted stomach, heavy bleeding or poisoning. Go to a vet now and call the clinic on the way."
+   }
+  },
+  {
+   "id": "toxin",
+   "level": "emergency",
+   "all": [
+    "toxin"
+   ],
+   "message": {
+    "ru": "Возможно отравление: звоните врачу сейчас и возьмите упаковку. Во вкладке «Съел что-то?» можно оценить дозу.",
+    "en": "Possible poisoning: call a vet now and bring the package. The “Ate something?” tab can estimate the dose."
+   }
+  },
+  {
+   "id": "puppy_unvacc",
+   "level": "urgent",
+   "all": [
+    "vaccinated=no"
+   ],
+   "message": {
+    "ru": "Непривитый щенок с рвотой или поносом: это может быть парвовирус. К врачу сегодня, как можно раньше. Позвоните заранее: это заразно для других собак.",
+    "en": "An unvaccinated puppy with vomiting or diarrhea may have parvovirus. See a vet today, as early as possible. Call ahead: it is contagious to other dogs."
+   }
+  },
+  {
+   "id": "neonate",
+   "level": "urgent",
+   "all": [
+    "age_class=neonate"
+   ],
+   "message": {
+    "ru": "Новорождённые щенки очень быстро теряют воду. К врачу сегодня.",
+    "en": "Newborn puppies lose water very fast. See a vet today."
+   }
+  },
+  {
+   "id": "repeated_vomit",
+   "level": "urgent",
+   "all": [
+    "repeated_vomit"
+   ],
+   "message": {
+    "ru": "Рвота много раз или не держится вода: есть риск обезвоживания и непроходимости. К врачу сегодня.",
+    "en": "Repeated vomiting or can't keep water down: risk of dehydration and blockage. See a vet today."
+   }
+  },
+  {
+   "id": "object",
+   "level": "urgent",
+   "all": [
+    "ate_object"
+   ],
+   "message": {
+    "ru": "Проглоченный предмет и рвота, боль или отказ от еды: возможна непроходимость. К врачу сегодня. Не вызывайте рвоту сами.",
+    "en": "Swallowed object plus vomiting, pain or not eating: possible blockage. See a vet today. Don't make the dog vomit yourself."
+   },
+   "any": [
+    "repeated_vomit",
+    "belly_pain",
+    "not_eating"
+   ]
+  },
+  {
+   "id": "blood",
+   "level": "urgent",
+   "all": [],
+   "message": {
+    "ru": "Много крови в стуле или чёрный стул: к врачу сегодня.",
+    "en": "A lot of blood in the stool, or black stool: see a vet today."
+   },
+   "any": [
+    "blood=jam",
+    "blood=black"
+   ]
+  },
+  {
+   "id": "weak",
+   "level": "urgent",
+   "all": [
+    "lethargy",
+    "not_eating"
+   ],
+   "message": {
+    "ru": "Вялость и отказ от еды больше суток: к врачу сегодня.",
+    "en": "Lethargic and not eating for more than a day: see a vet today."
+   }
+  },
+  {
+   "id": "belly_pain",
+   "level": "urgent",
+   "all": [
+    "belly_pain"
+   ],
+   "message": {
+    "ru": "Боль в животе: это может быть панкреатит или непроходимость. К врачу сегодня.",
+    "en": "Belly pain: this may be pancreatitis or a blockage. See a vet today."
+   }
+  },
+  {
+   "id": "long",
+   "level": "check",
+   "all": [],
+   "message": {
+    "ru": "Длится долго или есть другие изменения (худеет, пьёт больше): покажите собаку врачу в ближайшие дни. Поможет анализ кала и крови.",
+    "en": "It has gone on for a while, or there are other changes (weight loss, drinking more): see a vet in the next few days. A stool test and a blood test help."
+   },
+   "any": [
+    "duration=weeks",
+    "weight_loss",
+    "drink_more"
+   ]
+  },
+  {
+   "id": "unwell",
+   "level": "check",
+   "all": [],
+   "message": {
+    "ru": "Собака вялая или не ест: это уже не «просто расстройство». Если за сутки не лучше, к врачу; при ухудшении сразу.",
+    "en": "The dog is lethargic or not eating: this is more than a simple upset. If not better within a day, see a vet; if worse, go right away."
+   },
+   "any": [
+    "lethargy",
+    "not_eating"
+   ]
+  },
+  {
+   "id": "puppy",
+   "level": "check",
+   "all": [
+    "age_class=puppy"
+   ],
+   "message": {
+    "ru": "Щенки быстро теряют воду: если щенок вялый, не пьёт или за 12 часов не лучше, к врачу.",
+    "en": "Puppies lose water fast: if the puppy is lethargic, not drinking or not better in 12 hours, see a vet."
+   }
+  },
+  {
+   "id": "senior",
+   "level": "check",
+   "all": [
+    "age_class=senior"
+   ],
+   "message": {
+    "ru": "У пожилых собак рвота и понос чаще связаны с другими болезнями. Если повторяется, покажите врачу в ближайшие дни.",
+    "en": "In older dogs, vomiting and diarrhea are more often linked to other illnesses. If it happens again, see a vet in the next few days."
+   }
+  },
+  {
+   "id": "contagious",
+   "level": "note",
+   "all": [
+    "others_sick"
+   ],
+   "message": {
+    "ru": "Болеют и другие собаки: причина может быть заразной (вирус, паразиты). Держите собаку отдельно и скажите врачу.",
+    "en": "Other dogs are sick too: the cause may be contagious (a virus, parasites). Keep the dog apart and tell the vet."
+   }
+  }
+ ],
+ "heads": {
+  "emergency": {
+   "ru": "ЭКСТРЕННО: поезжайте к ветеринару сейчас.",
+   "en": "EMERGENCY: go to a vet now."
+  },
+  "urgent": {
+   "ru": "СРОЧНО: нужен осмотр ветеринара сегодня.",
+   "en": "URGENT: the dog needs a vet exam today."
+  },
+  "check": {
+   "ru": "Не экстренно. Покажите собаку врачу в ближайшие дни.",
+   "en": "Not an emergency. Take the dog to a vet in the next few days."
+  },
+  "watch": {
+   "ru": "Опасных признаков не найдено. Если собака в остальном бодрая, можно наблюдать дома 24 часа. Не лучше или появились новые признаки — к врачу.",
+   "en": "No danger signs found. If the dog is otherwise lively, you can watch at home for 24 hours. If it is not better, or new signs appear, see a vet."
+  }
+ },
+ "clusters": {},
+ "questions": {
+  "age_class": {
+   "text": {
+    "ru": "Возраст",
+    "en": "Age"
+   },
+   "mode": "auto",
+   "kind": "categorical",
+   "options": {
+    "neonate": "",
+    "puppy": "",
+    "adult": "",
+    "senior": ""
+   }
+  },
+  "danger": {
+   "text": {
+    "ru": "Есть ли что-то из этого: пытается рвать, но ничего не выходит, а живот вздут и твёрдый; собака упала или очень слабая, дёсны бледные или белые; рвота кровью или «кофейной гущей»; судороги или дрожь?",
+    "en": "Do you see any of these: tries to vomit but nothing comes up, and the belly is swollen and hard; the dog collapsed or is very weak, gums pale or white; vomiting blood or “coffee grounds”; seizures or trembling?"
+   },
+   "short": {
+    "ru": "опасные признаки",
+    "en": "danger signs"
+   },
+   "kind": "binary"
+  },
+  "toxin": {
+   "text": {
+    "ru": "Могла ли собака съесть яд или опасное: крысиную приманку, лекарства людей, шоколад, ксилит (жвачка), виноград или изюм, удобрения, антифриз?",
+    "en": "Could the dog have eaten poison or something dangerous: rat bait, human medicines, chocolate, xylitol (gum), grapes or raisins, fertilizer, antifreeze?"
+   },
+   "short": {
+    "ru": "мог съесть яд",
+    "en": "possible poison"
+   },
+   "kind": "binary"
+  },
+  "vaccinated": {
+   "text": {
+    "ru": "Щенок получил все прививки (минимум 2–3 укола)?",
+    "en": "Has the puppy had all its vaccines (at least 2–3 shots)?"
+   },
+   "short": {
+    "ru": "привит",
+    "en": "vaccinated"
+   },
+   "kind": "binary",
+   "ask_if": {
+    "age_class": [
+     "puppy"
+    ]
+   }
+  },
+  "main": {
+   "text": {
+    "ru": "Что сейчас главное?",
+    "en": "What is the main problem?"
+   },
+   "short": {
+    "ru": "главное",
+    "en": "main sign"
+   },
+   "kind": "categorical",
+   "options": {
+    "vomit": {
+     "ru": "Рвота",
+     "en": "Vomiting"
+    },
+    "diarrhea": {
+     "ru": "Понос (жидкий стул)",
+     "en": "Diarrhea (loose stool)"
+    },
+    "both": {
+     "ru": "И то, и другое",
+     "en": "Both"
+    }
+   }
+  },
+  "ate_garbage": {
+   "text": {
+    "ru": "За последние 2 дня собака ела что-то необычное: мусор, объедки со стола, кости, что-то на прогулке?",
+    "en": "In the last 2 days, did the dog eat something unusual: garbage, table scraps, bones, something on a walk?"
+   },
+   "short": {
+    "ru": "ела необычное",
+    "en": "ate something unusual"
+   },
+   "kind": "binary"
+  },
+  "fatty_food": {
+   "text": {
+    "ru": "Ела жирное: жир от мяса, колбасу, плов, шкурки?",
+    "en": "Did it eat fatty food: meat fat, sausage, plov, skin?"
+   },
+   "short": {
+    "ru": "жирная еда",
+    "en": "fatty food"
+   },
+   "kind": "binary"
+  },
+  "ate_object": {
+   "text": {
+    "ru": "Пропала игрушка, носок, кость или кукурузный початок, или вы видели, что собака что-то проглотила?",
+    "en": "Is a toy, sock, bone or corn cob missing, or did you see the dog swallow an object?"
+   },
+   "short": {
+    "ru": "проглотила предмет",
+    "en": "swallowed an object"
+   },
+   "kind": "binary"
+  },
+  "food_change": {
+   "text": {
+    "ru": "За последнюю неделю меняли корм или давали новые лакомства?",
+    "en": "In the last week, did you change the food or give new treats?"
+   },
+   "short": {
+    "ru": "новый корм",
+    "en": "new food"
+   },
+   "kind": "binary"
+  },
+  "repeated_vomit": {
+   "text": {
+    "ru": "Рвота много раз (больше 3 раз за день) или не держится даже вода?",
+    "en": "Vomiting many times (more than 3 times a day), or can't keep even water down?"
+   },
+   "short": {
+    "ru": "рвота много раз",
+    "en": "repeated vomiting"
+   },
+   "kind": "binary"
+  },
+  "blood": {
+   "text": {
+    "ru": "Есть ли кровь в стуле?",
+    "en": "Is there blood in the stool?"
+   },
+   "short": {
+    "ru": "кровь",
+    "en": "blood"
+   },
+   "kind": "categorical",
+   "options": {
+    "none": {
+     "ru": "Нет",
+     "en": "No"
+    },
+    "fresh": {
+     "ru": "Немного: прожилки крови или слизь",
+     "en": "A little: streaks of blood or mucus"
+    },
+    "jam": {
+     "ru": "Много: жидкий красный стул, как малиновое варенье",
+     "en": "A lot: liquid red stool, like raspberry jam"
+    },
+    "black": {
+     "ru": "Чёрный, как дёготь",
+     "en": "Black, like tar"
+    }
+   }
+  },
+  "lethargy": {
+   "text": {
+    "ru": "Собака вялая: не хочет играть, лежит, прячется?",
+    "en": "Is the dog lethargic: doesn't want to play, lies around, hides?"
+   },
+   "short": {
+    "ru": "вялость",
+    "en": "lethargy"
+   },
+   "kind": "binary"
+  },
+  "not_eating": {
+   "text": {
+    "ru": "Не ест больше суток?",
+    "en": "Not eating for more than a day?"
+   },
+   "short": {
+    "ru": "не ест",
+    "en": "not eating"
+   },
+   "kind": "binary"
+  },
+  "belly_pain": {
+   "text": {
+    "ru": "Живот болит при касании, или собака стоит сгорбившись или в «позе молитвы» (грудь у пола, зад поднят)?",
+    "en": "Is the belly painful to touch, or does the dog stand hunched or in a “praying” position (chest down, rear up)?"
+   },
+   "short": {
+    "ru": "боль в животе",
+    "en": "belly pain"
+   },
+   "kind": "binary"
+  },
+  "dewormed": {
+   "text": {
+    "ru": "Давали таблетку от глистов за последние 3 месяца?",
+    "en": "Did the dog get a deworming tablet in the last 3 months?"
+   },
+   "short": {
+    "ru": "глистогонное",
+    "en": "dewormed"
+   },
+   "kind": "binary"
+  },
+  "worms_seen": {
+   "text": {
+    "ru": "Видели глистов в стуле или рвоте (как спагетти или рисовые зёрна)?",
+    "en": "Have you seen worms in the stool or vomit (like spaghetti or grains of rice)?"
+   },
+   "short": {
+    "ru": "видны глисты",
+    "en": "worms seen"
+   },
+   "kind": "binary"
+  },
+  "stress": {
+   "text": {
+    "ru": "Недавно был стресс: поездка, передержка, гости, переезд, салют?",
+    "en": "Any recent stress: a trip, boarding, guests, moving, fireworks?"
+   },
+   "short": {
+    "ru": "стресс",
+    "en": "stress"
+   },
+   "kind": "binary"
+  },
+  "duration": {
+   "text": {
+    "ru": "Как долго это длится?",
+    "en": "How long has this been going on?"
+   },
+   "short": {
+    "ru": "сколько длится",
+    "en": "duration"
+   },
+   "kind": "categorical",
+   "options": {
+    "hours": {
+     "ru": "Меньше суток",
+     "en": "Less than a day"
+    },
+    "days": {
+     "ru": "1–3 дня",
+     "en": "1–3 days"
+    },
+    "weeks": {
+     "ru": "Дольше или повторяется снова и снова",
+     "en": "Longer, or it keeps coming back"
+    }
+   }
+  },
+  "weight_loss": {
+   "text": {
+    "ru": "Собака худеет: рёбра и позвоночник стали заметнее?",
+    "en": "Is the dog losing weight: ribs and spine more visible?"
+   },
+   "short": {
+    "ru": "худеет",
+    "en": "weight loss"
+   },
+   "kind": "binary"
+  },
+  "drink_more": {
+   "text": {
+    "ru": "Пьёт и писает намного больше, чем раньше?",
+    "en": "Drinking and urinating much more than before?"
+   },
+   "short": {
+    "ru": "пьёт больше",
+    "en": "drinks more"
+   },
+   "kind": "binary"
+  },
+  "straining": {
+   "text": {
+    "ru": "Часто ходит в туалет понемногу и тужится, в стуле слизь?",
+    "en": "Goes to the toilet often, passes small amounts and strains, mucus in the stool?"
+   },
+   "short": {
+    "ru": "тужится, слизь",
+    "en": "straining, mucus"
+   },
+   "kind": "binary"
+  },
+  "others_sick": {
+   "text": {
+    "ru": "Другие собаки дома или те, с кем она общается, тоже болеют?",
+    "en": "Are other dogs at home, or dogs it meets, also sick?"
+   },
+   "short": {
+    "ru": "другие собаки болеют",
+    "en": "other dogs sick"
+   },
+   "kind": "binary"
+  }
+ },
+ "diseases": [
+  {
+   "id": "dietary",
+   "name": {
+    "ru": "Съела что-то не то (пищевое расстройство)",
+    "en": "Ate something it shouldn't (dietary upset)"
+   },
+   "prior": 0.25,
+   "confirm": {
+    "ru": "Осмотр и пальпация живота; если не проходит, анализ кала и рентген.",
+    "en": "Exam and feeling the belly; if it doesn't pass, a stool test and an X-ray."
+   },
+   "home": {
+    "ru": "Давайте воду маленькими порциями часто. 1–2 дня кормите мало и часто простой едой (варёная курица без кожи и рис), потом постепенно возвращайте обычный корм. Не давайте лекарства людей. Если за 24 часа не лучше или появились опасные признаки, к врачу.",
+    "en": "Give small amounts of water often. For 1–2 days feed small, frequent meals of plain food (boiled skinless chicken and rice), then go back to the usual food gradually. Don't give human medicines. If not better in 24 hours, or danger signs appear, see a vet."
+   },
+   "p": {
+    "age_class": {
+     "neonate": 0.01,
+     "puppy": 0.25,
+     "adult": 0.6,
+     "senior": 0.14
+    },
+    "danger": 0.03,
+    "toxin": 0.05,
+    "vaccinated": 0.7,
+    "main": {
+     "vomit": 0.35,
+     "diarrhea": 0.3,
+     "both": 0.35
+    },
+    "ate_garbage": 0.8,
+    "fatty_food": 0.4,
+    "ate_object": 0.1,
+    "food_change": 0.2,
+    "repeated_vomit": 0.2,
+    "blood": {
+     "none": 0.65,
+     "fresh": 0.25,
+     "jam": 0.05,
+     "black": 0.05
+    },
+    "lethargy": 0.25,
+    "not_eating": 0.3,
+    "belly_pain": 0.2,
+    "dewormed": 0.55,
+    "worms_seen": 0.02,
+    "stress": 0.12,
+    "duration": {
+     "hours": 0.55,
+     "days": 0.4,
+     "weeks": 0.05
+    },
+    "weight_loss": 0.05,
+    "drink_more": 0.1,
+    "straining": 0.25,
+    "others_sick": 0.08
+   },
+   "src": {
+    "age_class": "estimate",
+    "danger": "estimate",
+    "toxin": "estimate",
+    "vaccinated": "estimate",
+    "main": "estimate",
+    "ate_garbage": "estimate",
+    "fatty_food": "estimate",
+    "ate_object": "estimate",
+    "food_change": "estimate",
+    "repeated_vomit": "estimate",
+    "blood": "estimate",
+    "lethargy": "estimate",
+    "not_eating": "estimate",
+    "belly_pain": "estimate",
+    "dewormed": "estimate",
+    "worms_seen": "estimate",
+    "stress": "estimate",
+    "duration": "estimate",
+    "weight_loss": "estimate",
+    "drink_more": "estimate",
+    "straining": "estimate",
+    "others_sick": "estimate"
+   },
+   "refs": [
+    "merck_gi_owner",
+    "merck_vomit_owner"
+   ]
+  },
+  {
+   "id": "food_change",
+   "name": {
+    "ru": "Резкая смена корма или новые лакомства",
+    "en": "Sudden food change or new treats"
+   },
+   "prior": 0.1,
+   "confirm": {
+    "ru": "Осмотр; спросит, какой корм и как меняли.",
+    "en": "Exam; will ask which food and how it was changed."
+   },
+   "home": {
+    "ru": "Вернитесь к прежнему корму. Новый корм вводите за 7–10 дней, понемногу смешивая со старым. Вода маленькими порциями.",
+    "en": "Go back to the old food. Switch to a new food over 7–10 days, mixing a little more of it in each day. Small amounts of water often."
+   },
+   "p": {
+    "age_class": {
+     "neonate": 0.02,
+     "puppy": 0.3,
+     "adult": 0.5,
+     "senior": 0.18
+    },
+    "danger": 0.02,
+    "toxin": 0.02,
+    "vaccinated": 0.7,
+    "main": {
+     "vomit": 0.15,
+     "diarrhea": 0.6,
+     "both": 0.25
+    },
+    "ate_garbage": 0.1,
+    "fatty_food": 0.1,
+    "ate_object": 0.03,
+    "food_change": 0.9,
+    "repeated_vomit": 0.05,
+    "blood": {
+     "none": 0.8,
+     "fresh": 0.17,
+     "jam": 0.02,
+     "black": 0.01
+    },
+    "lethargy": 0.08,
+    "not_eating": 0.08,
+    "belly_pain": 0.08,
+    "dewormed": 0.55,
+    "worms_seen": 0.02,
+    "stress": 0.12,
+    "duration": {
+     "hours": 0.3,
+     "days": 0.5,
+     "weeks": 0.2
+    },
+    "weight_loss": 0.05,
+    "drink_more": 0.05,
+    "straining": 0.25,
+    "others_sick": 0.04
+   },
+   "src": {
+    "age_class": "estimate",
+    "danger": "estimate",
+    "toxin": "estimate",
+    "vaccinated": "estimate",
+    "main": "estimate",
+    "ate_garbage": "estimate",
+    "fatty_food": "estimate",
+    "ate_object": "estimate",
+    "food_change": "estimate",
+    "repeated_vomit": "estimate",
+    "blood": "estimate",
+    "lethargy": "estimate",
+    "not_eating": "estimate",
+    "belly_pain": "estimate",
+    "dewormed": "estimate",
+    "worms_seen": "estimate",
+    "stress": "estimate",
+    "duration": "estimate",
+    "weight_loss": "estimate",
+    "drink_more": "estimate",
+    "straining": "estimate",
+    "others_sick": "estimate"
+   },
+   "refs": [
+    "merck_gi_owner"
+   ]
+  },
+  {
+   "id": "stress_colitis",
+   "name": {
+    "ru": "Стрессовый колит (воспаление толстой кишки)",
+    "en": "Stress colitis (inflamed large bowel)"
+   },
+   "prior": 0.1,
+   "confirm": {
+    "ru": "Осмотр, анализ кала, чтобы исключить паразитов.",
+    "en": "Exam and a stool test to rule out parasites."
+   },
+   "home": {
+    "ru": "Спокойный режим, простая еда маленькими порциями, вода. Обычно проходит за 1–3 дня. Если кровь становится обильной или собака вялая, к врачу.",
+    "en": "Keep things calm, small meals of plain food, water. It usually passes in 1–3 days. If the blood becomes heavy or the dog is lethargic, see a vet."
+   },
+   "p": {
+    "age_class": {
+     "neonate": 0.01,
+     "puppy": 0.15,
+     "adult": 0.65,
+     "senior": 0.19
+    },
+    "danger": 0.02,
+    "toxin": 0.02,
+    "vaccinated": 0.7,
+    "main": {
+     "vomit": 0.05,
+     "diarrhea": 0.85,
+     "both": 0.1
+    },
+    "ate_garbage": 0.1,
+    "fatty_food": 0.08,
+    "ate_object": 0.03,
+    "food_change": 0.1,
+    "repeated_vomit": 0.03,
+    "blood": {
+     "none": 0.35,
+     "fresh": 0.6,
+     "jam": 0.04,
+     "black": 0.01
+    },
+    "lethargy": 0.1,
+    "not_eating": 0.12,
+    "belly_pain": 0.1,
+    "dewormed": 0.55,
+    "worms_seen": 0.02,
+    "stress": 0.75,
+    "duration": {
+     "hours": 0.4,
+     "days": 0.5,
+     "weeks": 0.1
+    },
+    "weight_loss": 0.05,
+    "drink_more": 0.05,
+    "straining": 0.65,
+    "others_sick": 0.04
+   },
+   "src": {
+    "age_class": "estimate",
+    "danger": "estimate",
+    "toxin": "estimate",
+    "vaccinated": "estimate",
+    "main": "estimate",
+    "ate_garbage": "estimate",
+    "fatty_food": "estimate",
+    "ate_object": "estimate",
+    "food_change": "estimate",
+    "repeated_vomit": "estimate",
+    "blood": "estimate",
+    "lethargy": "estimate",
+    "not_eating": "estimate",
+    "belly_pain": "estimate",
+    "dewormed": "estimate",
+    "worms_seen": "estimate",
+    "stress": "estimate",
+    "duration": "estimate",
+    "weight_loss": "estimate",
+    "drink_more": "estimate",
+    "straining": "estimate",
+    "others_sick": "estimate"
+   },
+   "refs": [
+    "merck_colitis"
+   ]
+  },
+  {
+   "id": "parasites",
+   "name": {
+    "ru": "Глисты или лямблии",
+    "en": "Worms or Giardia"
+   },
+   "prior": 0.1,
+   "confirm": {
+    "ru": "Анализ кала (иногда несколько раз), тест на лямблии.",
+    "en": "Stool test (sometimes several times), a Giardia test."
+   },
+   "home": {
+    "ru": "Отнесите врачу свежий образец кала. Убирайте за собакой сразу и мойте руки: некоторые глисты передаются людям. Препарат и дозу выберет врач.",
+    "en": "Bring a fresh stool sample to the vet. Pick up stool right away and wash your hands: some worms can pass to people. The vet will choose the medicine and dose."
+   },
+   "p": {
+    "age_class": {
+     "neonate": 0.1,
+     "puppy": 0.55,
+     "adult": 0.28,
+     "senior": 0.07
+    },
+    "danger": 0.03,
+    "toxin": 0.02,
+    "vaccinated": 0.6,
+    "main": {
+     "vomit": 0.1,
+     "diarrhea": 0.75,
+     "both": 0.15
+    },
+    "ate_garbage": 0.15,
+    "fatty_food": 0.08,
+    "ate_object": 0.03,
+    "food_change": 0.1,
+    "repeated_vomit": 0.05,
+    "blood": {
+     "none": 0.6,
+     "fresh": 0.35,
+     "jam": 0.04,
+     "black": 0.01
+    },
+    "lethargy": 0.2,
+    "not_eating": 0.2,
+    "belly_pain": 0.1,
+    "dewormed": 0.15,
+    "worms_seen": 0.35,
+    "stress": 0.12,
+    "duration": {
+     "hours": 0.1,
+     "days": 0.35,
+     "weeks": 0.55
+    },
+    "weight_loss": 0.35,
+    "drink_more": 0.05,
+    "straining": 0.4,
+    "others_sick": 0.3
+   },
+   "src": {
+    "age_class": "estimate",
+    "danger": "estimate",
+    "toxin": "estimate",
+    "vaccinated": "estimate",
+    "main": "estimate",
+    "ate_garbage": "estimate",
+    "fatty_food": "estimate",
+    "ate_object": "estimate",
+    "food_change": "estimate",
+    "repeated_vomit": "estimate",
+    "blood": "estimate",
+    "lethargy": "estimate",
+    "not_eating": "estimate",
+    "belly_pain": "estimate",
+    "dewormed": "estimate",
+    "worms_seen": "estimate",
+    "stress": "estimate",
+    "duration": "estimate",
+    "weight_loss": "estimate",
+    "drink_more": "estimate",
+    "straining": "estimate",
+    "others_sick": "estimate"
+   },
+   "refs": [
+    "merck_parasites_table",
+    "merck_gi_owner"
+   ]
+  },
+  {
+   "id": "chronic_gi",
+   "name": {
+    "ru": "Хроническая болезнь кишечника (непереносимость корма, ВЗК)",
+    "en": "Chronic bowel disease (food intolerance, IBD)"
+   },
+   "prior": 0.08,
+   "confirm": {
+    "ru": "Анализы кала и крови, диета-проба, иногда УЗИ или эндоскопия.",
+    "en": "Stool and blood tests, a diet trial, sometimes ultrasound or endoscopy."
+   },
+   "home": {
+    "ru": "Записывайте, что собака ест и когда бывает понос или рвота. Не меняйте корм часто. Покажите записи врачу.",
+    "en": "Write down what the dog eats and when the vomiting or diarrhea happens. Don't change foods often. Show the notes to the vet."
+   },
+   "p": {
+    "age_class": {
+     "neonate": 0.01,
+     "puppy": 0.12,
+     "adult": 0.6,
+     "senior": 0.27
+    },
+    "danger": 0.03,
+    "toxin": 0.02,
+    "vaccinated": 0.7,
+    "main": {
+     "vomit": 0.2,
+     "diarrhea": 0.45,
+     "both": 0.35
+    },
+    "ate_garbage": 0.1,
+    "fatty_food": 0.1,
+    "ate_object": 0.03,
+    "food_change": 0.2,
+    "repeated_vomit": 0.1,
+    "blood": {
+     "none": 0.55,
+     "fresh": 0.35,
+     "jam": 0.03,
+     "black": 0.07
+    },
+    "lethargy": 0.25,
+    "not_eating": 0.3,
+    "belly_pain": 0.15,
+    "dewormed": 0.55,
+    "worms_seen": 0.02,
+    "stress": 0.15,
+    "duration": {
+     "hours": 0.03,
+     "days": 0.12,
+     "weeks": 0.85
+    },
+    "weight_loss": 0.6,
+    "drink_more": 0.1,
+    "straining": 0.35,
+    "others_sick": 0.04
+   },
+   "src": {
+    "age_class": "estimate",
+    "danger": "estimate",
+    "toxin": "estimate",
+    "vaccinated": "estimate",
+    "main": "estimate",
+    "ate_garbage": "estimate",
+    "fatty_food": "estimate",
+    "ate_object": "estimate",
+    "food_change": "estimate",
+    "repeated_vomit": "estimate",
+    "blood": "estimate",
+    "lethargy": "estimate",
+    "not_eating": "estimate",
+    "belly_pain": "estimate",
+    "dewormed": "estimate",
+    "worms_seen": "estimate",
+    "stress": "estimate",
+    "duration": "estimate",
+    "weight_loss": "estimate",
+    "drink_more": "estimate",
+    "straining": "estimate",
+    "others_sick": "estimate"
+   },
+   "refs": [
+    "merck_chronic"
+   ]
+  },
+  {
+   "id": "parvo",
+   "name": {
+    "ru": "Парвовирус",
+    "en": "Parvovirus"
+   },
+   "prior": 0.04,
+   "confirm": {
+    "ru": "Экспресс-тест на парвовирус из кала, анализ крови.",
+    "en": "A quick parvovirus test from stool, a blood test."
+   },
+   "home": {
+    "ru": "Сегодня к врачу, как можно раньше. Позвоните заранее: это заразно для других собак. Не кормите насильно и не давайте лекарства.",
+    "en": "See a vet today, as early as possible. Call ahead: it is contagious to other dogs. Don't force food or give medicines."
+   },
+   "p": {
+    "age_class": {
+     "neonate": 0.05,
+     "puppy": 0.85,
+     "adult": 0.09,
+     "senior": 0.01
+    },
+    "danger": 0.2,
+    "toxin": 0.02,
+    "vaccinated": 0.1,
+    "main": {
+     "vomit": 0.1,
+     "diarrhea": 0.15,
+     "both": 0.75
+    },
+    "ate_garbage": 0.15,
+    "fatty_food": 0.05,
+    "ate_object": 0.03,
+    "food_change": 0.08,
+    "repeated_vomit": 0.6,
+    "blood": {
+     "none": 0.3,
+     "fresh": 0.25,
+     "jam": 0.4,
+     "black": 0.05
+    },
+    "lethargy": 0.9,
+    "not_eating": 0.9,
+    "belly_pain": 0.45,
+    "dewormed": 0.45,
+    "worms_seen": 0.03,
+    "stress": 0.12,
+    "duration": {
+     "hours": 0.35,
+     "days": 0.6,
+     "weeks": 0.05
+    },
+    "weight_loss": 0.1,
+    "drink_more": 0.1,
+    "straining": 0.2,
+    "others_sick": 0.3
+   },
+   "src": {
+    "age_class": "estimate",
+    "danger": "estimate",
+    "toxin": "estimate",
+    "vaccinated": "estimate",
+    "main": "estimate",
+    "ate_garbage": "estimate",
+    "fatty_food": "estimate",
+    "ate_object": "estimate",
+    "food_change": "estimate",
+    "repeated_vomit": "estimate",
+    "blood": "estimate",
+    "lethargy": "estimate",
+    "not_eating": "estimate",
+    "belly_pain": "estimate",
+    "dewormed": "estimate",
+    "worms_seen": "estimate",
+    "stress": "estimate",
+    "duration": "estimate",
+    "weight_loss": "estimate",
+    "drink_more": "estimate",
+    "straining": "estimate",
+    "others_sick": "estimate"
+   },
+   "refs": [
+    "merck_parvo"
+   ]
+  },
+  {
+   "id": "foreign_body",
+   "name": {
+    "ru": "Проглоченный предмет (непроходимость)",
+    "en": "Swallowed object (blockage)"
+   },
+   "prior": 0.05,
+   "confirm": {
+    "ru": "Рентген или УЗИ живота.",
+    "en": "X-ray or ultrasound of the belly."
+   },
+   "home": {
+    "ru": "Не вызывайте рвоту и не давайте слабительное без врача. Не кормите. Возьмите с собой такой же предмет или его остатки, если есть.",
+    "en": "Don't make the dog vomit or give laxatives without a vet. Don't feed. Bring a similar object or what is left of it, if you have it."
+   },
+   "p": {
+    "age_class": {
+     "neonate": 0.01,
+     "puppy": 0.35,
+     "adult": 0.55,
+     "senior": 0.09
+    },
+    "danger": 0.15,
+    "toxin": 0.05,
+    "vaccinated": 0.7,
+    "main": {
+     "vomit": 0.75,
+     "diarrhea": 0.05,
+     "both": 0.2
+    },
+    "ate_garbage": 0.45,
+    "fatty_food": 0.15,
+    "ate_object": 0.7,
+    "food_change": 0.08,
+    "repeated_vomit": 0.8,
+    "blood": {
+     "none": 0.75,
+     "fresh": 0.1,
+     "jam": 0.05,
+     "black": 0.1
+    },
+    "lethargy": 0.7,
+    "not_eating": 0.8,
+    "belly_pain": 0.6,
+    "dewormed": 0.55,
+    "worms_seen": 0.02,
+    "stress": 0.1,
+    "duration": {
+     "hours": 0.35,
+     "days": 0.55,
+     "weeks": 0.1
+    },
+    "weight_loss": 0.1,
+    "drink_more": 0.1,
+    "straining": 0.15,
+    "others_sick": 0.04
+   },
+   "src": {
+    "age_class": "estimate",
+    "danger": "estimate",
+    "toxin": "estimate",
+    "vaccinated": "estimate",
+    "main": "estimate",
+    "ate_garbage": "estimate",
+    "fatty_food": "estimate",
+    "ate_object": "estimate",
+    "food_change": "estimate",
+    "repeated_vomit": "estimate",
+    "blood": "estimate",
+    "lethargy": "estimate",
+    "not_eating": "estimate",
+    "belly_pain": "estimate",
+    "dewormed": "estimate",
+    "worms_seen": "estimate",
+    "stress": "estimate",
+    "duration": "estimate",
+    "weight_loss": "estimate",
+    "drink_more": "estimate",
+    "straining": "estimate",
+    "others_sick": "estimate"
+   },
+   "refs": [
+    "merck_obstruction"
+   ]
+  },
+  {
+   "id": "poisoning",
+   "name": {
+    "ru": "Отравление",
+    "en": "Poisoning"
+   },
+   "prior": 0.04,
+   "confirm": {
+    "ru": "Осмотр, анализы крови; лечение зависит от вещества.",
+    "en": "Exam and blood tests; treatment depends on the substance."
+   },
+   "home": {
+    "ru": "Звоните врачу сейчас. Возьмите упаковку. Не вызывайте рвоту сами, если врач не сказал. Проверьте вкладку «Съел что-то?».",
+    "en": "Call a vet now. Bring the package. Don't make the dog vomit unless a vet tells you to. Check the “Ate something?” tab."
+   },
+   "p": {
+    "age_class": {
+     "neonate": 0.02,
+     "puppy": 0.3,
+     "adult": 0.5,
+     "senior": 0.18
+    },
+    "danger": 0.3,
+    "toxin": 0.85,
+    "vaccinated": 0.7,
+    "main": {
+     "vomit": 0.5,
+     "diarrhea": 0.15,
+     "both": 0.35
+    },
+    "ate_garbage": 0.4,
+    "fatty_food": 0.1,
+    "ate_object": 0.1,
+    "food_change": 0.08,
+    "repeated_vomit": 0.5,
+    "blood": {
+     "none": 0.6,
+     "fresh": 0.15,
+     "jam": 0.15,
+     "black": 0.1
+    },
+    "lethargy": 0.65,
+    "not_eating": 0.45,
+    "belly_pain": 0.3,
+    "dewormed": 0.55,
+    "worms_seen": 0.02,
+    "stress": 0.1,
+    "duration": {
+     "hours": 0.8,
+     "days": 0.18,
+     "weeks": 0.02
+    },
+    "weight_loss": 0.05,
+    "drink_more": 0.15,
+    "straining": 0.1,
+    "others_sick": 0.1
+   },
+   "src": {
+    "age_class": "estimate",
+    "danger": "estimate",
+    "toxin": "estimate",
+    "vaccinated": "estimate",
+    "main": "estimate",
+    "ate_garbage": "estimate",
+    "fatty_food": "estimate",
+    "ate_object": "estimate",
+    "food_change": "estimate",
+    "repeated_vomit": "estimate",
+    "blood": "estimate",
+    "lethargy": "estimate",
+    "not_eating": "estimate",
+    "belly_pain": "estimate",
+    "dewormed": "estimate",
+    "worms_seen": "estimate",
+    "stress": "estimate",
+    "duration": "estimate",
+    "weight_loss": "estimate",
+    "drink_more": "estimate",
+    "straining": "estimate",
+    "others_sick": "estimate"
+   },
+   "refs": [
+    "merck_vomit_owner"
+   ]
+  },
+  {
+   "id": "pancreatitis",
+   "name": {
+    "ru": "Панкреатит (воспаление поджелудочной)",
+    "en": "Pancreatitis"
+   },
+   "prior": 0.05,
+   "confirm": {
+    "ru": "Анализ крови (тест на липазу), УЗИ живота.",
+    "en": "Blood test (pancreatic lipase), belly ultrasound."
+   },
+   "home": {
+    "ru": "К врачу сегодня. Не давайте жирное и лакомства. Вода маленькими порциями, если не рвёт.",
+    "en": "See a vet today. No fatty food or treats. Small amounts of water if not vomiting."
+   },
+   "p": {
+    "age_class": {
+     "neonate": 0.01,
+     "puppy": 0.03,
+     "adult": 0.5,
+     "senior": 0.46
+    },
+    "danger": 0.1,
+    "toxin": 0.05,
+    "vaccinated": 0.7,
+    "main": {
+     "vomit": 0.55,
+     "diarrhea": 0.1,
+     "both": 0.35
+    },
+    "ate_garbage": 0.4,
+    "fatty_food": 0.7,
+    "ate_object": 0.05,
+    "food_change": 0.15,
+    "repeated_vomit": 0.6,
+    "blood": {
+     "none": 0.75,
+     "fresh": 0.15,
+     "jam": 0.05,
+     "black": 0.05
+    },
+    "lethargy": 0.75,
+    "not_eating": 0.8,
+    "belly_pain": 0.7,
+    "dewormed": 0.55,
+    "worms_seen": 0.02,
+    "stress": 0.12,
+    "duration": {
+     "hours": 0.35,
+     "days": 0.55,
+     "weeks": 0.1
+    },
+    "weight_loss": 0.1,
+    "drink_more": 0.15,
+    "straining": 0.1,
+    "others_sick": 0.04
+   },
+   "src": {
+    "age_class": "estimate",
+    "danger": "estimate",
+    "toxin": "estimate",
+    "vaccinated": "estimate",
+    "main": "estimate",
+    "ate_garbage": "estimate",
+    "fatty_food": "estimate",
+    "ate_object": "estimate",
+    "food_change": "estimate",
+    "repeated_vomit": "estimate",
+    "blood": "estimate",
+    "lethargy": "estimate",
+    "not_eating": "estimate",
+    "belly_pain": "estimate",
+    "dewormed": "estimate",
+    "worms_seen": "estimate",
+    "stress": "estimate",
+    "duration": "estimate",
+    "weight_loss": "estimate",
+    "drink_more": "estimate",
+    "straining": "estimate",
+    "others_sick": "estimate"
+   },
+   "refs": [
+    "merck_pancreatitis_owner"
+   ]
+  },
+  {
+   "id": "hge",
+   "name": {
+    "ru": "Острый геморрагический понос (ГЭ)",
+    "en": "Acute hemorrhagic diarrhea (HGE)"
+   },
+   "prior": 0.04,
+   "confirm": {
+    "ru": "Анализ крови (гематокрит), осмотр; часто нужна капельница.",
+    "en": "Blood test (packed cell volume) and exam; often needs a drip."
+   },
+   "home": {
+    "ru": "К врачу сегодня: при таком поносе собака быстро теряет воду. Не давайте лекарства людей.",
+    "en": "See a vet today: with this kind of diarrhea a dog loses water fast. Don't give human medicines."
+   },
+   "p": {
+    "age_class": {
+     "neonate": 0.01,
+     "puppy": 0.08,
+     "adult": 0.7,
+     "senior": 0.21
+    },
+    "danger": 0.15,
+    "toxin": 0.03,
+    "vaccinated": 0.7,
+    "main": {
+     "vomit": 0.1,
+     "diarrhea": 0.45,
+     "both": 0.45
+    },
+    "ate_garbage": 0.15,
+    "fatty_food": 0.1,
+    "ate_object": 0.03,
+    "food_change": 0.1,
+    "repeated_vomit": 0.4,
+    "blood": {
+     "none": 0.05,
+     "fresh": 0.2,
+     "jam": 0.73,
+     "black": 0.02
+    },
+    "lethargy": 0.7,
+    "not_eating": 0.5,
+    "belly_pain": 0.35,
+    "dewormed": 0.55,
+    "worms_seen": 0.02,
+    "stress": 0.2,
+    "duration": {
+     "hours": 0.75,
+     "days": 0.23,
+     "weeks": 0.02
+    },
+    "weight_loss": 0.05,
+    "drink_more": 0.1,
+    "straining": 0.35,
+    "others_sick": 0.04
+   },
+   "src": {
+    "age_class": "estimate",
+    "danger": "estimate",
+    "toxin": "estimate",
+    "vaccinated": "estimate",
+    "main": "estimate",
+    "ate_garbage": "estimate",
+    "fatty_food": "estimate",
+    "ate_object": "estimate",
+    "food_change": "estimate",
+    "repeated_vomit": "estimate",
+    "blood": "estimate",
+    "lethargy": "estimate",
+    "not_eating": "estimate",
+    "belly_pain": "estimate",
+    "dewormed": "estimate",
+    "worms_seen": "estimate",
+    "stress": "estimate",
+    "duration": "estimate",
+    "weight_loss": "estimate",
+    "drink_more": "estimate",
+    "straining": "estimate",
+    "others_sick": "estimate"
+   },
+   "refs": [
+    "merck_ahds"
+   ]
+  },
+  {
+   "id": "gdv",
+   "name": {
+    "ru": "Вздутие и заворот желудка",
+    "en": "Bloat and twisted stomach (GDV)"
+   },
+   "prior": 0.01,
+   "confirm": {
+    "ru": "Рентген живота; это неотложная операция.",
+    "en": "Belly X-ray; it needs emergency surgery."
+   },
+   "home": {
+    "ru": "Сразу к врачу, без ожидания. Не кормите и не поите. Позвоните в клинику по дороге.",
+    "en": "Go to a vet immediately, don't wait. No food or water. Call the clinic on the way."
+   },
+   "p": {
+    "age_class": {
+     "neonate": 0.01,
+     "puppy": 0.04,
+     "adult": 0.5,
+     "senior": 0.45
+    },
+    "danger": 0.9,
+    "toxin": 0.02,
+    "vaccinated": 0.7,
+    "main": {
+     "vomit": 0.9,
+     "diarrhea": 0.03,
+     "both": 0.07
+    },
+    "ate_garbage": 0.15,
+    "fatty_food": 0.15,
+    "ate_object": 0.05,
+    "food_change": 0.1,
+    "repeated_vomit": 0.8,
+    "blood": {
+     "none": 0.85,
+     "fresh": 0.05,
+     "jam": 0.05,
+     "black": 0.05
+    },
+    "lethargy": 0.85,
+    "not_eating": 0.6,
+    "belly_pain": 0.85,
+    "dewormed": 0.55,
+    "worms_seen": 0.02,
+    "stress": 0.15,
+    "duration": {
+     "hours": 0.95,
+     "days": 0.04,
+     "weeks": 0.01
+    },
+    "weight_loss": 0.05,
+    "drink_more": 0.05,
+    "straining": 0.05,
+    "others_sick": 0.04
+   },
+   "src": {
+    "age_class": "estimate",
+    "danger": "estimate",
+    "toxin": "estimate",
+    "vaccinated": "estimate",
+    "main": "estimate",
+    "ate_garbage": "estimate",
+    "fatty_food": "estimate",
+    "ate_object": "estimate",
+    "food_change": "estimate",
+    "repeated_vomit": "estimate",
+    "blood": "estimate",
+    "lethargy": "estimate",
+    "not_eating": "estimate",
+    "belly_pain": "estimate",
+    "dewormed": "estimate",
+    "worms_seen": "estimate",
+    "stress": "estimate",
+    "duration": "estimate",
+    "weight_loss": "estimate",
+    "drink_more": "estimate",
+    "straining": "estimate",
+    "others_sick": "estimate"
+   },
+   "refs": [
+    "merck_gdv"
+   ]
+  },
+  {
+   "id": "organ",
+   "name": {
+    "ru": "Болезнь другого органа (почки, печень)",
+    "en": "Illness of another organ (kidneys, liver)"
+   },
+   "prior": 0.05,
+   "confirm": {
+    "ru": "Анализы крови и мочи, УЗИ.",
+    "en": "Blood and urine tests, ultrasound."
+   },
+   "home": {
+    "ru": "К врачу в ближайшие дни. Запишите, сколько собака пьёт и ест. Не меняйте корм резко.",
+    "en": "See a vet in the next few days. Note how much the dog drinks and eats. Don't change the food suddenly."
+   },
+   "p": {
+    "age_class": {
+     "neonate": 0.01,
+     "puppy": 0.04,
+     "adult": 0.3,
+     "senior": 0.65
+    },
+    "danger": 0.08,
+    "toxin": 0.03,
+    "vaccinated": 0.7,
+    "main": {
+     "vomit": 0.55,
+     "diarrhea": 0.15,
+     "both": 0.3
+    },
+    "ate_garbage": 0.08,
+    "fatty_food": 0.08,
+    "ate_object": 0.03,
+    "food_change": 0.1,
+    "repeated_vomit": 0.3,
+    "blood": {
+     "none": 0.7,
+     "fresh": 0.1,
+     "jam": 0.05,
+     "black": 0.15
+    },
+    "lethargy": 0.7,
+    "not_eating": 0.65,
+    "belly_pain": 0.2,
+    "dewormed": 0.55,
+    "worms_seen": 0.02,
+    "stress": 0.1,
+    "duration": {
+     "hours": 0.1,
+     "days": 0.3,
+     "weeks": 0.6
+    },
+    "weight_loss": 0.6,
+    "drink_more": 0.7,
+    "straining": 0.05,
+    "others_sick": 0.04
+   },
+   "src": {
+    "age_class": "estimate",
+    "danger": "estimate",
+    "toxin": "estimate",
+    "vaccinated": "estimate",
+    "main": "estimate",
+    "ate_garbage": "estimate",
+    "fatty_food": "estimate",
+    "ate_object": "estimate",
+    "food_change": "estimate",
+    "repeated_vomit": "estimate",
+    "blood": "estimate",
+    "lethargy": "estimate",
+    "not_eating": "estimate",
+    "belly_pain": "estimate",
+    "dewormed": "estimate",
+    "worms_seen": "estimate",
+    "stress": "estimate",
+    "duration": "estimate",
+    "weight_loss": "estimate",
+    "drink_more": "estimate",
+    "straining": "estimate",
+    "others_sick": "estimate"
+   },
+   "refs": [
+    "merck_vomit_owner"
+   ]
+  },
+  {
+   "id": "other",
+   "name": {
+    "ru": "Другая причина (нет в этом модуле)",
+    "en": "Another cause (not in this module)"
+   },
+   "prior": 0.09,
+   "p": {
+    "age_class": {
+     "neonate": 0.05,
+     "puppy": 0.25,
+     "adult": 0.45,
+     "senior": 0.25
+    },
+    "danger": 0.05,
+    "toxin": 0.04,
+    "vaccinated": 0.65,
+    "main": {
+     "vomit": 0.35,
+     "diarrhea": 0.35,
+     "both": 0.3
+    },
+    "ate_garbage": 0.15,
+    "fatty_food": 0.1,
+    "ate_object": 0.05,
+    "food_change": 0.1,
+    "repeated_vomit": 0.2,
+    "blood": {
+     "none": 0.65,
+     "fresh": 0.2,
+     "jam": 0.08,
+     "black": 0.07
+    },
+    "lethargy": 0.35,
+    "not_eating": 0.35,
+    "belly_pain": 0.15,
+    "dewormed": 0.5,
+    "worms_seen": 0.03,
+    "stress": 0.12,
+    "duration": {
+     "hours": 0.3,
+     "days": 0.4,
+     "weeks": 0.3
+    },
+    "weight_loss": 0.15,
+    "drink_more": 0.12,
+    "straining": 0.15,
+    "others_sick": 0.06
+   },
+   "src": {
+    "age_class": "estimate",
+    "danger": "estimate",
+    "toxin": "estimate",
+    "vaccinated": "estimate",
+    "main": "estimate",
+    "ate_garbage": "estimate",
+    "fatty_food": "estimate",
+    "ate_object": "estimate",
+    "food_change": "estimate",
+    "repeated_vomit": "estimate",
+    "blood": "estimate",
+    "lethargy": "estimate",
+    "not_eating": "estimate",
+    "belly_pain": "estimate",
+    "dewormed": "estimate",
+    "worms_seen": "estimate",
+    "stress": "estimate",
+    "duration": "estimate",
+    "weight_loss": "estimate",
+    "drink_more": "estimate",
+    "straining": "estimate",
+    "others_sick": "estimate"
+   },
+   "refs": [
+    "merck_gi_owner"
+   ]
+  }
+ ],
+ "sources": {
+  "merck_gi_owner": {
+   "short": "Merck (owners): Disorders of the Stomach and Intestines in Dogs",
+   "citation": "Merck Veterinary Manual, Disorders of the Stomach and Intestines in Dogs",
+   "url": "https://www.merckvetmanual.com/dog-owners/digestive-disorders-of-dogs/disorders-of-the-stomach-and-intestines-in-dogs"
+  },
+  "merck_vomit_owner": {
+   "short": "Merck (owners): Vomiting in Dogs",
+   "citation": "Merck Veterinary Manual, Vomiting in Dogs",
+   "url": "https://www.merckvetmanual.com/dog-owners/digestive-disorders-of-dogs/vomiting-in-dogs"
+  },
+  "merck_colitis": {
+   "short": "Merck: Colitis in Small Animals",
+   "citation": "Merck Veterinary Manual, Colitis in Small Animals",
+   "url": "https://www.merckvetmanual.com/digestive-system/diseases-of-the-large-intestine-in-small-animals/colitis-in-small-animals"
+  },
+  "merck_parasites_table": {
+   "short": "Merck: Gastrointestinal Parasites of Dogs (table)",
+   "citation": "Merck Veterinary Manual, Gastrointestinal Parasites of Dogs (table)",
+   "url": "https://www.merckvetmanual.com/multimedia/table/gastrointestinal-parasites-of-dogs"
+  },
+  "merck_chronic": {
+   "short": "Merck: Chronic Enteropathies in Small Animals",
+   "citation": "Merck Veterinary Manual, Chronic Enteropathies in Small Animals",
+   "url": "https://www.merckvetmanual.com/digestive-system/diseases-of-the-small-intestine-in-small-animals/chronic-enteropathies-in-small-animals"
+  },
+  "merck_parvo": {
+   "short": "Merck: Canine Parvovirus Infection",
+   "citation": "Merck Veterinary Manual, Canine Parvovirus Infection",
+   "url": "https://www.merckvetmanual.com/digestive-system/infectious-diseases-of-the-gastrointestinal-tract-in-small-animals/canine-parvovirus-infection-parvoviral-enteritis-in-dogs"
+  },
+  "merck_obstruction": {
+   "short": "Merck: Gastrointestinal Obstruction in Small Animals",
+   "citation": "Merck Veterinary Manual, Gastrointestinal Obstruction in Small Animals",
+   "url": "https://www.merckvetmanual.com/digestive-system/surgical-problems-of-the-gastrointestinal-tract-in-small-animals/gastrointestinal-obstruction-in-small-animals"
+  },
+  "merck_pancreatitis_owner": {
+   "short": "Merck (owners): Pancreatitis in Dogs",
+   "citation": "Merck Veterinary Manual, Pancreatitis in Dogs",
+   "url": "https://www.merckvetmanual.com/dog-owners/digestive-disorders-of-dogs/pancreatitis-and-other-disorders-of-the-pancreas-in-dogs"
+  },
+  "merck_ahds": {
+   "short": "Merck: Acute Hemorrhagic Diarrhea Syndrome in Dogs",
+   "citation": "Merck Veterinary Manual, Acute Hemorrhagic Diarrhea Syndrome in Dogs",
+   "url": "https://www.merckvetmanual.com/digestive-system/diseases-of-the-large-intestine-in-small-animals/acute-hemorrhagic-diarrhea-syndrome-in-dogs"
+  },
+  "merck_gdv": {
+   "short": "Merck: Gastric Dilation and Volvulus",
+   "citation": "Merck Veterinary Manual, Gastric Dilation and Volvulus",
+   "url": "https://www.merckvetmanual.com/digestive-system/surgical-problems-of-the-gastrointestinal-tract-in-small-animals/gastric-dilation-and-volvulus-in-small-animals"
+  }
+ },
+ "sources_note": {
+  "ru": "src — откуда взято каждое число p. «estimate» = экспертная оценка (не проверена). refs — где почитать про болезнь в целом. Когда проверили число по источнику, замените «estimate» на id источника в квадратных скобках.",
+  "en": "src: where each p value comes from. \"estimate\" = expert estimate (not checked). refs: where to read about the disease in general. When you check a value against a source, replace \"estimate\" with the source id in square brackets."
+ }
+}

@@ -5,6 +5,7 @@
 Запуск (из папки python/):
     python3 engine.py            # модуль «Зуд, кожа, уши»
     python3 engine.py anemia     # модуль «Бледные дёсны, кровь»
+    python3 engine.py gi         # модуль «Рвота и понос»
     python3 engine.py skin en    # то же на английском
 
 Идея в трёх шагах:
@@ -226,11 +227,15 @@ def run(engine, answer_fn, age="adult"):
         u, head = engine.assess(answers, post)
         rank = engine.ranking(post)
     else:
-        u = "urgent" if any(r["level"] == "urgent" for r in fl) else "check"
+        # самый срочный уровень среди сработавших правил; если ни одно не сработало — default_urgency
+        levels = {r["level"] for r in fl}
+        u = next((x for x in ("emergency", "urgent", "check") if x in levels), s.get("default_urgency", "check"))
         head = engine.heads[u]
         names = {d["id"]: d["name"] for d in engine.diseases}
         rank = sorted(((d, names[d], p) for d, p in post.items()), key=lambda x: -x[2])
     shown = [r for r in rank if r[0] != null and r[2] >= 0.03][:4]
+    if s["urgency"] != "assess" and u == "emergency" and len(order) < s["min_answers_before_stop"]:
+        shown = []   # опасный признак нашли в самом начале: причину не угадываем, сразу к врачу
     nul = next((r[2] for r in rank if r[0] == null), 0)
     return {"urgency": u, "headline": head, "flags": [r["message"] for r in fl],
             "top": [(name, round(100 * p)) for _, name, p in shown], "other": round(100 * nul), "answers": answers}
