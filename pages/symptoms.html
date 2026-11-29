@@ -42,7 +42,7 @@
 #ct .rk .row span:last-child{color:var(--text-accent);white-space:nowrap}
 #ct .pb{height:6px;border-radius:3px;background:var(--border);margin-top:6px;overflow:hidden}#ct .pb i{display:block;height:100%;background:var(--text-accent)}
 #ct .det{margin-top:8px;font-size:13.5px}#ct .det p{margin:6px 0}#ct .det u{text-decoration:none;font-weight:650}
-#ct .why{margin:3px 0 0 0;padding-left:16px}
+#ct .why{margin:3px 0 0 0;padding-left:16px}#ct .det .src{font-size:12.5px;opacity:.8}#ct .det .src a{color:inherit}
 #ct .note{font-size:12px;color:var(--text-muted);margin-top:8px}
 #ct .flag.n{border-left-color:var(--text-accent)}
 #ct .qimg img{max-height:66px;max-width:100%}
@@ -61,7 +61,7 @@ const TXT={
   homeDisc:'Это не диагноз. Если собаке тяжело дышать, она падает или сильно кровоточит, сразу звоните ветеринару.',
   howOld:'Сколько лет собаке?',ages:{neonate:'Новорождённый щенок (до 3 недель)',puppy:'Щенок (до 1 года)',adult:'Взрослая (1–7 лет)',senior:'Пожилая (старше 7 лет)'},
   yes:'Да',no:'Нет',dk:'Не знаю',hint:'картинка-подсказка',screening:'Сначала проверяем опасные признаки. ',notDx:'Это не диагноз.',
-  yesShort:'да',noShort:'нет',why:'Почему так думаем',vetChecks:'Что проверит врач:',doNow:'Что можно сделать сейчас:',
+  yesShort:'да',noShort:'нет',why:'Почему так думаем',vetChecks:'Что проверит врач:',doNow:'Что можно сделать сейчас:',srcT:'Откуда эти числа:',srcLit:(k,n)=>`${k} из ${n} чисел взяты из исследований`,srcNone:'все числа пока экспертные оценки, ещё не проверены',srcRest:'остальные экспертные оценки',readMore:'Почитать:',
   likely:'На что это больше всего похоже',likelySub:'По вашим ответам. Это не диагноз. Нажмите на строку, чтобы открыть подробности.',
   noCause:'Ответы не указывают на конкретную причину из этого модуля.',
   lowConf:'Ответы подходят к нескольким причинам примерно одинаково. Отличить их может только осмотр врача.',
@@ -77,7 +77,7 @@ const TXT={
   homeDisc:'This is not a diagnosis. If the dog struggles to breathe, collapses or bleeds heavily, call a vet right away.',
   howOld:'How old is the dog?',ages:{neonate:'Newborn puppy (under 3 weeks)',puppy:'Puppy (under 1 year)',adult:'Adult (1–7 years)',senior:'Senior (over 7 years)'},
   yes:'Yes',no:'No',dk:"Don't know",hint:'hint picture',screening:'First we check for danger signs. ',notDx:'This is not a diagnosis.',
-  yesShort:'yes',noShort:'no',why:'Why we think so',vetChecks:'What the vet will check:',doNow:'What you can do now:',
+  yesShort:'yes',noShort:'no',why:'Why we think so',vetChecks:'What the vet will check:',doNow:'What you can do now:',srcT:'Where these numbers come from:',srcLit:(k,n)=>`${k} of ${n} numbers come from studies`,srcNone:'all numbers are expert estimates, not yet checked',srcRest:'the rest are expert estimates',readMore:'Read more:',
   likely:'What it most likely is',likelySub:'Based on your answers. This is not a diagnosis. Tap a row to see details.',
   noCause:"Your answers don't point to a specific cause in this module.",
   lowConf:'Your answers fit several causes about equally. Only a vet exam can tell them apart.',
@@ -94,9 +94,9 @@ const COL={emergency:'var(--text-danger)',urgent:'var(--text-warning)',check:'va
 function buildModule(d){
   const c=Object.assign({},d);c.features=d.questions;
   c.diseases=d.diseases.map(x=>({id:x.id,name:x.name,prior:x.prior}));
-  c.L={};c.info={};for(const x of d.diseases){c.L[x.id]=x.p;if(x.confirm)c.info[x.id]={confirm:x.confirm,home:x.home}}
+  c.L={};c.info={};const src={},refs={};for(const x of d.diseases){c.L[x.id]=x.p;src[x.id]=x.src||{};refs[x.id]=x.refs||[];if(x.confirm)c.info[x.id]={confirm:x.confirm,home:x.home}}
   c.w=d.settings.w;c.min_gain=d.settings.min_gain;
-  return {E:makeEngine(expandModel(c)),set:d.settings,nul:d.settings.null_class,info:c.info,def:d.default_info}}
+  return {E:makeEngine(expandModel(c)),set:d.settings,nul:d.settings.null_class,info:c.info,def:d.default_info,src,refs,sources:d.sources||{}}}
 function mod(){return MODS[st.mod]}
 function ranking(post){const m=mod(),E=m.E;let r;
   if(m.set.urgency==='assess')r=E.clusterRanking(post).map(([id,name,w])=>({id,name,w}));
@@ -133,7 +133,13 @@ function question(q){const pct=Math.min(95,Math.round(100*(st.order.length+1)/(m
 <div class="disc">${q.screening?t.screening:''}${t.notDx}</div>`}
 function detail(x){const m=mod();const inf=m.info[x.id]||m.def||{confirm:'',home:''};const w=why(x.id);
   return `<div class="det">${w.length?`<u>${t.why}</u><ul class="why">${w.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`:''}
-<p><u>${t.vetChecks}</u> ${esc(inf.confirm)}</p><p><u>${t.doNow}</u> ${esc(inf.home)}</p></div>`}
+<p><u>${t.vetChecks}</u> ${esc(inf.confirm)}</p><p><u>${t.doNow}</u> ${esc(inf.home)}</p>${srcInfo(x.id)}</div>`}
+function srcInfo(id){const m=mod(),M=m.E.M;const members=(M.clusters[id]&&M.clusters[id].members)||[id];let n=0,k=0;const cited=new Set(),rf=new Set();
+  for(const d of members){for(const q in (m.src[d]||{})){n++;const v=m.src[d][q];if(Array.isArray(v)){k++;v.forEach(x=>cited.add(x))}}(m.refs[d]||[]).forEach(x=>rf.add(x))}
+  if(!n)return '';const S=m.sources,link=x=>S[x]?(S[x].url?`<a href="${esc(S[x].url)}" target="_blank" rel="noopener">${esc(S[x].short)}</a>`:esc(S[x].short)):'';
+  const lit=k?`${t.srcLit(k,n)} (${[...cited].map(link).join(', ')}), ${t.srcRest}.`:`${t.srcNone}.`;
+  const more=rf.size?` ${t.readMore} ${[...rf].map(link).join(', ')}.`:'';
+  return `<p class="src"><u>${t.srcT}</u> ${lit}${more}</p>`}
 let last=null;
 function answerList(){const M=mod().E.M;const out=[`${t.howOld} ${t.ages[st.answers.age_class]}`];
   for(const f of st.order){const F=M.features[f];const o=st.answers[f];
