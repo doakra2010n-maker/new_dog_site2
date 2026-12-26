@@ -41,7 +41,7 @@ const TXT={
  ru:{tabs:['Профиль','Для врача'],months:['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'],
   setDate:'укажите дату',overdue:'просрочено',thisMonth:'в этом месяце',until:'до ',reminders:'Напоминания',remNote:'Интервалы примерные: точный график назначает врач и зависит от препарата.',tips:'Советы',
   profTitle:'Профиль собаки',profIntro:'Заполните один раз. Приложение будет напоминать о прививках и обработках и подстроит советы под породу.',
-  name:'Кличка',age:'Возраст',kg:'Вес, кг',breed:'Тип породы',local:'Демо. Данные хранятся только на этом устройстве.',
+  name:'Кличка',age:'Возраст',kg:'Вес, кг',breed:'Тип породы',local:'Данные хранятся только на этом устройстве.',kgErr:'Вес должен быть от 0,5 до 100 кг.',
   date:'Дата',dog:'Собака',noKg:'вес не указан',kgU:' кг',worryL:'Что беспокоит',medsL:'Лекарства и корм',
   symH:'Симптомы',result:'Итог',likely:'На что похоже',important:'Важно',answers:'Ответы владельца',
   toxH:'Съела',checkH:'Просто проверить',findings:'Находки',noFindings:'ничего тревожного',notChecked:'не проверено',
@@ -51,7 +51,7 @@ const TXT={
  en:{tabs:['Profile','For the vet'],months:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
   setDate:'enter a date',overdue:'overdue',thisMonth:'this month',until:'until ',reminders:'Reminders',remNote:'Intervals are approximate: the exact schedule is set by the vet and depends on the product.',tips:'Tips',
   profTitle:'Dog profile',profIntro:'Fill in once. The app will remind you about vaccinations and treatments and adapt tips to the breed.',
-  name:'Name',age:'Age',kg:'Weight, kg',breed:'Breed type',local:'Demo. Data is stored only on this device.',
+  name:'Name',age:'Age',kg:'Weight, kg',breed:'Breed type',local:'Data is stored only on this device.',kgErr:'Weight must be between 0.5 and 100 kg.',
   date:'Date',dog:'Dog',noKg:'weight not given',kgU:' kg',worryL:'Concern',medsL:'Medicines and food',
   symH:'Symptoms',result:'Result',likely:'Most likely',important:'Important',answers:'Owner answers',
   toxH:'Ate',checkH:'Just checking',findings:'Findings',noFindings:'nothing worrying',notChecked:'not checked',
@@ -77,7 +77,7 @@ function sel(id,arr){return `<select data-f="${id}">${arr.map(x=>`<option value=
 function month(r){return `<label>${esc(r.field)}<input data-f="${r.id}" type="month" value="${esc(S[r.id])}"></label>`}
 function prof(){const R=P.reminders;V.innerHTML=`<h1>${t.profTitle}</h1><div class="mute">${t.profIntro}</div>
 <label>${t.name}<input data-f="name" value="${esc(S.name)}"></label>
-<div class="two"><label>${t.age}${sel('age',P.ages)}</label><label>${t.kg}<input data-f="kg" type="number" min="0.5" step="0.1" value="${esc(S.kg)}"></label></div>
+<div class="two"><label>${t.age}${sel('age',P.ages)}</label><label>${t.kg}<input data-f="kg" type="number" min="0.5" max="100" step="0.1" value="${esc(S.kg)}"><span id="kgErr" class="small" style="color:var(--text-warning)"></span></label></div>
 <label>${t.breed}${sel('breed',P.breeds)}</label>
 ${R.length?month(R[0]):''}<div class="two">${R.slice(1).map(month).join('')}</div>
 <div id="rem">${remHTML()}</div><div class="disc">${t.local}</div>`}
@@ -102,7 +102,8 @@ ${has?'':`<div class="small" style="margin-top:10px">${t.noRes}</div>`}
 ${has?`<button class="btn sec" data-a="clear">${t.clear}</button>`:''}`}
 function draw(){document.querySelectorAll('#pp .tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));if(tab==='prof')prof();else vet()}
 document.querySelector('#pp .tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b&&P){tab=b.dataset.t;draw()}});
-V.addEventListener('input',e=>{const el=e.target;if(el.dataset.f){S[el.dataset.f]=el.value;save();const r=document.getElementById('rem');if(r)r.innerHTML=remHTML();const s=document.getElementById('sum');if(s)s.textContent=summary()}});
+V.addEventListener('input',e=>{const el=e.target;if(el.dataset.f==='kg'){const k=parseFloat(el.value);const bad=el.value!==''&&!(k>=0.5&&k<=100);const m=document.getElementById('kgErr');if(m)m.textContent=bad?t.kgErr:'';if(bad)return}
+ if(el.dataset.f){S[el.dataset.f]=el.value;save();const r=document.getElementById('rem');if(r)r.innerHTML=remHTML();const s=document.getElementById('sum');if(s)s.textContent=summary()}});
 V.addEventListener('change',e=>{const el=e.target;if(el.tagName==='SELECT'&&el.dataset.f){S[el.dataset.f]=el.value;save();const r=document.getElementById('rem');if(r)r.innerHTML=remHTML()}});
 V.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;const cp=document.getElementById('cpy');
  if(el.dataset.a==='clear'){clearHist();vet()}

@@ -1,0 +1,1574 @@
+{
+ "about": {
+  "ru": "Модуль «Не ест, вялость». Все вероятности — предварительные оценки, ещё не проверены ветеринаром.",
+  "en": "Not eating and lethargy module. All probabilities are preliminary estimates, not yet checked by a vet."
+ },
+ "how_to_edit": {
+  "ru": "prior — начальная вероятность причины. p — вероятность ответа «да» на каждый вопрос при этой причине (для вопросов с вариантами — вероятность каждого варианта; сумма по вариантам = 1). red_flags — правила опасных признаков, они важнее вероятностей. default_urgency — что показать, если ни одно правило не сработало.",
+  "en": "prior: starting probability of the cause. p: probability of answering yes to each question for this cause (for multiple-choice questions, the probability of each option; options add up to 1). red_flags: danger-sign rules; they override the probabilities. default_urgency: what to show when no rule fires."
+ },
+ "settings": {
+  "max_questions": 12,
+  "stop_when_top_cause_reaches": 0.85,
+  "min_answers_before_stop": 5,
+  "demo": true,
+  "urgency": "flags",
+  "default_urgency": "watch",
+  "w": 0.7,
+  "min_gain": 0.01,
+  "null_class": "other"
+ },
+ "screening": [
+  "danger",
+  "heat_now",
+  "toxin",
+  "female_intact"
+ ],
+ "red_flags": [
+  {
+   "id": "danger",
+   "level": "emergency",
+   "all": [
+    "danger"
+   ],
+   "message": {
+    "ru": "Опасные признаки: к врачу сейчас и позвоните в клинику по дороге. Держите собаку в тепле (если не перегрелась) и двигайте как можно меньше.",
+    "en": "Danger signs: go to a vet now and call the clinic on the way. Keep the dog warm (unless it is overheated) and move it as little as possible."
+   }
+  },
+  {
+   "id": "heatstroke",
+   "level": "emergency",
+   "all": [
+    "heat_now"
+   ],
+   "message": {
+    "ru": "Похоже на тепловой удар. Сейчас: уведите в тень, смачивайте прохладной (не ледяной) водой живот и лапы, включите вентилятор, давайте пить понемногу — и сразу везите к врачу. Даже если стало лучше, врач нужен: перегрев повреждает органы.",
+    "en": "Looks like heatstroke. Now: move to shade, wet the belly and paws with cool (not ice-cold) water, use a fan, offer small sips of water, and go to a vet right away. Even if the dog seems better, it needs a vet: overheating damages organs."
+   }
+  },
+  {
+   "id": "toxin",
+   "level": "emergency",
+   "all": [
+    "toxin"
+   ],
+   "message": {
+    "ru": "Возможно отравление: звоните врачу сейчас и возьмите упаковку. Во вкладке «Съел что-то?» можно оценить дозу.",
+    "en": "Possible poisoning: call a vet now and bring the package. The “Ate something?” tab can estimate the dose."
+   }
+  },
+  {
+   "id": "pyometra",
+   "level": "urgent",
+   "all": [
+    "female_intact",
+    "recent_heat"
+   ],
+   "message": {
+    "ru": "Нестерилизованная сука, вялая после течки: это может быть пиометра (гной в матке). Это опасно для жизни — к врачу сегодня, не ждите до завтра.",
+    "en": "An unspayed female, lethargic after her heat: this may be pyometra (pus in the uterus). It is life-threatening: see a vet today, don't wait until tomorrow."
+   }
+  },
+  {
+   "id": "pyometra_thirst",
+   "level": "urgent",
+   "all": [
+    "female_intact",
+    "drink_more"
+   ],
+   "message": {
+    "ru": "Нестерилизованная сука, вялая и пьёт намного больше: нужно исключить пиометру (гной в матке). К врачу сегодня.",
+    "en": "An unspayed female, lethargic and drinking much more: pyometra (pus in the uterus) must be ruled out. See a vet today."
+   }
+  },
+  {
+   "id": "discharge",
+   "level": "urgent",
+   "all": [
+    "discharge"
+   ],
+   "message": {
+    "ru": "Гнойные или кровянистые выделения из петли у вялой собаки: к врачу сегодня.",
+    "en": "Pus or bloody discharge from the vulva in a lethargic dog: see a vet today."
+   }
+  },
+  {
+   "id": "tick_blood",
+   "level": "urgent",
+   "all": [],
+   "message": {
+    "ru": "Тёмная моча или желтизна: это может быть пироплазмоз (после клеща) или болезнь печени. К врачу сегодня.",
+    "en": "Dark urine or a yellow tint: this may be babesiosis (after a tick) or liver disease. See a vet today."
+   },
+   "any": [
+    "dark_urine",
+    "yellow"
+   ]
+  },
+  {
+   "id": "neonate",
+   "level": "urgent",
+   "all": [
+    "age_class=neonate"
+   ],
+   "message": {
+    "ru": "Новорождённые щенки слабеют очень быстро. К врачу сегодня.",
+    "en": "Newborn puppies weaken very fast. See a vet today."
+   }
+  },
+  {
+   "id": "long",
+   "level": "urgent",
+   "all": [
+    "duration=longer"
+   ],
+   "message": {
+    "ru": "Не ест или вялая больше 3 дней (или это повторяется): к врачу сегодня или завтра.",
+    "en": "Off food or lethargic for more than 3 days (or it keeps happening): see a vet today or tomorrow."
+   }
+  },
+  {
+   "id": "puppy",
+   "level": "check",
+   "all": [
+    "age_class=puppy"
+   ],
+   "message": {
+    "ru": "Щенки быстро слабеют без еды: если щенок не ест больше 12 часов, к врачу.",
+    "en": "Puppies weaken fast without food: if the puppy hasn't eaten for more than 12 hours, see a vet."
+   }
+  },
+  {
+   "id": "days",
+   "level": "check",
+   "all": [
+    "duration=days"
+   ],
+   "message": {
+    "ru": "Не ест или вялая уже больше суток: покажите врачу в ближайшие дни; если хуже — сразу.",
+    "en": "Off food or lethargic for more than a day: see a vet in the next few days; if worse, go right away."
+   }
+  },
+  {
+   "id": "cough",
+   "level": "check",
+   "all": [
+    "cough"
+   ],
+   "message": {
+    "ru": "Кашель или частое дыхание в покое: покажите врачу в ближайшие дни. Если дыхание тяжёлое или дёсны синеют — сразу.",
+    "en": "Coughing or fast breathing at rest: see a vet in the next few days. If breathing is hard or the gums turn blue, go right away."
+   }
+  },
+  {
+   "id": "signs",
+   "level": "check",
+   "all": [],
+   "message": {
+    "ru": "Есть признаки, которые нужно показать врачу (боль, жажда, похудение, проблемы во рту): запишитесь в ближайшие дни.",
+    "en": "There are signs a vet should see (pain, thirst, weight loss, mouth problems): book a visit in the next few days."
+   },
+   "any": [
+    "pain",
+    "drink_more",
+    "weight_loss",
+    "mouth"
+   ]
+  },
+  {
+   "id": "senior",
+   "level": "check",
+   "all": [
+    "age_class=senior"
+   ],
+   "message": {
+    "ru": "У пожилых собак вялость чаще связана с болезнями органов. Если не проходит за сутки — к врачу.",
+    "en": "In older dogs, lethargy is more often linked to organ disease. If it doesn't pass within a day, see a vet."
+   }
+  },
+  {
+   "id": "vaccine_note",
+   "level": "note",
+   "all": [
+    "vaccine_recent"
+   ],
+   "message": {
+    "ru": "Лёгкая вялость 1–2 дня после прививки бывает часто. Если опухла морда, сыпь, рвота или трудно дышать — к врачу сразу.",
+    "en": "Mild tiredness for 1–2 days after a vaccine is common. If the face swells, there is a rash, vomiting or trouble breathing, go to a vet right away."
+   }
+  },
+  {
+   "id": "gi_note",
+   "level": "note",
+   "all": [
+    "vomit_diarrhea"
+   ],
+   "message": {
+    "ru": "Есть рвота или понос: пройдите также модуль «Рвота и понос», он задаст более точные вопросы.",
+    "en": "There is vomiting or diarrhea: also try the “Vomiting and diarrhea” module, which asks more precise questions."
+   }
+  }
+ ],
+ "heads": {
+  "emergency": {
+   "ru": "ЭКСТРЕННО: поезжайте к ветеринару сейчас.",
+   "en": "EMERGENCY: go to a vet now."
+  },
+  "urgent": {
+   "ru": "СРОЧНО: нужен осмотр ветеринара сегодня.",
+   "en": "URGENT: the dog needs a vet exam today."
+  },
+  "check": {
+   "ru": "Не экстренно. Покажите собаку врачу в ближайшие дни.",
+   "en": "Not an emergency. Take the dog to a vet in the next few days."
+  },
+  "watch": {
+   "ru": "Опасных признаков не найдено. Наблюдайте сутки: вода рядом, предлагайте немного любимой еды. Если за 24 часа не начнёт есть, стало хуже или появились новые признаки — к врачу.",
+   "en": "No danger signs found. Watch for a day: keep water nearby and offer a little favourite food. If not eating within 24 hours, worse, or new signs appear, see a vet."
+  }
+ },
+ "clusters": {},
+ "questions": {
+  "age_class": {
+   "text": {
+    "ru": "Возраст",
+    "en": "Age"
+   },
+   "mode": "auto",
+   "kind": "categorical",
+   "options": {
+    "neonate": "",
+    "puppy": "",
+    "adult": "",
+    "senior": ""
+   }
+  },
+  "danger": {
+   "text": {
+    "ru": "Есть ли что-то из этого: собака упала или не может встать; дёсны белые, бледные или синие; тяжело дышит в покое; живот вздут и твёрдый; судороги; почти не реагирует на вас?",
+    "en": "Do you see any of these: the dog collapsed or can't stand; gums white, pale or blue; hard breathing at rest; a swollen, hard belly; seizures; barely responds to you?"
+   },
+   "short": {
+    "ru": "опасные признаки",
+    "en": "danger signs"
+   },
+   "kind": "binary"
+  },
+  "heat_now": {
+   "text": {
+    "ru": "Собака была на жаре, на солнце или в закрытой машине, и сейчас сильно дышит с открытой пастью, шатается или у неё ярко-красные дёсны?",
+    "en": "Was the dog in the heat, sun or a closed car, and now pants hard with the mouth open, is unsteady or has bright red gums?"
+   },
+   "short": {
+    "ru": "тепловой удар",
+    "en": "heatstroke signs"
+   },
+   "kind": "binary"
+  },
+  "toxin": {
+   "text": {
+    "ru": "Могла ли собака съесть яд или опасное: крысиную приманку, лекарства людей, шоколад, ксилит (жвачка), виноград или изюм, удобрения, антифриз?",
+    "en": "Could the dog have eaten poison or something dangerous: rat bait, human medicines, chocolate, xylitol (gum), grapes or raisins, fertilizer, antifreeze?"
+   },
+   "short": {
+    "ru": "мог съесть яд",
+    "en": "possible poison"
+   },
+   "kind": "binary"
+  },
+  "vomit_diarrhea": {
+   "text": {
+    "ru": "Есть рвота или понос?",
+    "en": "Is there vomiting or diarrhea?"
+   },
+   "short": {
+    "ru": "рвота или понос",
+    "en": "vomiting or diarrhea"
+   },
+   "kind": "binary"
+  },
+  "female_intact": {
+   "text": {
+    "ru": "Это девочка, которую не стерилизовали?",
+    "en": "Is this a female dog that is not spayed?"
+   },
+   "short": {
+    "ru": "нестерилизованная сука",
+    "en": "unspayed female"
+   },
+   "kind": "binary"
+  },
+  "recent_heat": {
+   "text": {
+    "ru": "Течка была 2–8 недель назад?",
+    "en": "Was her last heat 2–8 weeks ago?"
+   },
+   "short": {
+    "ru": "течка недавно",
+    "en": "recent heat"
+   },
+   "kind": "binary",
+   "ask_if": {
+    "female_intact": [
+     "yes"
+    ]
+   }
+  },
+  "discharge": {
+   "text": {
+    "ru": "Из петли (половых органов) есть выделения: гной, кровь или неприятный запах?",
+    "en": "Is there discharge from the vulva: pus, blood or a bad smell?"
+   },
+   "short": {
+    "ru": "выделения из петли",
+    "en": "vulvar discharge"
+   },
+   "kind": "binary",
+   "ask_if": {
+    "female_intact": [
+     "yes"
+    ]
+   }
+  },
+  "drink_more": {
+   "text": {
+    "ru": "Пьёт и писает намного больше обычного?",
+    "en": "Drinking and urinating much more than usual?"
+   },
+   "short": {
+    "ru": "пьёт больше",
+    "en": "drinks more"
+   },
+   "kind": "binary"
+  },
+  "vaccine_recent": {
+   "text": {
+    "ru": "Прививку делали за последние 2 дня?",
+    "en": "Was the dog vaccinated in the last 2 days?"
+   },
+   "short": {
+    "ru": "недавняя прививка",
+    "en": "recent vaccine"
+   },
+   "kind": "binary"
+  },
+  "hot_weather": {
+   "text": {
+    "ru": "Последние дни очень жарко, и собака много была на улице?",
+    "en": "Has it been very hot lately, with the dog outside a lot?"
+   },
+   "short": {
+    "ru": "жара",
+    "en": "hot weather"
+   },
+   "kind": "binary"
+  },
+  "activity": {
+   "text": {
+    "ru": "Перед этим была очень долгая прогулка, игра или поездка?",
+    "en": "Was there a very long walk, play session or trip just before?"
+   },
+   "short": {
+    "ru": "много нагрузки",
+    "en": "a lot of activity"
+   },
+   "kind": "binary"
+  },
+  "ticks": {
+   "text": {
+    "ru": "Снимали с собаки клещей за последние 3 недели?",
+    "en": "Have you removed ticks from the dog in the last 3 weeks?"
+   },
+   "short": {
+    "ru": "клещи",
+    "en": "ticks"
+   },
+   "kind": "binary"
+  },
+  "dark_urine": {
+   "text": {
+    "ru": "Моча тёмная: коричневая, красная или цвета чая?",
+    "en": "Is the urine dark: brown, red or tea-coloured?"
+   },
+   "short": {
+    "ru": "тёмная моча",
+    "en": "dark urine"
+   },
+   "kind": "binary"
+  },
+  "yellow": {
+   "text": {
+    "ru": "Белки глаз, дёсны или кожа желтоватые?",
+    "en": "Are the whites of the eyes, gums or skin yellowish?"
+   },
+   "short": {
+    "ru": "желтизна",
+    "en": "yellow tint"
+   },
+   "kind": "binary"
+  },
+  "mouth": {
+   "text": {
+    "ru": "Плохо пахнет изо рта, течёт слюна, роняет еду или жуёт одной стороной?",
+    "en": "Bad breath, drooling, dropping food or chewing on one side?"
+   },
+   "short": {
+    "ru": "проблемы во рту",
+    "en": "mouth problems"
+   },
+   "kind": "binary"
+  },
+  "pain": {
+   "text": {
+    "ru": "Скулит, когда трогают или берут на руки, горбится, не хочет вставать или прыгать?",
+    "en": "Does it whine when touched or picked up, hunch, not want to get up or jump?"
+   },
+   "short": {
+    "ru": "признаки боли",
+    "en": "pain signs"
+   },
+   "kind": "binary"
+  },
+  "cough": {
+   "text": {
+    "ru": "Кашляет или быстро дышит во сне или в покое, быстро устаёт на прогулке?",
+    "en": "Coughing, or breathing fast while asleep or at rest, tiring quickly on walks?"
+   },
+   "short": {
+    "ru": "кашель, частое дыхание",
+    "en": "cough, fast breathing"
+   },
+   "kind": "binary"
+  },
+  "nasal": {
+   "text": {
+    "ru": "Есть насморк, чихание или выделения из глаз и носа?",
+    "en": "Runny nose, sneezing, or discharge from the eyes and nose?"
+   },
+   "short": {
+    "ru": "насморк",
+    "en": "runny nose"
+   },
+   "kind": "binary"
+  },
+  "change": {
+   "text": {
+    "ru": "Недавно были перемены: переезд, новый человек или животное, кто-то уехал, ремонт, салют?",
+    "en": "Any recent changes: a move, a new person or pet, someone left, building work, fireworks?"
+   },
+   "short": {
+    "ru": "перемены дома",
+    "en": "changes at home"
+   },
+   "kind": "binary"
+  },
+  "treats": {
+   "text": {
+    "ru": "Лакомства и вкусную еду берёт охотно, отказывается только от обычного корма?",
+    "en": "Does it happily take treats and tasty food, and refuse only its usual food?"
+   },
+   "short": {
+    "ru": "берёт лакомства",
+    "en": "takes treats"
+   },
+   "kind": "binary"
+  },
+  "weight_loss": {
+   "text": {
+    "ru": "Худеет за последние недели?",
+    "en": "Losing weight over the last weeks?"
+   },
+   "short": {
+    "ru": "худеет",
+    "en": "weight loss"
+   },
+   "kind": "binary"
+  },
+  "duration": {
+   "text": {
+    "ru": "Как долго собака не ест или вялая?",
+    "en": "How long has the dog been off food or lethargic?"
+   },
+   "short": {
+    "ru": "сколько длится",
+    "en": "duration"
+   },
+   "kind": "categorical",
+   "options": {
+    "hours": {
+     "ru": "Меньше суток",
+     "en": "Less than a day"
+    },
+    "days": {
+     "ru": "1–3 дня",
+     "en": "1–3 days"
+    },
+    "longer": {
+     "ru": "Больше 3 дней или повторяется",
+     "en": "More than 3 days, or it keeps coming back"
+    }
+   }
+  }
+ },
+ "diseases": [
+  {
+   "id": "mild",
+   "name": {
+    "ru": "Временная усталость или лёгкое недомогание",
+    "en": "Temporary tiredness or a mild upset"
+   },
+   "prior": 0.2,
+   "confirm": {
+    "ru": "Осмотр, измерение температуры.",
+    "en": "Exam, taking the temperature."
+   },
+   "home": {
+    "ru": "Покой, вода всегда рядом, предлагайте немного любимой еды. Если за 24 часа не начнёт есть или станет хуже — к врачу.",
+    "en": "Rest, water always nearby, offer a little favourite food. If not eating within 24 hours, or worse, see a vet."
+   },
+   "p": {
+    "age_class": {
+     "neonate": 0.01,
+     "puppy": 0.25,
+     "adult": 0.55,
+     "senior": 0.19
+    },
+    "danger": 0.01,
+    "heat_now": 0.02,
+    "toxin": 0.03,
+    "vomit_diarrhea": 0.3,
+    "female_intact": 0.3,
+    "recent_heat": 0.2,
+    "discharge": 0.05,
+    "drink_more": 0.1,
+    "vaccine_recent": 0.04,
+    "hot_weather": 0.3,
+    "activity": 0.6,
+    "ticks": 0.2,
+    "dark_urine": 0.03,
+    "yellow": 0.02,
+    "mouth": 0.05,
+    "pain": 0.07,
+    "cough": 0.05,
+    "nasal": 0.05,
+    "change": 0.12,
+    "treats": 0.55,
+    "weight_loss": 0.05,
+    "duration": {
+     "hours": 0.65,
+     "days": 0.3,
+     "longer": 0.05
+    }
+   },
+   "src": {
+    "age_class": "estimate",
+    "danger": "estimate",
+    "heat_now": "estimate",
+    "toxin": "estimate",
+    "vomit_diarrhea": "estimate",
+    "female_intact": "estimate",
+    "recent_heat": "estimate",
+    "discharge": "estimate",
+    "drink_more": "estimate",
+    "vaccine_recent": "estimate",
+    "hot_weather": "estimate",
+    "activity": "estimate",
+    "ticks": "estimate",
+    "dark_urine": "estimate",
+    "yellow": "estimate",
+    "mouth": "estimate",
+    "pain": "estimate",
+    "cough": "estimate",
+    "nasal": "estimate",
+    "change": "estimate",
+    "treats": "estimate",
+    "weight_loss": "estimate",
+    "duration": "estimate"
+   },
+   "refs": [
+    "merck_gi_intro_owner"
+   ]
+  },
+  {
+   "id": "stress",
+   "name": {
+    "ru": "Стресс или перемены дома",
+    "en": "Stress or changes at home"
+   },
+   "prior": 0.1,
+   "confirm": {
+    "ru": "Осмотр, чтобы исключить болезнь.",
+    "en": "Exam to rule out illness."
+   },
+   "home": {
+    "ru": "Спокойный режим, привычное место и время еды, больше внимания. Не меняйте корм. Если не ест больше суток — к врачу.",
+    "en": "Keep a calm routine, the usual place and feeding times, more attention. Don't change the food. If not eating for more than a day, see a vet."
+   },
+   "p": {
+    "age_class": {
+     "neonate": 0.01,
+     "puppy": 0.2,
+     "adult": 0.6,
+     "senior": 0.19
+    },
+    "danger": 0.01,
+    "heat_now": 0.02,
+    "toxin": 0.03,
+    "vomit_diarrhea": 0.1,
+    "female_intact": 0.3,
+    "recent_heat": 0.2,
+    "discharge": 0.05,
+    "drink_more": 0.1,
+    "vaccine_recent": 0.04,
+    "hot_weather": 0.2,
+    "activity": 0.15,
+    "ticks": 0.2,
+    "dark_urine": 0.03,
+    "yellow": 0.02,
+    "mouth": 0.05,
+    "pain": 0.05,
+    "cough": 0.05,
+    "nasal": 0.05,
+    "change": 0.85,
+    "treats": 0.6,
+    "weight_loss": 0.1,
+    "duration": {
+     "hours": 0.3,
+     "days": 0.5,
+     "longer": 0.2
+    }
+   },
+   "src": {
+    "age_class": "estimate",
+    "danger": "estimate",
+    "heat_now": "estimate",
+    "toxin": "estimate",
+    "vomit_diarrhea": "estimate",
+    "female_intact": "estimate",
+    "recent_heat": "estimate",
+    "discharge": "estimate",
+    "drink_more": "estimate",
+    "vaccine_recent": "estimate",
+    "hot_weather": "estimate",
+    "activity": "estimate",
+    "ticks": "estimate",
+    "dark_urine": "estimate",
+    "yellow": "estimate",
+    "mouth": "estimate",
+    "pain": "estimate",
+    "cough": "estimate",
+    "nasal": "estimate",
+    "change": "estimate",
+    "treats": "estimate",
+    "weight_loss": "estimate",
+    "duration": "estimate"
+   },
+   "refs": [
+    "merck_gi_intro_owner"
+   ]
+  },
+  {
+   "id": "vaccine",
+   "name": {
+    "ru": "Реакция на прививку",
+    "en": "Reaction to a vaccine"
+   },
+   "prior": 0.05,
+   "confirm": {
+    "ru": "Осмотр; врач запишет реакцию в паспорт.",
+    "en": "Exam; the vet notes the reaction in the passport."
+   },
+   "home": {
+    "ru": "Лёгкая вялость 1–2 дня после прививки бывает часто и проходит сама. Если опухла морда, сыпь, рвота или трудно дышать — к врачу сразу.",
+    "en": "Mild tiredness for 1–2 days after a vaccine is common and passes. If the face swells, there is a rash, vomiting or trouble breathing, go to a vet right away."
+   },
+   "p": {
+    "age_class": {
+     "neonate": 0.02,
+     "puppy": 0.6,
+     "adult": 0.3,
+     "senior": 0.08
+    },
+    "danger": 0.05,
+    "heat_now": 0.02,
+    "toxin": 0.03,
+    "vomit_diarrhea": 0.1,
+    "female_intact": 0.3,
+    "recent_heat": 0.2,
+    "discharge": 0.05,
+    "drink_more": 0.1,
+    "vaccine_recent": 0.97,
+    "hot_weather": 0.2,
+    "activity": 0.1,
+    "ticks": 0.2,
+    "dark_urine": 0.03,
+    "yellow": 0.02,
+    "mouth": 0.05,
+    "pain": 0.1,
+    "cough": 0.05,
+    "nasal": 0.08,
+    "change": 0.12,
+    "treats": 0.4,
+    "weight_loss": 0.03,
+    "duration": {
+     "hours": 0.7,
+     "days": 0.28,
+     "longer": 0.02
+    }
+   },
+   "src": {
+    "age_class": "estimate",
+    "danger": "estimate",
+    "heat_now": "estimate",
+    "toxin": "estimate",
+    "vomit_diarrhea": "estimate",
+    "female_intact": "estimate",
+    "recent_heat": "estimate",
+    "discharge": "estimate",
+    "drink_more": "estimate",
+    "vaccine_recent": "estimate",
+    "hot_weather": "estimate",
+    "activity": "estimate",
+    "ticks": "estimate",
+    "dark_urine": "estimate",
+    "yellow": "estimate",
+    "mouth": "estimate",
+    "pain": "estimate",
+    "cough": "estimate",
+    "nasal": "estimate",
+    "change": "estimate",
+    "treats": "estimate",
+    "weight_loss": "estimate",
+    "duration": "estimate"
+   },
+   "refs": [
+    "merck_vaccine"
+   ]
+  },
+  {
+   "id": "heat",
+   "name": {
+    "ru": "Перегрев на жаре",
+    "en": "Overheating in hot weather"
+   },
+   "prior": 0.05,
+   "confirm": {
+    "ru": "Измерение температуры, анализы крови при тепловом ударе.",
+    "en": "Temperature check, blood tests after heatstroke."
+   },
+   "home": {
+    "ru": "Уведите в тень или прохладу, дайте воду. Гуляйте рано утром и вечером, не оставляйте собаку в машине. Если сильно дышит, шатается или дёсны ярко-красные — это тепловой удар, к врачу сразу.",
+    "en": "Move to shade or a cool place, give water. Walk early morning and evening, never leave the dog in a car. If panting hard, unsteady or gums bright red, it is heatstroke: go to a vet right away."
+   },
+   "p": {
+    "age_class": {
+     "neonate": 0.01,
+     "puppy": 0.15,
+     "adult": 0.5,
+     "senior": 0.34
+    },
+    "danger": 0.35,
+    "heat_now": 0.8,
+    "toxin": 0.03,
+    "vomit_diarrhea": 0.4,
+    "female_intact": 0.3,
+    "recent_heat": 0.2,
+    "discharge": 0.05,
+    "drink_more": 0.5,
+    "vaccine_recent": 0.04,
+    "hot_weather": 0.9,
+    "activity": 0.5,
+    "ticks": 0.2,
+    "dark_urine": 0.15,
+    "yellow": 0.03,
+    "mouth": 0.1,
+    "pain": 0.07,
+    "cough": 0.1,
+    "nasal": 0.05,
+    "change": 0.12,
+    "treats": 0.2,
+    "weight_loss": 0.03,
+    "duration": {
+     "hours": 0.85,
+     "days": 0.13,
+     "longer": 0.02
+    }
+   },
+   "src": {
+    "age_class": "estimate",
+    "danger": "estimate",
+    "heat_now": "estimate",
+    "toxin": "estimate",
+    "vomit_diarrhea": "estimate",
+    "female_intact": "estimate",
+    "recent_heat": "estimate",
+    "discharge": "estimate",
+    "drink_more": "estimate",
+    "vaccine_recent": "estimate",
+    "hot_weather": "estimate",
+    "activity": "estimate",
+    "ticks": "estimate",
+    "dark_urine": "estimate",
+    "yellow": "estimate",
+    "mouth": "estimate",
+    "pain": "estimate",
+    "cough": "estimate",
+    "nasal": "estimate",
+    "change": "estimate",
+    "treats": "estimate",
+    "weight_loss": "estimate",
+    "duration": "estimate"
+   },
+   "refs": [
+    "merck_emergency"
+   ]
+  },
+  {
+   "id": "dental",
+   "name": {
+    "ru": "Боль во рту или в зубах",
+    "en": "Mouth or tooth pain"
+   },
+   "prior": 0.08,
+   "confirm": {
+    "ru": "Осмотр рта и зубов, иногда снимок зубов.",
+    "en": "Mouth and tooth exam, sometimes dental X-rays."
+   },
+   "home": {
+    "ru": "Давайте мягкую еду (размоченный корм). Покажите врачу в ближайшие дни. Не давайте обезболивающие для людей.",
+    "en": "Give soft food (soaked kibble). See a vet in the next few days. Don't give human painkillers."
+   },
+   "p": {
+    "age_class": {
+     "neonate": 0.005,
+     "puppy": 0.05,
+     "adult": 0.4,
+     "senior": 0.545
+    },
+    "danger": 0.02,
+    "heat_now": 0.02,
+    "toxin": 0.03,
+    "vomit_diarrhea": 0.1,
+    "female_intact": 0.3,
+    "recent_heat": 0.2,
+    "discharge": 0.05,
+    "drink_more": 0.1,
+    "vaccine_recent": 0.04,
+    "hot_weather": 0.2,
+    "activity": 0.1,
+    "ticks": 0.2,
+    "dark_urine": 0.03,
+    "yellow": 0.02,
+    "mouth": 0.85,
+    "pain": 0.15,
+    "cough": 0.05,
+    "nasal": 0.05,
+    "change": 0.12,
+    "treats": 0.15,
+    "weight_loss": 0.25,
+    "duration": {
+     "hours": 0.1,
+     "days": 0.3,
+     "longer": 0.6
+    }
+   },
+   "src": {
+    "age_class": "estimate",
+    "danger": "estimate",
+    "heat_now": "estimate",
+    "toxin": "estimate",
+    "vomit_diarrhea": "estimate",
+    "female_intact": "estimate",
+    "recent_heat": "estimate",
+    "discharge": "estimate",
+    "drink_more": "estimate",
+    "vaccine_recent": "estimate",
+    "hot_weather": "estimate",
+    "activity": "estimate",
+    "ticks": "estimate",
+    "dark_urine": "estimate",
+    "yellow": "estimate",
+    "mouth": "estimate",
+    "pain": "estimate",
+    "cough": "estimate",
+    "nasal": "estimate",
+    "change": "estimate",
+    "treats": "estimate",
+    "weight_loss": "estimate",
+    "duration": "estimate"
+   },
+   "refs": [
+    "merck_dental_owner"
+   ]
+  },
+  {
+   "id": "pain",
+   "name": {
+    "ru": "Боль в спине, суставах или животе",
+    "en": "Pain in the back, joints or belly"
+   },
+   "prior": 0.1,
+   "confirm": {
+    "ru": "Осмотр и прощупывание; иногда рентген.",
+    "en": "Exam and feeling the body; sometimes X-rays."
+   },
+   "home": {
+    "ru": "Покой, мягкая лежанка, никаких прыжков. Не давайте обезболивающие для людей (ибупрофен, парацетамол): они ядовиты. Покажите врачу в ближайшие дни.",
+    "en": "Rest, a soft bed, no jumping. Don't give human painkillers (ibuprofen, paracetamol): they are poisonous. See a vet in the next few days."
+   },
+   "p": {
+    "age_class": {
+     "neonate": 0.005,
+     "puppy": 0.1,
+     "adult": 0.45,
+     "senior": 0.445
+    },
+    "danger": 0.05,
+    "heat_now": 0.02,
+    "toxin": 0.03,
+    "vomit_diarrhea": 0.1,
+    "female_intact": 0.3,
+    "recent_heat": 0.2,
+    "discharge": 0.05,
+    "drink_more": 0.1,
+    "vaccine_recent": 0.04,
+    "hot_weather": 0.2,
+    "activity": 0.3,
+    "ticks": 0.2,
+    "dark_urine": 0.03,
+    "yellow": 0.02,
+    "mouth": 0.05,
+    "pain": 0.85,
+    "cough": 0.05,
+    "nasal": 0.05,
+    "change": 0.12,
+    "treats": 0.35,
+    "weight_loss": 0.1,
+    "duration": {
+     "hours": 0.25,
+     "days": 0.45,
+     "longer": 0.3
+    }
+   },
+   "src": {
+    "age_class": "estimate",
+    "danger": "estimate",
+    "heat_now": "estimate",
+    "toxin": "estimate",
+    "vomit_diarrhea": "estimate",
+    "female_intact": "estimate",
+    "recent_heat": "estimate",
+    "discharge": "estimate",
+    "drink_more": "estimate",
+    "vaccine_recent": "estimate",
+    "hot_weather": "estimate",
+    "activity": "estimate",
+    "ticks": "estimate",
+    "dark_urine": "estimate",
+    "yellow": "estimate",
+    "mouth": "estimate",
+    "pain": "estimate",
+    "cough": "estimate",
+    "nasal": "estimate",
+    "change": "estimate",
+    "treats": "estimate",
+    "weight_loss": "estimate",
+    "duration": "estimate"
+   },
+   "refs": [
+    "merck_msk_owner"
+   ]
+  },
+  {
+   "id": "infection",
+   "name": {
+    "ru": "Инфекция с температурой (например, вирус)",
+    "en": "Infection with fever (for example, a virus)"
+   },
+   "prior": 0.1,
+   "confirm": {
+    "ru": "Температура, анализ крови, иногда тесты на вирусы.",
+    "en": "Temperature, blood test, sometimes virus tests."
+   },
+   "home": {
+    "ru": "Покой, вода, держите отдельно от других собак. Если не ест больше суток или хуже — к врачу.",
+    "en": "Rest, water, keep away from other dogs. If not eating for more than a day, or worse, see a vet."
+   },
+   "p": {
+    "age_class": {
+     "neonate": 0.05,
+     "puppy": 0.4,
+     "adult": 0.4,
+     "senior": 0.15
+    },
+    "danger": 0.1,
+    "heat_now": 0.03,
+    "toxin": 0.03,
+    "vomit_diarrhea": 0.3,
+    "female_intact": 0.3,
+    "recent_heat": 0.2,
+    "discharge": 0.05,
+    "drink_more": 0.2,
+    "vaccine_recent": 0.04,
+    "hot_weather": 0.2,
+    "activity": 0.1,
+    "ticks": 0.2,
+    "dark_urine": 0.05,
+    "yellow": 0.03,
+    "mouth": 0.05,
+    "pain": 0.15,
+    "cough": 0.35,
+    "nasal": 0.45,
+    "change": 0.12,
+    "treats": 0.15,
+    "weight_loss": 0.1,
+    "duration": {
+     "hours": 0.3,
+     "days": 0.55,
+     "longer": 0.15
+    }
+   },
+   "src": {
+    "age_class": "estimate",
+    "danger": "estimate",
+    "heat_now": "estimate",
+    "toxin": "estimate",
+    "vomit_diarrhea": "estimate",
+    "female_intact": "estimate",
+    "recent_heat": "estimate",
+    "discharge": "estimate",
+    "drink_more": "estimate",
+    "vaccine_recent": "estimate",
+    "hot_weather": "estimate",
+    "activity": "estimate",
+    "ticks": "estimate",
+    "dark_urine": "estimate",
+    "yellow": "estimate",
+    "mouth": "estimate",
+    "pain": "estimate",
+    "cough": "estimate",
+    "nasal": "estimate",
+    "change": "estimate",
+    "treats": "estimate",
+    "weight_loss": "estimate",
+    "duration": "estimate"
+   },
+   "refs": [
+    "merck_gi_intro_owner"
+   ]
+  },
+  {
+   "id": "tick",
+   "name": {
+    "ru": "Болезнь после клеща (пироплазмоз и др.)",
+    "en": "Tick-borne disease (babesiosis and others)"
+   },
+   "prior": 0.06,
+   "confirm": {
+    "ru": "Мазок крови и анализ крови на паразитов.",
+    "en": "Blood smear and blood tests for parasites."
+   },
+   "home": {
+    "ru": "К врачу сегодня: пироплазмоз быстро разрушает кровь. Регулярно обрабатывайте от клещей и осматривайте собаку после прогулок.",
+    "en": "See a vet today: babesiosis destroys blood quickly. Use tick protection regularly and check the dog after walks."
+   },
+   "p": {
+    "age_class": {
+     "neonate": 0.01,
+     "puppy": 0.2,
+     "adult": 0.55,
+     "senior": 0.24
+    },
+    "danger": 0.3,
+    "heat_now": 0.03,
+    "toxin": 0.03,
+    "vomit_diarrhea": 0.2,
+    "female_intact": 0.3,
+    "recent_heat": 0.2,
+    "discharge": 0.05,
+    "drink_more": 0.2,
+    "vaccine_recent": 0.04,
+    "hot_weather": 0.25,
+    "activity": 0.15,
+    "ticks": 0.85,
+    "dark_urine": 0.6,
+    "yellow": 0.35,
+    "mouth": 0.05,
+    "pain": 0.3,
+    "cough": 0.05,
+    "nasal": 0.05,
+    "change": 0.12,
+    "treats": 0.1,
+    "weight_loss": 0.15,
+    "duration": {
+     "hours": 0.2,
+     "days": 0.6,
+     "longer": 0.2
+    }
+   },
+   "src": {
+    "age_class": "estimate",
+    "danger": "estimate",
+    "heat_now": "estimate",
+    "toxin": "estimate",
+    "vomit_diarrhea": "estimate",
+    "female_intact": "estimate",
+    "recent_heat": "estimate",
+    "discharge": "estimate",
+    "drink_more": "estimate",
+    "vaccine_recent": "estimate",
+    "hot_weather": "estimate",
+    "activity": "estimate",
+    "ticks": "estimate",
+    "dark_urine": "estimate",
+    "yellow": "estimate",
+    "mouth": "estimate",
+    "pain": "estimate",
+    "cough": "estimate",
+    "nasal": "estimate",
+    "change": "estimate",
+    "treats": "estimate",
+    "weight_loss": "estimate",
+    "duration": "estimate"
+   },
+   "refs": [
+    "merck_babesia"
+   ]
+  },
+  {
+   "id": "pyometra",
+   "name": {
+    "ru": "Пиометра (гной в матке)",
+    "en": "Pyometra (pus in the uterus)"
+   },
+   "prior": 0.03,
+   "confirm": {
+    "ru": "УЗИ матки и анализ крови; обычно нужна операция.",
+    "en": "Ultrasound of the uterus and blood tests; usually needs surgery."
+   },
+   "home": {
+    "ru": "К врачу сегодня, не ждите до завтра: пиометра опасна для жизни. Стерилизация предотвращает её в будущем.",
+    "en": "See a vet today, don't wait until tomorrow: pyometra is life-threatening. Spaying prevents it in the future."
+   },
+   "p": {
+    "age_class": {
+     "neonate": 0.001,
+     "puppy": 0.01,
+     "adult": 0.5,
+     "senior": 0.489
+    },
+    "danger": 0.2,
+    "heat_now": 0.03,
+    "toxin": 0.03,
+    "vomit_diarrhea": 0.4,
+    "female_intact": 0.99,
+    "recent_heat": 0.85,
+    "discharge": 0.7,
+    "drink_more": 0.7,
+    "vaccine_recent": 0.04,
+    "hot_weather": 0.2,
+    "activity": 0.1,
+    "ticks": 0.2,
+    "dark_urine": 0.05,
+    "yellow": 0.03,
+    "mouth": 0.05,
+    "pain": 0.25,
+    "cough": 0.05,
+    "nasal": 0.05,
+    "change": 0.12,
+    "treats": 0.1,
+    "weight_loss": 0.15,
+    "duration": {
+     "hours": 0.15,
+     "days": 0.5,
+     "longer": 0.35
+    }
+   },
+   "src": {
+    "age_class": "estimate",
+    "danger": "estimate",
+    "heat_now": "estimate",
+    "toxin": "estimate",
+    "vomit_diarrhea": "estimate",
+    "female_intact": "estimate",
+    "recent_heat": "estimate",
+    "discharge": "estimate",
+    "drink_more": "estimate",
+    "vaccine_recent": "estimate",
+    "hot_weather": "estimate",
+    "activity": "estimate",
+    "ticks": "estimate",
+    "dark_urine": "estimate",
+    "yellow": "estimate",
+    "mouth": "estimate",
+    "pain": "estimate",
+    "cough": "estimate",
+    "nasal": "estimate",
+    "change": "estimate",
+    "treats": "estimate",
+    "weight_loss": "estimate",
+    "duration": "estimate"
+   },
+   "refs": [
+    "merck_repro_owner",
+    "merck_pyometra"
+   ]
+  },
+  {
+   "id": "organ",
+   "name": {
+    "ru": "Хроническая болезнь органа (почки, печень, гормоны)",
+    "en": "Chronic organ disease (kidneys, liver, hormones)"
+   },
+   "prior": 0.07,
+   "confirm": {
+    "ru": "Анализы крови и мочи, УЗИ.",
+    "en": "Blood and urine tests, ultrasound."
+   },
+   "home": {
+    "ru": "Запишите, сколько собака пьёт и ест. Покажите врачу в ближайшие дни, возьмите с собой мочу в чистой баночке.",
+    "en": "Note how much the dog drinks and eats. See a vet in the next few days; bring a urine sample in a clean jar."
+   },
+   "p": {
+    "age_class": {
+     "neonate": 0.005,
+     "puppy": 0.03,
+     "adult": 0.3,
+     "senior": 0.665
+    },
+    "danger": 0.1,
+    "heat_now": 0.02,
+    "toxin": 0.03,
+    "vomit_diarrhea": 0.35,
+    "female_intact": 0.3,
+    "recent_heat": 0.2,
+    "discharge": 0.05,
+    "drink_more": 0.75,
+    "vaccine_recent": 0.04,
+    "hot_weather": 0.2,
+    "activity": 0.1,
+    "ticks": 0.2,
+    "dark_urine": 0.1,
+    "yellow": 0.3,
+    "mouth": 0.1,
+    "pain": 0.1,
+    "cough": 0.05,
+    "nasal": 0.05,
+    "change": 0.12,
+    "treats": 0.2,
+    "weight_loss": 0.65,
+    "duration": {
+     "hours": 0.05,
+     "days": 0.25,
+     "longer": 0.7
+    }
+   },
+   "src": {
+    "age_class": "estimate",
+    "danger": "estimate",
+    "heat_now": "estimate",
+    "toxin": "estimate",
+    "vomit_diarrhea": "estimate",
+    "female_intact": "estimate",
+    "recent_heat": "estimate",
+    "discharge": "estimate",
+    "drink_more": "estimate",
+    "vaccine_recent": "estimate",
+    "hot_weather": "estimate",
+    "activity": "estimate",
+    "ticks": "estimate",
+    "dark_urine": "estimate",
+    "yellow": "estimate",
+    "mouth": "estimate",
+    "pain": "estimate",
+    "cough": "estimate",
+    "nasal": "estimate",
+    "change": "estimate",
+    "treats": "estimate",
+    "weight_loss": "estimate",
+    "duration": "estimate"
+   },
+   "refs": [
+    "merck_gi_intro_owner"
+   ]
+  },
+  {
+   "id": "heart",
+   "name": {
+    "ru": "Болезнь сердца или лёгких",
+    "en": "Heart or lung disease"
+   },
+   "prior": 0.05,
+   "confirm": {
+    "ru": "Прослушивание сердца, рентген груди, УЗИ сердца.",
+    "en": "Listening to the heart, chest X-ray, heart ultrasound."
+   },
+   "home": {
+    "ru": "Посчитайте вдохи во сне за минуту: больше 30–35 — к врачу. Покажите врачу в ближайшие дни; если дышит тяжело — сразу.",
+    "en": "Count breaths per minute while asleep: more than 30–35 means see a vet. See a vet in the next few days; if breathing is hard, go right away."
+   },
+   "p": {
+    "age_class": {
+     "neonate": 0.005,
+     "puppy": 0.03,
+     "adult": 0.25,
+     "senior": 0.715
+    },
+    "danger": 0.3,
+    "heat_now": 0.05,
+    "toxin": 0.03,
+    "vomit_diarrhea": 0.1,
+    "female_intact": 0.3,
+    "recent_heat": 0.2,
+    "discharge": 0.05,
+    "drink_more": 0.1,
+    "vaccine_recent": 0.04,
+    "hot_weather": 0.2,
+    "activity": 0.15,
+    "ticks": 0.2,
+    "dark_urine": 0.03,
+    "yellow": 0.02,
+    "mouth": 0.05,
+    "pain": 0.07,
+    "cough": 0.8,
+    "nasal": 0.05,
+    "change": 0.12,
+    "treats": 0.2,
+    "weight_loss": 0.4,
+    "duration": {
+     "hours": 0.05,
+     "days": 0.25,
+     "longer": 0.7
+    }
+   },
+   "src": {
+    "age_class": "estimate",
+    "danger": "estimate",
+    "heat_now": "estimate",
+    "toxin": "estimate",
+    "vomit_diarrhea": "estimate",
+    "female_intact": "estimate",
+    "recent_heat": "estimate",
+    "discharge": "estimate",
+    "drink_more": "estimate",
+    "vaccine_recent": "estimate",
+    "hot_weather": "estimate",
+    "activity": "estimate",
+    "ticks": "estimate",
+    "dark_urine": "estimate",
+    "yellow": "estimate",
+    "mouth": "estimate",
+    "pain": "estimate",
+    "cough": "estimate",
+    "nasal": "estimate",
+    "change": "estimate",
+    "treats": "estimate",
+    "weight_loss": "estimate",
+    "duration": "estimate"
+   },
+   "refs": [
+    "merck_heart_owner"
+   ]
+  },
+  {
+   "id": "poisoning",
+   "name": {
+    "ru": "Отравление",
+    "en": "Poisoning"
+   },
+   "prior": 0.03,
+   "confirm": {
+    "ru": "Осмотр, анализы крови; лечение зависит от вещества.",
+    "en": "Exam and blood tests; treatment depends on the substance."
+   },
+   "home": {
+    "ru": "Звоните врачу сейчас и возьмите упаковку. Не вызывайте рвоту сами. Проверьте вкладку «Съел что-то?».",
+    "en": "Call a vet now and bring the package. Don't make the dog vomit yourself. Check the “Ate something?” tab."
+   },
+   "p": {
+    "age_class": {
+     "neonate": 0.02,
+     "puppy": 0.35,
+     "adult": 0.5,
+     "senior": 0.13
+    },
+    "danger": 0.35,
+    "heat_now": 0.05,
+    "toxin": 0.85,
+    "vomit_diarrhea": 0.6,
+    "female_intact": 0.3,
+    "recent_heat": 0.2,
+    "discharge": 0.05,
+    "drink_more": 0.2,
+    "vaccine_recent": 0.04,
+    "hot_weather": 0.2,
+    "activity": 0.15,
+    "ticks": 0.2,
+    "dark_urine": 0.15,
+    "yellow": 0.15,
+    "mouth": 0.1,
+    "pain": 0.15,
+    "cough": 0.05,
+    "nasal": 0.05,
+    "change": 0.12,
+    "treats": 0.1,
+    "weight_loss": 0.05,
+    "duration": {
+     "hours": 0.7,
+     "days": 0.27,
+     "longer": 0.03
+    }
+   },
+   "src": {
+    "age_class": "estimate",
+    "danger": "estimate",
+    "heat_now": "estimate",
+    "toxin": "estimate",
+    "vomit_diarrhea": "estimate",
+    "female_intact": "estimate",
+    "recent_heat": "estimate",
+    "discharge": "estimate",
+    "drink_more": "estimate",
+    "vaccine_recent": "estimate",
+    "hot_weather": "estimate",
+    "activity": "estimate",
+    "ticks": "estimate",
+    "dark_urine": "estimate",
+    "yellow": "estimate",
+    "mouth": "estimate",
+    "pain": "estimate",
+    "cough": "estimate",
+    "nasal": "estimate",
+    "change": "estimate",
+    "treats": "estimate",
+    "weight_loss": "estimate",
+    "duration": "estimate"
+   },
+   "refs": [
+    "merck_emergency"
+   ]
+  },
+  {
+   "id": "other",
+   "name": {
+    "ru": "Другая причина (нет в этом модуле)",
+    "en": "Another cause (not in this module)"
+   },
+   "prior": 0.08,
+   "p": {
+    "age_class": {
+     "neonate": 0.05,
+     "puppy": 0.25,
+     "adult": 0.4,
+     "senior": 0.3
+    },
+    "danger": 0.08,
+    "heat_now": 0.03,
+    "toxin": 0.04,
+    "vomit_diarrhea": 0.3,
+    "female_intact": 0.3,
+    "recent_heat": 0.2,
+    "discharge": 0.05,
+    "drink_more": 0.15,
+    "vaccine_recent": 0.05,
+    "hot_weather": 0.2,
+    "activity": 0.15,
+    "ticks": 0.2,
+    "dark_urine": 0.05,
+    "yellow": 0.05,
+    "mouth": 0.08,
+    "pain": 0.15,
+    "cough": 0.08,
+    "nasal": 0.08,
+    "change": 0.12,
+    "treats": 0.2,
+    "weight_loss": 0.2,
+    "duration": {
+     "hours": 0.2,
+     "days": 0.4,
+     "longer": 0.4
+    }
+   },
+   "src": {
+    "age_class": "estimate",
+    "danger": "estimate",
+    "heat_now": "estimate",
+    "toxin": "estimate",
+    "vomit_diarrhea": "estimate",
+    "female_intact": "estimate",
+    "recent_heat": "estimate",
+    "discharge": "estimate",
+    "drink_more": "estimate",
+    "vaccine_recent": "estimate",
+    "hot_weather": "estimate",
+    "activity": "estimate",
+    "ticks": "estimate",
+    "dark_urine": "estimate",
+    "yellow": "estimate",
+    "mouth": "estimate",
+    "pain": "estimate",
+    "cough": "estimate",
+    "nasal": "estimate",
+    "change": "estimate",
+    "treats": "estimate",
+    "weight_loss": "estimate",
+    "duration": "estimate"
+   },
+   "refs": [
+    "merck_gi_intro_owner"
+   ]
+  }
+ ],
+ "sources": {
+  "merck_gi_intro_owner": {
+   "short": "Merck (owners): Introduction to Digestive Disorders of Dogs",
+   "citation": "Merck Veterinary Manual, Introduction to Digestive Disorders of Dogs",
+   "url": "https://www.merckvetmanual.com/dog-owners/digestive-disorders-of-dogs/introduction-to-digestive-disorders-of-dogs"
+  },
+  "merck_vaccine": {
+   "short": "Merck: Vaccine Failure and Other Adverse Events",
+   "citation": "Merck Veterinary Manual, Vaccine Failure and Other Adverse Events",
+   "url": "https://www.merckvetmanual.com/pharmacology/vaccines-and-immunotherapy/vaccine-failure-and-other-adverse-events-in-animals"
+  },
+  "merck_emergency": {
+   "short": "Merck: What to Do in a Dog or Cat Emergency",
+   "citation": "Merck Veterinary Manual, What to Do in a Dog or Cat Emergency",
+   "url": "https://www.merckvetmanual.com/special-pet-topics/emergencies/what-to-do-in-a-dog-or-cat-emergency"
+  },
+  "merck_dental_owner": {
+   "short": "Merck (owners): Dental Disorders of Dogs",
+   "citation": "Merck Veterinary Manual, Dental Disorders of Dogs",
+   "url": "https://www.merckvetmanual.com/dog-owners/digestive-disorders-of-dogs/dental-disorders-of-dogs"
+  },
+  "merck_msk_owner": {
+   "short": "Merck (owners): Overview of Musculoskeletal Disorders in Dogs",
+   "citation": "Merck Veterinary Manual, Overview of Musculoskeletal Disorders in Dogs",
+   "url": "https://www.merckvetmanual.com/dog-owners/bone-joint-and-muscle-disorders-of-dogs/overview-of-musculoskeletal-disorders-and-diseases-in-dogs"
+  },
+  "merck_babesia": {
+   "short": "Merck: Babesiosis in Animals",
+   "citation": "Merck Veterinary Manual, Babesiosis in Animals",
+   "url": "https://www.merckvetmanual.com/circulatory-system/blood-parasites/babesiosis-in-animals"
+  },
+  "merck_repro_owner": {
+   "short": "Merck (owners): Reproductive Disorders of Female Dogs",
+   "citation": "Merck Veterinary Manual, Reproductive Disorders of Female Dogs",
+   "url": "https://www.merckvetmanual.com/dog-owners/reproductive-disorders-of-dogs/reproductive-disorders-of-female-dogs"
+  },
+  "merck_pyometra": {
+   "short": "Merck: Cystic Endometrial Hyperplasia–Pyometra Complex",
+   "citation": "Merck Veterinary Manual, Cystic Endometrial Hyperplasia–Pyometra Complex",
+   "url": "https://www.merckvetmanual.com/reproductive-system/reproductive-diseases-of-the-female-small-animal/cystic-endometrial-hyperplasia-pyometra-complex-in-small-animals"
+  },
+  "merck_heart_owner": {
+   "short": "Merck (owners): Heart Failure in Dogs",
+   "citation": "Merck Veterinary Manual, Heart Failure in Dogs",
+   "url": "https://www.merckvetmanual.com/dog-owners/heart-and-blood-vessel-disorders-of-dogs/heart-failure-in-dogs"
+  }
+ },
+ "sources_note": {
+  "ru": "src — откуда взято каждое число p. «estimate» = экспертная оценка (не проверена). refs — где почитать про болезнь в целом. Когда проверили число по источнику, замените «estimate» на id источника в квадратных скобках.",
+  "en": "src: where each p value comes from. \"estimate\" = expert estimate (not checked). refs: where to read about the disease in general. When you check a value against a source, replace \"estimate\" with the source id in square brackets."
+ }
+}

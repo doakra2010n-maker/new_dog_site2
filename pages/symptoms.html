@@ -18,7 +18,6 @@
 #ct .bar{flex:1;height:6px;border-radius:3px;background:var(--border);overflow:hidden}
 #ct .bar i{display:block;height:100%;background:var(--text-accent)}
 #ct .qcard{background:var(--surface-1);border:1px solid var(--border);border-radius:14px;padding:16px}
-#ct .qimg{height:70px;border-radius:10px;border:1.5px dashed var(--border);display:flex;align-items:center;justify-content:center;color:var(--text-muted);font-size:12px;margin-bottom:12px}
 #ct .qtext{font-size:17px;font-weight:600}
 #ct .ans{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}#ct .ans .btn{margin:0}
 #ct .opt{display:block;width:100%;text-align:left;font:inherit;padding:12px;border-radius:12px;border:1.5px solid var(--border);background:var(--surface-1);color:var(--text-primary);margin-top:8px;cursor:pointer}
@@ -30,6 +29,8 @@
 #ct .flag{border-left:3px solid var(--text-warning);padding-left:8px;margin:5px 0}
 #ct .small{font-size:12px;color:var(--text-muted)}
 #ct .clin{display:flex;justify-content:space-between;align-items:center}
+#ct .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}#ct a.btn{text-decoration:none;box-sizing:border-box}
+#ct .clin .small{display:block}#ct .clinbtn{display:flex;gap:14px;margin-top:6px;flex-wrap:wrap}#ct .clinbtn a{color:var(--text-accent);font-weight:650;text-decoration:none}
 #ct .badge{font-size:11px;border:1px solid var(--text-success);color:var(--text-success);border-radius:999px;padding:1px 7px}
 
 #ct .tiles{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
@@ -45,7 +46,6 @@
 #ct .why{margin:3px 0 0 0;padding-left:16px}#ct .det .src{font-size:12.5px;opacity:.8}#ct .det .src a{color:inherit}
 #ct .note{font-size:12px;color:var(--text-muted);margin-top:8px}
 #ct .flag.n{border-left-color:var(--text-accent)}
-#ct .qimg img{max-height:66px;max-width:100%}
 </style></head>
 <body class="page"><div id="ct"><div id="view"></div></div>
 <script src="../js/common.js"></script>
@@ -55,39 +55,39 @@
 // Interface texts for both languages are in TXT below.
 const TXT={
  ru:{title:'Что беспокоит?',intro:'Выберите, что вы видите. Помощник задаст несколько вопросов и покажет, на что это больше всего похоже и что делать.',
-  skin:'Зуд, кожа, уши',skinSub:'демо-модуль',anemia:'Бледные дёсны, кровь, синяки',anemiaSub:'модуль Доно',gi:'Рвота и понос',giSub:'демо-модуль',
-  soon:'скоро',vomit:'Рвота, понос',limp:'Хромота',noeat:'Не ест, вялость',eyes:'Глаза',
+  skin:'Зуд, кожа, уши',anemia:'Бледные дёсны, кровь, синяки',gi:'Рвота и понос',limp:'Хромота',lethargy:'Не ест, вялость',eyes:'Глаза',
   findClinic:'Найти ветклинику',findClinicNow:'Найти клинику сейчас',
-  homeDisc:'Это не диагноз. Если собаке тяжело дышать, она падает или сильно кровоточит, сразу звоните ветеринару.',
+  homeDisc:'Это не диагноз. Если собаке тяжело дышать, она падает или сильно кровоточит, сразу звоните ветеринару. Это любительский проект, основанный на ветеринарной литературе, и он не заменяет ветеринара. Если вам кажется, что собаке плохо, лучше сходить к ветеринару, чем не сходить. Проект оценивает степень опасности по симптомам, которые вы ввели.',
   howOld:'Сколько лет собаке?',ages:{neonate:'Новорождённый щенок (до 3 недель)',puppy:'Щенок (до 1 года)',adult:'Взрослая (1–7 лет)',senior:'Пожилая (старше 7 лет)'},
-  yes:'Да',no:'Нет',dk:'Не знаю',hint:'картинка-подсказка',screening:'Сначала проверяем опасные признаки. ',notDx:'Это не диагноз.',
+  yes:'Да',no:'Нет',dk:'Не знаю',screening:'Сначала проверяем опасные признаки. ',notDx:'Это не диагноз.',
   yesShort:'да',noShort:'нет',why:'Почему так думаем',vetChecks:'Что проверит врач:',doNow:'Что можно сделать сейчас:',srcT:'Откуда эти числа:',srcLit:(k,n)=>`${k} из ${n} чисел взяты из исследований`,srcNone:'все числа пока экспертные оценки, ещё не проверены',srcRest:'остальные экспертные оценки',readMore:'Почитать:',
   likely:'На что это больше всего похоже',likelySub:'По вашим ответам. Это не диагноз. Нажмите на строку, чтобы открыть подробности.',
   noCause:'Ответы не указывают на конкретную причину из этого модуля.',noRankEmerg:'Сначала к врачу: опасный признак найден в самом начале, поэтому причину мы не угадываем.',
   lowConf:'Ответы подходят к нескольким причинам примерно одинаково. Отличить их может только осмотр врача.',
   nulAnemia:'Вероятность, что анемии или кровотечения нет: ',nulOther:'Другая причина, которой нет в модуле: ',
-  demo:'Демо: цифры модуля — предварительные оценки, ещё не проверены ветеринаром.',important:'Важно',result:'Результат',
+  important:'Важно',result:'Результат',
   restart:'Начать заново',proto:'Учебный прототип. Не заменяет ветеринара.',clinics:'Ветклиники Ташкента',
-  clinicsNote:'Здесь будет проверенный список клиник с часами работы и кнопкой «Позвонить». Пока это пример.',
-  clinicEx:'Клиника (пример) ',until22:'до 22:00',addr:'адрес · расстояние'},
+  clinicsNote:'Мы собираем список клиник, проверенных звонком. Пока найдите ближайшую клинику на карте:',clinicsNoteFull:'Клиники проверены звонком. Перед поездкой всё равно позвоните: часы работы могут меняться.',
+  call:'Позвонить',onMap:'На карте',h24:'круглосуточно',yandex:'Яндекс Карты',google:'Google Карты'},
  en:{title:"What's wrong?",intro:'Choose what you see. The helper asks a few questions and shows what it most likely is and what to do.',
-  skin:'Itching, skin, ears',skinSub:'demo module',anemia:'Pale gums, bleeding, bruises',anemiaSub:"Dono's module",gi:'Vomiting and diarrhea',giSub:'demo module',
-  soon:'coming soon',vomit:'Vomiting, diarrhea',limp:'Limping',noeat:'Not eating, lethargy',eyes:'Eyes',
+  skin:'Itching, skin, ears',anemia:'Pale gums, bleeding, bruises',gi:'Vomiting and diarrhea',limp:'Limping',lethargy:'Not eating, lethargy',eyes:'Eyes',
   findClinic:'Find a vet clinic',findClinicNow:'Find a clinic now',
-  homeDisc:'This is not a diagnosis. If the dog struggles to breathe, collapses or bleeds heavily, call a vet right away.',
+  homeDisc:'This is not a diagnosis. If the dog struggles to breathe, collapses or bleeds heavily, call a vet right away. This is an amateur project based on veterinary literature, and it does not replace a vet. If you think your dog is unwell, it is better to see a vet than not to. The project estimates how urgent it is from the symptoms you enter.',
   howOld:'How old is the dog?',ages:{neonate:'Newborn puppy (under 3 weeks)',puppy:'Puppy (under 1 year)',adult:'Adult (1–7 years)',senior:'Senior (over 7 years)'},
-  yes:'Yes',no:'No',dk:"Don't know",hint:'hint picture',screening:'First we check for danger signs. ',notDx:'This is not a diagnosis.',
+  yes:'Yes',no:'No',dk:"Don't know",screening:'First we check for danger signs. ',notDx:'This is not a diagnosis.',
   yesShort:'yes',noShort:'no',why:'Why we think so',vetChecks:'What the vet will check:',doNow:'What you can do now:',srcT:'Where these numbers come from:',srcLit:(k,n)=>`${k} of ${n} numbers come from studies`,srcNone:'all numbers are expert estimates, not yet checked',srcRest:'the rest are expert estimates',readMore:'Read more:',
   likely:'What it most likely is',likelySub:'Based on your answers. This is not a diagnosis. Tap a row to see details.',
   noCause:"Your answers don't point to a specific cause in this module.",noRankEmerg:'Go to the vet first: a danger sign was found right at the start, so we do not guess the cause.',
   lowConf:'Your answers fit several causes about equally. Only a vet exam can tell them apart.',
   nulAnemia:'Probability that there is no anemia or bleeding: ',nulOther:'Another cause not in this module: ',
-  demo:'Demo: the numbers in this module are preliminary estimates, not yet checked by a vet.',important:'Important',result:'Result',
+  important:'Important',result:'Result',
   restart:'Start over',proto:'Educational prototype. Does not replace a vet.',clinics:'Vet clinics in Tashkent',
-  clinicsNote:'A verified list of clinics with opening hours and a “Call” button will go here. For now this is an example.',
-  clinicEx:'Clinic (example) ',until22:'until 22:00',addr:'address · distance'}};
+  clinicsNote:'We are putting together a list of clinics checked by phone. For now, find the nearest clinic on a map:',clinicsNoteFull:'Clinics checked by phone. Call before you go anyway: opening hours can change.',
+  call:'Call',onMap:'Map',h24:'24/7',yandex:'Yandex Maps',google:'Google Maps'}};
 const t=TXT[LANG];
-const V=document.getElementById('view');let st=null;const MODS={};
+const V=document.getElementById('view');let st=null;const MODS={};let CLIN=null;
+// Symptom modules: [file name in data/, icon]. To add a module, add a line here and its name in TXT.
+const MODLIST=[['skin','🐕'],['gi','🤢'],['limp','🦴'],['lethargy','🍽'],['eyes','👁'],['anemia','🩸']];
 const COL={emergency:'var(--text-danger)',urgent:'var(--text-warning)',check:'var(--text-accent)',watch:'var(--text-success)'};
 
 // Turn a readable data file into the format the engine expects.
@@ -117,11 +117,7 @@ function step(){const m=mod(),E=m.E,a=st.answers;const post=E.replay(a);const fl
   let rk=ranking(post);if(u==='emergency'&&s.urgency!=='assess'&&st.order.length<s.min_answers_before_stop)rk={list:[],nul:rk.nul,early:true};
   result(u,E.M.heads[u],fl,rk)}
 function home(){V.innerHTML=`<h1>${t.title}</h1><div class="mute">${t.intro}</div>
-<div class="tiles"><button class="tile" data-a="age" data-m="skin"><span class="ic">🐕</span>${t.skin}<small>${t.skinSub}</small></button>
-<button class="tile" data-a="age" data-m="gi"><span class="ic">🤢</span>${t.gi}<small>${t.giSub}</small></button>
-<button class="tile" data-a="age" data-m="anemia"><span class="ic">🩸</span>${t.anemia}<small>${t.anemiaSub}</small></button>
-<div class="tile off"><span class="ic">🦴</span>${t.limp}<small>${t.soon}</small></div>
-<div class="tile off"><span class="ic">🍽</span>${t.noeat}<small>${t.soon}</small></div><div class="tile off"><span class="ic">👁</span>${t.eyes}<small>${t.soon}</small></div></div>
+<div class="tiles">${MODLIST.map(([id,ic])=>`<button class="tile" data-a="age" data-m="${id}"><span class="ic">${ic}</span>${t[id]}</button>`).join('')}</div>
 <button class="btn sec" data-a="clinics">${t.findClinic}</button>
 <div class="disc">${t.homeDisc}</div>`}
 function age(){V.innerHTML=`<div class="top"><button class="back" data-a="home">‹</button><div class="bar"><i style="width:3%"></i></div></div>
@@ -130,7 +126,7 @@ function question(q){const pct=Math.min(95,Math.round(100*(st.order.length+1)/(m
   const b=q.kind==='binary'?`<div class="ans"><button class="btn" data-a="ans" data-id="${q.id}" data-v="yes">${t.yes}</button><button class="btn no" data-a="ans" data-id="${q.id}" data-v="no">${t.no}</button></div>`
    :Object.entries(q.options).map(([k,x])=>`<button class="opt" data-a="ans" data-id="${q.id}" data-v="${k}">${esc(x)}</button>`).join('');
   V.innerHTML=`<div class="top"><button class="back" data-a="back">‹</button><div class="bar"><i style="width:${pct}%"></i></div></div>
-<div class="qcard"><div class="qimg">${q.img?`<img src="../img/${esc(q.img)}" alt="">`:t.hint}</div><div class="qtext">${esc(q.text)}</div></div>${b}
+<div class="qcard"><div class="qtext">${esc(q.text)}</div></div>${b}
 <button class="btn ghost" data-a="ans" data-id="${q.id}" data-v="skip">${t.dk}</button>
 <div class="disc">${q.screening?t.screening:''}${t.notDx}</div>`}
 function detail(x){const m=mod();const inf=m.info[x.id]||m.def||{confirm:'',home:''};const w=why(x.id);
@@ -157,7 +153,7 @@ ${rk.list.length?rk.list.map((x,i)=>`<div class="rk" data-a="exp" data-i="${i}">
  :`<div class="note">${rk.early?t.noRankEmerg:t.noCause}</div>`}
 ${rk.list.length&&rk.list[0].w<0.5?`<div class="note" style="color:var(--text-warning)">${t.lowConf}</div>`:''}
 ${rk.early?'':`<div class="note">${m.set.urgency==='assess'?t.nulAnemia:t.nulOther}${Math.round(100*rk.nul)}%</div>`}
-${m.set.demo?`<div class="note">${t.demo}</div>`:''}</div>`;
+</div>`;
 const W=`<div class="scale" style="margin-top:12px">${['emergency','urgent','check','watch'].map(o=>`<span style="${o===u?'background:'+COL[o]:''}"></span>`).join('')}</div>
 <div class="banner" style="color:${COL[u]};border-left-color:${COL[u]}">${esc(head)}</div>
 ${fl.length?`<div class="box"><b>${t.important}</b>${fl.map(f=>`<div class="flag${f.level==='note'?' n':''}">${esc(f.message)}</div>`).join('')}</div>`:''}<div style="height:12px"></div>`;
@@ -165,9 +161,12 @@ const hot=u==='emergency'||u==='urgent';
 V.innerHTML=`<div class="top"><button class="back" data-a="back">‹</button><h2>${t.result}</h2></div>${hot?W+R:R+W}${savedNote()}
 <button class="btn" data-a="clinics">${hot?t.findClinicNow:t.findClinic}</button>
 <button class="btn sec" data-a="home">${t.restart}</button><div class="disc">${t.proto}</div>`}
-function clinics(){V.innerHTML=`<div class="top"><button class="back" data-a="home">‹</button><h2>${t.clinics}</h2></div>
-<div class="box mute">${t.clinicsNote}</div>
-${[[t.clinicEx+1,'24/7'],[t.clinicEx+2,t.until22],[t.clinicEx+3,'24/7']].map(([n,b])=>`<div class="box clin"><div><b>${n}</b><span class="small">${t.addr}</span></div><span class="badge">${b}</span></div>`).join('')}`}
+function clinics(){const C=(CLIN&&CLIN.clinics)||[];const q=encodeURIComponent((CLIN&&CLIN.map_search)||'veterinary clinic Tashkent');
+  const maps=`<div class="two"><a class="btn sec" target="_blank" rel="noopener" href="https://yandex.uz/maps/?text=${q}">${t.yandex}</a><a class="btn sec" target="_blank" rel="noopener" href="https://www.google.com/maps/search/${q}">${t.google}</a></div>`;
+  V.innerHTML=`<div class="top"><button class="back" data-a="home">‹</button><h2>${t.clinics}</h2></div>
+<div class="box mute">${C.length?t.clinicsNoteFull:t.clinicsNote}</div>${C.length?'':maps}
+${C.map(c=>`<div class="box clin"><div><b>${esc(c.name)}</b><span class="small">${esc(c.address||'')}</span><span class="small">${esc(c.hours||'')}</span>
+<div class="clinbtn">${c.phone?`<a href="tel:${esc(c.phone.replace(/[^+0-9]/g,''))}">${t.call} ${esc(c.phone)}</a>`:''}${c.map?`<a href="${esc(c.map)}" target="_blank" rel="noopener">${t.onMap}</a>`:''}</div></div>${c['24h']?`<span class="badge">${t.h24}</span>`:''}</div>`).join('')}${C.length?maps:''}`}
 V.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;const a=el.dataset.a;
   if(a==='home')home();else if(a==='clinics')clinics();
   else if(a==='age'){st={mod:el.dataset.m};age()}
@@ -175,5 +174,6 @@ V.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)retu
   else if(a==='ans'){st.answers[el.dataset.id]=el.dataset.v;st.order.push(el.dataset.id);step()}
   else if(a==='exp'){drawResult(+el.dataset.i)}
   else if(a==='back'){if(!st||!st.order||!st.order.length){age();return}delete st.answers[st.order.pop()];step()}});
-Promise.all([loadData('skin'),loadData('anemia'),loadData('gi')]).then(([s,a,g])=>{MODS.skin=buildModule(s);MODS.anemia=buildModule(a);MODS.gi=buildModule(g);home()}).catch(e=>showLoadError(V,e));
+loadData('clinics').then(c=>{CLIN=c}).catch(()=>{});
+Promise.all(MODLIST.map(([id])=>loadData(id))).then(all=>{MODLIST.forEach(([id],i)=>{MODS[id]=buildModule(all[i])});home()}).catch(e=>showLoadError(V,e));
 </script></body></html>

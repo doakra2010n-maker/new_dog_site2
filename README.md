@@ -12,7 +12,7 @@ Many dog owners in Uzbekistan can't easily reach a vet, and many illnesses are o
 
 ## What it does
 
-- **Symptoms.** The owner picks a complaint, such as "Itching, skin, ears", "Vomiting and diarrhea" or "Pale gums, bleeding, bruises". The app asks a few questions and ranks the most likely causes. For each cause it shows *why it thinks so*, *what the vet will check* and *what the owner can safely do now*.
+- **Symptoms.** The owner picks a complaint, from six modules: "Itching, skin, ears", "Vomiting and diarrhea", "Limping", "Not eating, lethargy", "Eyes" and "Pale gums, bleeding, bruises". The app asks a few questions and ranks the most likely causes. For each cause it shows *why it thinks so*, *what the vet will check* and *what the owner can safely do now*.
 - **Just checking.** A 5–10 minute monthly home check-up, plus seasonal items: ticks, fleas, grass seeds, heat and cold.
 - **Ate something?** A dose-per-weight checker for chocolate, grapes, xylitol, onion, human painkillers and other common poisons.
 - **Profile.** Reminders for vaccines and parasite treatments, tips by breed type, and a one-page summary for the vet that automatically collects the latest results of every module.
@@ -40,18 +40,14 @@ I tested my own model on simulated dogs. When it uses only signs an owner can se
 ## Limitations
 
 - No real clinic cases yet. The simulation only shows how consistent the model is with itself, not how accurate it is in real life.
-- Most model values are expert estimates. The skin and ear module, the vomiting and diarrhea module, the season months, the toxicity thresholds and the stopping rule are preliminary.
+- Most model values are expert estimates. The skin and ears, vomiting and diarrhea, limping, not eating and lethargy, and eyes modules, the season months, the toxicity thresholds and the stopping rule are preliminary.
 - Three veterinarians in Tashkent have agreed to review the rules. Their review is in progress.
-- Not covered yet: seizures, heatstroke, bloat and other symptom groups.
-- The clinic list in the demo is a placeholder.
+- Not covered yet: seizures, coughing and breathing problems, and other symptom groups. (Heatstroke and bloat are caught only as danger signs inside other modules.)
+- The list of checked clinics is still being collected; for now the app links to a map search.
 
 ## Next steps
 
 1. Apply the vets' feedback to the rules and values.
 2. Test on 20–30 real clinic cases and measure top-1 and top-3 accuracy, and especially missed urgent cases.
 3. Add a verified directory of Tashkent vet clinics.
-4. Add more everyday modules, such as limping. (Vomiting and diarrhea was added as a demo module; its values still need checking.)
-
-## Credits
-
-Model design, research and Python engine: Dono. AI assistants helped write and translate code, and helped build the web demo interface.
+4. Check the values of the newer modules (vomiting and diarrhea, limping, not eating and lethargy, eyes) against veterinary references.

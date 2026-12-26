@@ -1,0 +1,17 @@
+{
+ "how_to_edit": {
+  "ru": "Список ветклиник. Добавляйте только клиники, которые вы проверили звонком. Скопируйте пример из example в clinics и заполните. hours — часы работы как текст; 24h — true, если клиника работает круглосуточно; phone — номер в формате +998...; map — ссылка на клинику в Яндекс или Google Картах (необязательно); checked — дата, когда вы проверили. Пока список пустой, сайт показывает кнопки поиска клиник на карте.",
+  "en": "List of vet clinics. Add only clinics you have checked by phone. Copy the example from example into clinics and fill it in. hours: opening hours as text; 24h: true if the clinic is open around the clock; phone: number as +998...; map: link to the clinic on Yandex or Google Maps (optional); checked: the date you checked it. While the list is empty, the site shows buttons to search for clinics on a map."
+ },
+ "example": {
+  "name": "Название клиники",
+  "address": {"ru": "улица, дом, район, ориентир", "en": "street, number, district, landmark"},
+  "phone": "+998 00 000 00 00",
+  "hours": {"ru": "09:00–21:00", "en": "09:00–21:00"},
+  "24h": false,
+  "map": "",
+  "checked": "2026-12-26"
+ },
+ "map_search": {"ru": "ветеринарная клиника Ташкент", "en": "veterinary clinic Tashkent"},
+ "clinics": []
+}

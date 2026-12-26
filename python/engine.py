@@ -6,6 +6,7 @@
     python3 engine.py            # модуль «Зуд, кожа, уши»
     python3 engine.py anemia     # модуль «Бледные дёсны, кровь»
     python3 engine.py gi         # модуль «Рвота и понос»
+    python3 engine.py limp       # «Хромота»;  lethargy — «Не ест, вялость»;  eyes — «Глаза»
     python3 engine.py skin en    # то же на английском
 
 Идея в трёх шагах:

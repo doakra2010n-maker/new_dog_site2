@@ -38,11 +38,10 @@ nav button.sel{color:var(--text-accent);font-weight:650}
  <li><b>Съел что-то?:</b> оценка опасности съеденного с расчётом дозы на вес собаки.</li><li><b>Профиль:</b> напоминания о прививках и обработках и сводка для врача, куда сами попадают результаты всех модулей.</li></ul></div>
  <div class="card"><b>Как это работает</b><p>Байесовская модель: у каждой причины есть начальная вероятность, и каждый ответ её пересчитывает. Следующим идёт вопрос, который лучше всего разделяет оставшиеся причины. Опасные признаки проверяются отдельными правилами, и они важнее подсчёта.</p></div>
  <div class="card"><b>Честно об ограничениях</b><ul>
- <li>Это прототип. Он не заменяет ветеринара и не ставит диагноз.</li>
+ <li>Это любительский проект, основанный на ветеринарной литературе. Он не ставит диагноз и не заменяет ветеринара. Если вам кажется, что собаке плохо, лучше сходить к ветеринару, чем не сходить.</li>
  <li>Модуль «Бледные дёсны, кровь» основан на опубликованных исследованиях и экспертных оценках. Его ещё нужно проверить на реальных случаях из клиник.</li>
- <li>Модули «Зуд, кожа, уши» и «Рвота и понос», сезоны и пороги доз — предварительные оценки. Ветеринар их ещё не проверил.</li>
- <li>Список клиник пока примерный.</li></ul></div>
- <p style="font-size:12px;color:var(--text-muted)">Автор: Доно. Прототип интерфейса собран с помощью ИИ-ассистента.</p>
+ <li>Модули «Зуд, кожа, уши», «Рвота и понос», «Хромота», «Не ест, вялость» и «Глаза», сезоны и пороги доз — предварительные оценки. Ветеринар их ещё не проверил.</li>
+ <li>Список проверенных клиник ещё собирается; пока есть поиск клиник на карте.</li></ul></div>
  </div>
  <div data-t="en" style="display:none">
  <h2>About</h2>
@@ -53,11 +52,10 @@ nav button.sel{color:var(--text-accent);font-weight:650}
  <li><b>Ate something?:</b> checks how dangerous the eaten food or medicine is, using a dose-per-weight calculation.</li><li><b>Profile:</b> vaccine and parasite reminders, and a summary for the vet that collects the results of all modules automatically.</li></ul></div>
  <div class="card"><b>How it works</b><p>A Bayesian model. Each cause starts with a prior probability, and every answer updates it. The next question is the one that best separates the remaining causes. Separate red-flag rules catch danger signs and override the ranking.</p></div>
  <div class="card"><b>Honest limits</b><ul>
- <li>This is a prototype. It is not a diagnosis and does not replace a vet.</li>
+ <li>This is an amateur project based on veterinary literature. It does not diagnose and does not replace a vet. If you think your dog is unwell, it is better to see a vet than not to.</li>
  <li>The pale gums and bleeding module is built from published studies and expert estimates. It has not yet been validated on real clinic cases.</li>
- <li>The skin and ear module, the vomiting and diarrhea module, the seasons and the dose thresholds are preliminary estimates. A vet has not reviewed them yet.</li>
- <li>The clinic list is a placeholder.</li></ul></div>
- <p style="font-size:12px;color:var(--text-muted)">Author: Dono. Interface prototype built with help from an AI assistant.</p>
+ <li>The skin and ears, vomiting and diarrhea, limping, not eating and lethargy, and eyes modules, the seasons and the dose thresholds are preliminary estimates. A vet has not reviewed them yet.</li>
+ <li>The list of checked clinics is still being collected; for now there is a map search.</li></ul></div>
  </div>
 </div>
 </main>
@@ -67,8 +65,8 @@ nav button.sel{color:var(--text-accent);font-weight:650}
 // App shell: header, language switch and bottom tabs.
 // Each tab is a separate page in pages/. The language is passed as ?lang=en or ?lang=ru.
 const PAGES={sym:'pages/symptoms.html',tox:'pages/tox.html',chk:'pages/check.html',prof:'pages/profile.html'};
-const I={ru:{sub:'Помощник для владельцев собак · демо',sym:'Симптомы',tox:'Съел что-то?',chk:'Проверить',prof:'Профиль',about:'О проекте'},
-         en:{sub:'A helper for dog owners · demo',sym:'Symptoms',tox:'Ate something?',chk:'Check',prof:'Profile',about:'About'}};
+const I={ru:{sub:'Помощник для владельцев собак · демо-проект',sym:'Симптомы',tox:'Съел что-то?',chk:'Проверить',prof:'Профиль',about:'О проекте'},
+         en:{sub:'A helper for dog owners · demo project',sym:'Symptoms',tox:'Ate something?',chk:'Check',prof:'Profile',about:'About'}};
 const main=document.getElementById('main');let F={},cur='sym',lang='en',openVet=false;
 try{const l=localStorage.getItem('ct_lang');if(l==='ru'||l==='en')lang=l}catch(e){}
 function show(p){cur=p;for(const el of main.children)el.classList.remove('on');

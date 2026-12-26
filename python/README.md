@@ -9,6 +9,9 @@
     python3 engine.py            # «Зуд, кожа, уши», по-русски
     python3 engine.py anemia     # «Бледные дёсны, кровь»
     python3 engine.py gi         # «Рвота и понос»
+    python3 engine.py limp       # «Хромота»
+    python3 engine.py lethargy   # «Не ест, вялость»
+    python3 engine.py eyes       # «Глаза»
     python3 engine.py skin en    # по-английски
 
 Программа задаёт вопросы в терминале. Отвечайте номером варианта.

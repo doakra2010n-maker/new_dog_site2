@@ -38,12 +38,12 @@ const TXT={
   grams:'Сколько, граммов',pieces:'Сколько ягод',tablets:'Сколько таблеток',mgTab:'Миллиграммов в одной таблетке',bar:'Плитка шоколада обычно весит 90–100 г.',check:'Оценить',
   toxDisc:'Пороги примерные, по ветеринарным справочникам, и ещё не проверены ветеринаром. Не вызывайте рвоту сами без указания врача. При любых сомнениях звоните ветеринару.',
   levels:{emergency:'ЭКСТРЕННО: везите к врачу сейчас',urgent:'СРОЧНО: звоните врачу прямо сейчас',call:'Позвоните врачу за советом',low:'Скорее всего неопасно'},
-  err:'Укажите вес собаки и количество.',units:{grams:' г',pieces:' шт.',tablets:' таб.'}},
+  err:'Укажите вес собаки и количество.',errKg:'Вес собаки должен быть от 0,5 до 100 кг.',units:{grams:' г',pieces:' шт.',tablets:' таб.'}},
  en:{toxTitle:'Did the dog eat something?',toxIntro:'Enter what and how much. The app estimates whether the dose is dangerous for a dog of this weight.',what:'What it ate',dogKg:"Dog's weight, kg",
   grams:'How much, grams',pieces:'How many grapes',tablets:'How many tablets',mgTab:'Milligrams per tablet',bar:'A chocolate bar usually weighs 90–100 g.',check:'Check',
   toxDisc:"Thresholds are approximate estimates from veterinary references and are not yet checked by a vet. Don't induce vomiting yourself without a vet's instruction. If in doubt, call a vet.",
   levels:{emergency:'EMERGENCY: take the dog to a vet now',urgent:'URGENT: call a vet right now',call:'Call a vet for advice',low:'Most likely not dangerous'},
-  err:"Enter the dog's weight and the amount.",units:{grams:' g',pieces:' pcs',tablets:' tab.'}}};
+  err:"Enter the dog's weight and the amount.",errKg:"The dog's weight must be between 0.5 and 100 kg.",units:{grams:' g',pieces:' pcs',tablets:' tab.'}}};
 const t=TXT[LANG];
 const LVCOL={emergency:'var(--text-danger)',urgent:'var(--text-warning)',call:'var(--text-accent)',low:'var(--text-success)'};
 const V=document.getElementById('pv');let TOX=null;
@@ -55,7 +55,7 @@ function tox(){const f=byId(TOX,tf.food);
  const amt=f.amount==='none'?'<div></div>':`<label>${t[f.amount]}<input data-tf="amt" type="number" min="0"${f.amount==='tablets'?' step="0.5"':''} value="${esc(tf.amt)}"></label>`;
  V.innerHTML=`<h1>${t.toxTitle}</h1><div class="mute">${t.toxIntro}</div>
 <label>${t.what}<select data-tf="food">${TOX.map(x=>`<option value="${x.id}"${tf.food===x.id?' selected':''}>${esc(x.name)}</option>`).join('')}</select></label>
-<div class="two"><label>${t.dogKg}<input data-kg type="number" min="0.5" step="0.1" value="${esc(prof().kg||'')}"></label>${amt}</div>
+<div class="two"><label>${t.dogKg}<input data-kg type="number" min="0.5" max="100" step="0.1" value="${esc(prof().kg||'')}"></label>${amt}</div>
 ${f.amount==='tablets'?`<label>${t.mgTab}<input data-tf="mg" type="number" min="0" value="${esc(tf.mg||f.mg_per_tablet_default)}"></label>`:''}
 <div class="small" style="margin-top:6px">${t.bar}</div>
 <button class="btn" data-a="calc">${t.check}</button><div id="tres"></div>
@@ -63,6 +63,7 @@ ${f.amount==='tablets'?`<label>${t.mgTab}<input data-tf="mg" type="number" min="
 // Dose = amount × mg per unit ÷ weight (or grams ÷ weight). The level is the last threshold in data/toxins.json whose "from" is not above the dose.
 function calc(){const f=byId(TOX,tf.food);const kg=parseFloat(prof().kg);const a=parseFloat(tf.amt);let d=0,dose='';
  if(f.dose!=='none'&&!(kg>0&&a>=0&&tf.amt!==''))return {err:t.err};
+ if(f.dose!=='none'&&(kg<0.5||kg>100))return {err:t.errKg};
  if(f.dose==='mg_per_kg'){const mg=f.amount==='tablets'?parseFloat(tf.mg||f.mg_per_tablet_default):f.mg_per_unit;d=a*mg/kg;dose=`≈ ${d.toFixed(f.amount==='tablets'?0:1)} ${f.dose_label}`}
  else if(f.dose==='g_per_kg'){d=a/kg;dose=`≈ ${d.toFixed(1)} ${f.dose_label}`}
  let L=f.levels[0];for(const l of f.levels)if(d>=l.from)L=l;
