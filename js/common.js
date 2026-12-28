@@ -3,6 +3,11 @@
 const LANG = new URLSearchParams(location.search).get('lang') === 'ru' ? 'ru' : 'en';
 document.documentElement.lang = LANG;
 
+// Light/dark theme chosen with the ☀️/🌙 button in the header (saved on this device). No choice = follow the phone.
+function applyTheme(t) { if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme; }
+try { applyTheme(localStorage.getItem('ct_theme')); } catch (e) {}
+window.addEventListener('message', e => { if (e.data && 'theme' in e.data) applyTheme(e.data.theme); });
+
 // Data files keep both languages as {"ru": "...", "en": "..."}.
 // localize() replaces every such pair with the text in the current language.
 function localize(x) {

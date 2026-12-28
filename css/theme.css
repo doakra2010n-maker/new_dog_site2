@@ -15,13 +15,20 @@
   --text-success:#2b8a3e; /* normal / fine */
   --surface-1:#ffffff; --border:#dadfd8; --bg:#f4f5f2;
   --font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:light;
   --font-head:'Jost',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 }
-@media (prefers-color-scheme:dark){:root{
+/* Dark theme: follows the phone setting, unless the ☀️/🌙 button chose one (saved as ct_theme, set as data-theme on <html>). */
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
   --brand:#3e4a4b; --sage:#7d897c; --sage-light:#252d2b; --ink:#dfe6e2; --ink-text:#161c1b;
   --text-primary:#e8ecea; --text-secondary:#b7c0bc; --text-muted:#8e9894; --text-accent:#a9c0bc;
   --text-danger:#ff7b6b; --text-warning:#f0a54a; --text-success:#6fcf7f;
-  --surface-1:#1c2321; --border:#34403c; --bg:#121816}}
+  --surface-1:#1c2321; --border:#34403c; --bg:#121816; color-scheme:dark}}
+:root[data-theme=dark]{
+  --brand:#3e4a4b; --sage:#7d897c; --sage-light:#252d2b; --ink:#dfe6e2; --ink-text:#161c1b;
+  --text-primary:#e8ecea; --text-secondary:#b7c0bc; --text-muted:#8e9894; --text-accent:#a9c0bc;
+  --text-danger:#ff7b6b; --text-warning:#f0a54a; --text-success:#6fcf7f;
+  --surface-1:#1c2321; --border:#34403c; --bg:#121816; color-scheme:dark}
 html,body{margin:0;background:var(--bg)}
 h1,h2{font-family:var(--font-head);letter-spacing:.1px}
 .page{padding:8px 14px 28px}

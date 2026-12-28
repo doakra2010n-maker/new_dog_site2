@@ -4,6 +4,7 @@
 <meta name="theme-color" content="#687677">
 <link rel="icon" href="img/logo.png">
 <link rel="stylesheet" href="css/theme.css">
+<script>try{const t=localStorage.getItem('ct_theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--text-primary);font:15px/1.45 var(--font)}
@@ -17,6 +18,11 @@ header b{font:600 18px/1.1 var(--font-head)}header span{display:block;font-size:
 .lang button{font:600 13px var(--font-head);letter-spacing:.3px;padding:6px 12px;border:0;border-radius:999px;background:none;color:#1d2421;opacity:.6;cursor:pointer}
 .lang button+button{border-left:1px solid rgba(0,0,0,.25);border-radius:0 999px 999px 0}
 .lang button.sel{opacity:1;font-weight:700}
+.tools{display:flex;align-items:center;gap:8px;flex-shrink:0}
+header b{white-space:nowrap}
+@media (max-width:340px){header span{display:none}}
+@media (max-width:360px){.lang button{padding:6px 9px}.mode{width:32px!important;height:32px!important}header{gap:6px;padding:10px}}
+.mode{width:36px;height:36px;border-radius:50%;border:0;background:var(--sage);font-size:17px;line-height:1;cursor:pointer;padding:0}
 main{flex:1;position:relative;overflow:hidden}
 iframe,.pane{position:absolute;inset:0;width:100%;height:100%;border:0;display:none;background:var(--bg)}
 .on{display:block}
@@ -57,7 +63,7 @@ nav button.sel{color:var(--text-accent);font-weight:650}
 .foot button{font:inherit;border:0;background:none;color:var(--text-accent);font-weight:650;cursor:pointer;text-decoration:underline}
 </style></head><body>
 <div id="app">
-<header><div class="brand"><img src="img/logo.png" alt="" class="logo"><div><b>Canine Triage</b><span data-i="sub"></span></div></div><div class="lang"><button data-l="en">ENG</button><button data-l="ru">RU</button></div></header>
+<header><div class="brand"><img src="img/logo.png" alt="" class="logo"><div><b>Canine Triage</b><span data-i="sub"></span></div></div><div class="tools"><button class="mode" id="mode"></button><div class="lang"><button data-l="en">ENG</button><button data-l="ru">RU</button></div></div></header>
 <main id="main">
 <div class="pane" id="home"></div>
 <div class="pane" id="about">
@@ -100,7 +106,7 @@ nav button.sel{color:var(--text-accent);font-weight:650}
 // Each other tab is a separate page in pages/. The language is passed as ?lang=en or ?lang=ru.
 // Home page texts are in I below; the tips on Home come from data/checkup.json (items for the current month).
 const PAGES={sym:'pages/symptoms.html',tox:'pages/tox.html',chk:'pages/check.html',prof:'pages/profile.html'};
-const I={ru:{sub:'Помощник для владельцев собак · демо-проект',home:'Главная',sym:'Симптомы',tox:'Съел что-то?',chk:'Проверить',prof:'Профиль',backHome:'‹ На главную',
+const I={ru:{sub:'демо-проект',home:'Главная',sym:'Симптомы',tox:'Съел что-то?',chk:'Проверить',prof:'Профиль',backHome:'‹ На главную',toDark:'Тёмная тема',toLight:'Светлая тема',
   h1:'Проверка симптомов для собак',lead:'Ответьте на несколько простых вопросов о том, что вы видите, и узнайте, на что это похоже и нужно ли ехать к врачу прямо сейчас.',
   go:'Проверить симптомы',disc:'Это любительский проект, основанный на ветеринарной литературе. Он не заменяет ветеринара.',
   sos:'Тяжело дышит, упала или сильно кровоточит?',sosTxt:'Не ждите и не проходите тест: сразу везите к врачу.',sosBtn:'Найти ветклинику →',
@@ -108,7 +114,7 @@ const I={ru:{sub:'Помощник для владельцев собак · д�
   chkH:'Просто проверить',chkP:'Домашний осмотр за 5–10 минут раз в месяц и сезонные риски: клещи, жара, холод, колоски травы.',chkB:'Начать осмотр',
   profH:'Профиль',profP:'Напоминания о прививках и обработках и сводка для врача, которую можно показать в клинике.',profB:'Открыть профиль',
   find:'Найти ветклинику',tips:'Советы',tipsSub:'На этот месяц. Сезоны предварительные, ветеринар их ещё не проверил.',more:'Как проверить →',about:'О проекте',demo:'Демо-проект'},
- en:{sub:'A helper for dog owners · demo project',home:'Home',sym:'Symptoms',tox:'Ate something?',chk:'Check',prof:'Profile',backHome:'‹ Back to Home',
+ en:{sub:'demo project',home:'Home',sym:'Symptoms',tox:'Ate something?',chk:'Check',prof:'Profile',backHome:'‹ Back to Home',toDark:'Dark theme',toLight:'Light theme',
   h1:'Symptom checker for dogs',lead:'Answer a few simple questions about what you see, and find out what it looks like and whether you need a vet right now.',
   go:'Check symptoms',disc:'This is an amateur project based on veterinary literature. It does not replace a vet.',
   sos:'Struggling to breathe, collapsed or bleeding heavily?',sosTxt:'Don\'t wait and don\'t take the test: go to a vet right away.',sosBtn:'Find a vet clinic →',
@@ -150,10 +156,16 @@ function setLang(l){lang=l;try{localStorage.setItem('ct_lang',l)}catch(e){}
  document.querySelectorAll('[data-i]').forEach(x=>x.textContent=I[l][x.dataset.i]);
  document.querySelectorAll('[data-t]').forEach(x=>x.style.display=x.dataset.t===l?'':'none');
  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('sel',b.dataset.l===l));
- drawHome();show(cur)}
+ drawHome();drawMode();show(cur)}
 document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.p)});
 main.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
 document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.l!==lang)setLang(b.dataset.l)});
+// ☀️/🌙 button: switch light/dark theme, remember it, and tell the open tabs.
+const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches};
+function drawMode(){const b=document.getElementById('mode');const d=isDark();b.textContent=d?'☀️':'🌙';b.title=b.ariaLabel=I[lang][d?'toLight':'toDark']}
+document.getElementById('mode').addEventListener('click',()=>{const t=isDark()?'light':'dark';document.documentElement.dataset.theme=t;
+ try{localStorage.setItem('ct_theme',t)}catch(e){}for(const k in F){try{F[k].contentWindow.postMessage({theme:t},'*')}catch(e){}}drawMode()});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',drawMode);
 // A page asks to open Profile → For the vet (the "Summary saved" button).
 window.addEventListener('message',e=>{if(e.data&&e.data.go==='vet'){openVet=true;show('prof')}});
 fetch('data/checkup.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{CHK=d;drawHome()}).catch(()=>{});
