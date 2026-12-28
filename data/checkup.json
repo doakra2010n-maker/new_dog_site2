@@ -283,6 +283,23 @@
     "ru": "Длинные когти подстригите или попросите врача. Хромота дольше 2 дней — к врачу.",
     "en": "Trim long nails or ask the vet. Limping for more than 2 days: see a vet."
    }
+  },
+  {
+   "id": "bite",
+   "icon": "🐺",
+   "title": {
+    "ru": "Укусы и бешенство",
+    "en": "Bites and rabies"
+   },
+   "months": null,
+   "how_to_check": {
+    "ru": "Вспомните последний месяц: не кусало ли собаку бродячее или дикое животное (собака, кошка, лиса, шакал, летучая мышь)? Не изменилось ли резко поведение? Проверьте в Профиле, что прививка от бешенства сделана в этом году.",
+    "en": "Think back over the last month: was the dog bitten by a stray or wild animal (dog, cat, fox, jackal, bat)? Has its behaviour changed suddenly? Check in the Profile that the rabies vaccine was given this year."
+   },
+   "if_found": {
+    "ru": "Укус незнакомого животного: промойте рану водой с мылом 15 минут и покажите собаку врачу в ближайшие дни, даже если она привита: врач решит, нужна ли повторная прививка. Если после укуса резко изменилось поведение, течёт слюна или трудно глотать — к врачу сейчас, не трогайте слюну голыми руками. Если собака укусила или поцарапала человека — человеку срочно к врачу.",
+    "en": "Bitten by an unknown animal: wash the wound with soap and water for 15 minutes and take the dog to a vet in the next few days, even if vaccinated: the vet will decide whether a booster is needed. If after a bite the behaviour changes suddenly, or there is drooling or trouble swallowing, go to a vet now and don't touch the saliva with bare hands. If the dog bit or scratched a person, that person must see a doctor urgently."
+   }
   }
  ]
 }

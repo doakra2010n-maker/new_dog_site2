@@ -22,6 +22,8 @@
   "danger",
   "heat_now",
   "toxin",
+  "neuro",
+  "bite",
   "female_intact"
  ],
  "red_flags": [
@@ -56,6 +58,29 @@
    "message": {
     "ru": "Возможно отравление: звоните врачу сейчас и возьмите упаковку. Во вкладке «Съел что-то?» можно оценить дозу.",
     "en": "Possible poisoning: call a vet now and bring the package. The “Ate something?” tab can estimate the dose."
+   }
+  },
+  {
+   "id": "rabies",
+   "level": "emergency",
+   "all": [
+    "neuro",
+    "bite"
+   ],
+   "message": {
+    "ru": "Странное поведение или трудности с глотанием после укуса другого животного: нужно исключить бешенство. К врачу сейчас; позвоните заранее и скажите о подозрении. Не трогайте слюну и пасть голыми руками, держите собаку отдельно от людей и животных. Если собака укусила или поцарапала человека, промойте рану водой с мылом 15 минут, и человеку срочно к врачу (не ветеринару): прививки после укуса спасают жизнь.",
+    "en": "Strange behaviour or trouble swallowing after a bite from another animal: rabies must be ruled out. Go to a vet now; call ahead and say you suspect rabies. Don't touch the saliva or mouth with bare hands, and keep the dog away from people and other animals. If the dog bit or scratched a person, wash the wound with soap and water for 15 minutes, and the person must see a doctor (not a vet) urgently: shots after a bite save lives."
+   }
+  },
+  {
+   "id": "neuro",
+   "level": "urgent",
+   "all": [
+    "neuro"
+   ],
+   "message": {
+    "ru": "Странное поведение, трудности с глотанием или шаткость: к врачу сегодня. Не суйте руки в пасть, даже если кажется, что что-то застряло.",
+    "en": "Strange behaviour, trouble swallowing or wobbling: see a vet today. Don't put your hands in the mouth, even if something seems stuck."
    }
   },
   {
@@ -276,6 +301,33 @@
     "en": "possible poison"
    },
    "kind": "binary"
+  },
+  "neuro": {
+   "text": {
+    "ru": "Ведёт себя странно, как никогда раньше (беспричинная злость, кусает воздух, не узнаёт вас), не может глотать (слюна течёт изо рта), отвисла челюсть или шатается?",
+    "en": "Is the dog acting strangely, unlike ever before (aggression for no reason, snapping at the air, not recognising you), unable to swallow (saliva running from the mouth), with a dropped jaw or wobbling?"
+   },
+   "short": {
+    "ru": "странное поведение, не глотает",
+    "en": "strange behaviour, can't swallow"
+   },
+   "kind": "binary"
+  },
+  "bite": {
+   "text": {
+    "ru": "За последние 6 месяцев собаку кусало или она дралась с бродячей собакой, кошкой или диким животным (лиса, шакал, летучая мышь)?",
+    "en": "In the last 6 months, was the dog bitten by, or did it fight with, a stray dog, a cat or a wild animal (fox, jackal, bat)?"
+   },
+   "short": {
+    "ru": "укус другого животного",
+    "en": "bitten by another animal"
+   },
+   "kind": "binary",
+   "ask_if": {
+    "neuro": [
+     "yes"
+    ]
+   }
   },
   "vomit_diarrhea": {
    "text": {
@@ -537,6 +589,8 @@
     "danger": 0.01,
     "heat_now": 0.02,
     "toxin": 0.03,
+    "neuro": 0.01,
+    "bite": 0.1,
     "vomit_diarrhea": 0.3,
     "female_intact": 0.3,
     "recent_heat": 0.2,
@@ -566,6 +620,8 @@
     "danger": "estimate",
     "heat_now": "estimate",
     "toxin": "estimate",
+    "neuro": "estimate",
+    "bite": "estimate",
     "vomit_diarrhea": "estimate",
     "female_intact": "estimate",
     "recent_heat": "estimate",
@@ -615,6 +671,8 @@
     "danger": 0.01,
     "heat_now": 0.02,
     "toxin": 0.03,
+    "neuro": 0.03,
+    "bite": 0.1,
     "vomit_diarrhea": 0.1,
     "female_intact": 0.3,
     "recent_heat": 0.2,
@@ -644,6 +702,8 @@
     "danger": "estimate",
     "heat_now": "estimate",
     "toxin": "estimate",
+    "neuro": "estimate",
+    "bite": "estimate",
     "vomit_diarrhea": "estimate",
     "female_intact": "estimate",
     "recent_heat": "estimate",
@@ -693,6 +753,8 @@
     "danger": 0.05,
     "heat_now": 0.02,
     "toxin": 0.03,
+    "neuro": 0.02,
+    "bite": 0.1,
     "vomit_diarrhea": 0.1,
     "female_intact": 0.3,
     "recent_heat": 0.2,
@@ -722,6 +784,8 @@
     "danger": "estimate",
     "heat_now": "estimate",
     "toxin": "estimate",
+    "neuro": "estimate",
+    "bite": "estimate",
     "vomit_diarrhea": "estimate",
     "female_intact": "estimate",
     "recent_heat": "estimate",
@@ -771,6 +835,8 @@
     "danger": 0.35,
     "heat_now": 0.8,
     "toxin": 0.03,
+    "neuro": 0.25,
+    "bite": 0.1,
     "vomit_diarrhea": 0.4,
     "female_intact": 0.3,
     "recent_heat": 0.2,
@@ -800,6 +866,8 @@
     "danger": "estimate",
     "heat_now": "estimate",
     "toxin": "estimate",
+    "neuro": "estimate",
+    "bite": "estimate",
     "vomit_diarrhea": "estimate",
     "female_intact": "estimate",
     "recent_heat": "estimate",
@@ -849,6 +917,8 @@
     "danger": 0.02,
     "heat_now": 0.02,
     "toxin": 0.03,
+    "neuro": 0.08,
+    "bite": 0.1,
     "vomit_diarrhea": 0.1,
     "female_intact": 0.3,
     "recent_heat": 0.2,
@@ -878,6 +948,8 @@
     "danger": "estimate",
     "heat_now": "estimate",
     "toxin": "estimate",
+    "neuro": "estimate",
+    "bite": "estimate",
     "vomit_diarrhea": "estimate",
     "female_intact": "estimate",
     "recent_heat": "estimate",
@@ -927,6 +999,8 @@
     "danger": 0.05,
     "heat_now": 0.02,
     "toxin": 0.03,
+    "neuro": 0.04,
+    "bite": 0.2,
     "vomit_diarrhea": 0.1,
     "female_intact": 0.3,
     "recent_heat": 0.2,
@@ -956,6 +1030,8 @@
     "danger": "estimate",
     "heat_now": "estimate",
     "toxin": "estimate",
+    "neuro": "estimate",
+    "bite": "estimate",
     "vomit_diarrhea": "estimate",
     "female_intact": "estimate",
     "recent_heat": "estimate",
@@ -1005,6 +1081,8 @@
     "danger": 0.1,
     "heat_now": 0.03,
     "toxin": 0.03,
+    "neuro": 0.06,
+    "bite": 0.2,
     "vomit_diarrhea": 0.3,
     "female_intact": 0.3,
     "recent_heat": 0.2,
@@ -1034,6 +1112,8 @@
     "danger": "estimate",
     "heat_now": "estimate",
     "toxin": "estimate",
+    "neuro": "estimate",
+    "bite": "estimate",
     "vomit_diarrhea": "estimate",
     "female_intact": "estimate",
     "recent_heat": "estimate",
@@ -1083,6 +1163,8 @@
     "danger": 0.3,
     "heat_now": 0.03,
     "toxin": 0.03,
+    "neuro": 0.08,
+    "bite": 0.1,
     "vomit_diarrhea": 0.2,
     "female_intact": 0.3,
     "recent_heat": 0.2,
@@ -1112,6 +1194,8 @@
     "danger": "estimate",
     "heat_now": "estimate",
     "toxin": "estimate",
+    "neuro": "estimate",
+    "bite": "estimate",
     "vomit_diarrhea": "estimate",
     "female_intact": "estimate",
     "recent_heat": "estimate",
@@ -1161,6 +1245,8 @@
     "danger": 0.2,
     "heat_now": 0.03,
     "toxin": 0.03,
+    "neuro": 0.04,
+    "bite": 0.1,
     "vomit_diarrhea": 0.4,
     "female_intact": 0.99,
     "recent_heat": 0.85,
@@ -1190,6 +1276,8 @@
     "danger": "estimate",
     "heat_now": "estimate",
     "toxin": "estimate",
+    "neuro": "estimate",
+    "bite": "estimate",
     "vomit_diarrhea": "estimate",
     "female_intact": "estimate",
     "recent_heat": "estimate",
@@ -1240,6 +1328,8 @@
     "danger": 0.1,
     "heat_now": 0.02,
     "toxin": 0.03,
+    "neuro": 0.1,
+    "bite": 0.1,
     "vomit_diarrhea": 0.35,
     "female_intact": 0.3,
     "recent_heat": 0.2,
@@ -1269,6 +1359,8 @@
     "danger": "estimate",
     "heat_now": "estimate",
     "toxin": "estimate",
+    "neuro": "estimate",
+    "bite": "estimate",
     "vomit_diarrhea": "estimate",
     "female_intact": "estimate",
     "recent_heat": "estimate",
@@ -1318,6 +1410,8 @@
     "danger": 0.3,
     "heat_now": 0.05,
     "toxin": 0.03,
+    "neuro": 0.04,
+    "bite": 0.1,
     "vomit_diarrhea": 0.1,
     "female_intact": 0.3,
     "recent_heat": 0.2,
@@ -1347,6 +1441,8 @@
     "danger": "estimate",
     "heat_now": "estimate",
     "toxin": "estimate",
+    "neuro": "estimate",
+    "bite": "estimate",
     "vomit_diarrhea": "estimate",
     "female_intact": "estimate",
     "recent_heat": "estimate",
@@ -1396,6 +1492,8 @@
     "danger": 0.35,
     "heat_now": 0.05,
     "toxin": 0.85,
+    "neuro": 0.4,
+    "bite": 0.1,
     "vomit_diarrhea": 0.6,
     "female_intact": 0.3,
     "recent_heat": 0.2,
@@ -1425,6 +1523,8 @@
     "danger": "estimate",
     "heat_now": "estimate",
     "toxin": "estimate",
+    "neuro": "estimate",
+    "bite": "estimate",
     "vomit_diarrhea": "estimate",
     "female_intact": "estimate",
     "recent_heat": "estimate",
@@ -1466,6 +1566,8 @@
     "danger": 0.08,
     "heat_now": 0.03,
     "toxin": 0.04,
+    "neuro": 0.12,
+    "bite": 0.25,
     "vomit_diarrhea": 0.3,
     "female_intact": 0.3,
     "recent_heat": 0.2,
@@ -1495,6 +1597,8 @@
     "danger": "estimate",
     "heat_now": "estimate",
     "toxin": "estimate",
+    "neuro": "estimate",
+    "bite": "estimate",
     "vomit_diarrhea": "estimate",
     "female_intact": "estimate",
     "recent_heat": "estimate",
@@ -1516,7 +1620,9 @@
     "duration": "estimate"
    },
    "refs": [
-    "merck_gi_intro_owner"
+    "merck_gi_intro_owner",
+    "merck_rabies_owner",
+    "merck_rabies"
    ]
   }
  ],
@@ -1565,6 +1671,16 @@
    "short": "Merck (owners): Heart Failure in Dogs",
    "citation": "Merck Veterinary Manual, Heart Failure in Dogs",
    "url": "https://www.merckvetmanual.com/dog-owners/heart-and-blood-vessel-disorders-of-dogs/heart-failure-in-dogs"
+  },
+  "merck_rabies_owner": {
+   "short": "Merck (owners): Rabies in Dogs",
+   "citation": "Merck Veterinary Manual, Rabies in Dogs",
+   "url": "https://www.merckvetmanual.com/dog-owners/brain-spinal-cord-and-nerve-disorders-of-dogs/rabies-in-dogs"
+  },
+  "merck_rabies": {
+   "short": "Merck: Rabies in Animals",
+   "citation": "Merck Veterinary Manual, Rabies in Animals",
+   "url": "https://www.merckvetmanual.com/nervous-system/rabies/rabies-in-animals"
   }
  },
  "sources_note": {

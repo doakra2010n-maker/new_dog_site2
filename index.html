@@ -1,33 +1,67 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Canine Triage</title>
-<link rel="icon" href="img/logo.jpg">
+<meta name="theme-color" content="#687677">
+<link rel="icon" href="img/logo.png">
 <link rel="stylesheet" href="css/theme.css">
 <style>
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--text-primary);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text-primary);font:15px/1.45 var(--font)}
 #app{display:flex;flex-direction:column;height:100dvh;max-width:480px;margin:0 auto;background:var(--bg)}
-header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px 10px;border-bottom:1px solid var(--border);background:var(--surface-1)}
-header b{font-size:17px}header span{display:block;font-size:12px;color:var(--text-muted)}
+/* Header: slate band. On Home the small logo hides and the big logo sits in the hero instead. */
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;background:var(--brand);color:#fff;min-height:58px}
+header b{font:600 18px/1.1 var(--font-head)}header span{display:block;font-size:11.5px;opacity:.85;margin-top:2px}
+.brand{display:flex;align-items:center;gap:10px}.logo{width:42px;height:42px;border-radius:50%}
+#app.home .brand{visibility:hidden}
+.lang{display:flex;align-items:center;background:var(--sage);border-radius:999px;padding:3px;flex-shrink:0}
+.lang button{font:600 13px var(--font-head);letter-spacing:.3px;padding:6px 12px;border:0;border-radius:999px;background:none;color:#1d2421;opacity:.6;cursor:pointer}
+.lang button+button{border-left:1px solid rgba(0,0,0,.25);border-radius:0 999px 999px 0}
+.lang button.sel{opacity:1;font-weight:700}
 main{flex:1;position:relative;overflow:hidden}
 iframe,.pane{position:absolute;inset:0;width:100%;height:100%;border:0;display:none;background:var(--bg)}
 .on{display:block}
 .pane{overflow-y:auto;padding:14px 16px 28px}
-.pane h2{font-size:19px;margin:4px 0 8px}.pane h3{font-size:15px;margin:16px 0 4px}
+.pane h2{font-size:21px;margin:4px 0 8px}.pane h3{font-size:15px;margin:16px 0 4px}
 .pane p,.pane li{color:var(--text-secondary)}.pane ul{padding-left:18px;margin:4px 0}
 .card{background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:10px 14px;margin-top:10px}
-.lang{display:flex;gap:4px;flex-shrink:0}.lang button{font:inherit;font-size:13px;padding:5px 12px;border-radius:999px;border:1px solid var(--border);background:var(--surface-1);color:var(--text-primary)}
-.lang button.sel{border-color:var(--text-accent);color:var(--text-accent);font-weight:650}
+.backhome{font:inherit;font-weight:600;border:0;background:none;color:var(--text-accent);padding:0;margin-bottom:6px;cursor:pointer}
 nav{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--border);background:var(--surface-1);padding-bottom:env(safe-area-inset-bottom)}
 nav button{font:inherit;font-size:11px;line-height:1.2;padding:8px 2px 9px;border:0;background:none;color:var(--text-muted);cursor:pointer}
 nav button i{display:block;font-style:normal;font-size:20px;line-height:1.2}
 nav button.sel{color:var(--text-accent);font-weight:650}
-.brand{display:flex;align-items:center;gap:10px}.logo{width:44px;height:44px;border-radius:50%;object-fit:cover;background:#fff;border:1px solid var(--border)}
+/* ---- Home (landing) ---- */
+#home{padding:0;background:var(--surface-1)}
+.hero{background:var(--bg);text-align:center;padding:0 22px 22px;position:relative}
+.hero:before{content:"";position:absolute;left:0;right:0;top:0;height:52px;background:var(--brand)}
+.biglogo{position:relative;width:112px;height:112px;border-radius:50%;display:block;margin:0 auto;filter:drop-shadow(0 2px 4px rgba(0,0,0,.18))}
+.hero h1{font:700 29px/1.15 var(--font-head);margin:14px 0 10px;color:var(--text-primary)}
+.hero p{margin:0 auto;max-width:360px;color:var(--text-secondary);font-size:15.5px}
+.big{display:block;width:100%;max-width:300px;margin:18px auto 0;font:600 17px var(--font-head);letter-spacing:.2px;padding:15px 20px;border-radius:999px;border:0;cursor:pointer;background:var(--ink);color:var(--ink-text)}
+.mid{display:block;width:100%;max-width:240px;margin:14px auto 0;font:600 15.5px var(--font-head);padding:12px 18px;border-radius:999px;border:0;cursor:pointer;background:var(--sage);color:#1d2421}
+.hero .disc{font-size:12.5px;color:var(--text-muted);margin:14px auto 0;max-width:340px}
+.sos{text-align:left;background:var(--surface-1);border:1px solid var(--border);border-left:5px solid var(--text-danger);border-radius:12px;padding:10px 12px;margin:16px auto 0;max-width:380px;font-size:14px}
+.sos b{color:var(--text-danger)}.sos button{font:inherit;font-weight:650;border:0;background:none;color:var(--text-accent);padding:4px 0 0;cursor:pointer;display:block}
+.blocks{padding:6px 18px 10px}
+.blk{background:var(--sage-light);border-radius:20px;padding:20px 18px 20px;margin-top:16px;text-align:center}
+.blk h2{font:700 23px/1.2 var(--font-head);margin:0 0 8px;color:var(--text-primary)}
+.blk p{margin:0 auto;max-width:330px;color:var(--text-secondary)}
+.find{display:block;margin:26px auto 4px;font:700 22px var(--font-head);color:var(--text-primary);text-decoration:underline;text-underline-offset:4px;border:0;background:none;cursor:pointer}
+.tips{padding:10px 0 12px}.tips h2{font:700 25px var(--font-head);margin:14px 18px 4px}
+.tips .sub{margin:0 18px;font-size:12.5px;color:var(--text-muted)}
+.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 18px 8px;scrollbar-width:none}.strip::-webkit-scrollbar{display:none}
+.tip{flex:0 0 74%;scroll-snap-align:start;background:var(--sage-light);border-radius:18px;padding:14px;text-align:left;font:inherit;color:inherit;border:0;cursor:pointer}
+.tip .ic{font-size:26px}.tip b{display:block;font:600 17px/1.2 var(--font-head);margin:6px 0 4px}
+.tip span{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;font-size:13.5px;color:var(--text-secondary)}
+.tip em{display:block;font-style:normal;font-weight:650;color:var(--text-accent);margin-top:8px;font-size:13.5px}
+.foot{text-align:center;padding:14px 18px 26px;font-size:13px;color:var(--text-muted)}
+.foot button{font:inherit;border:0;background:none;color:var(--text-accent);font-weight:650;cursor:pointer;text-decoration:underline}
 </style></head><body>
 <div id="app">
-<header><div class="brand"><img src="img/logo.jpg" alt="" class="logo"><div><b>Canine Triage</b><span data-i="sub"></span></div></div><div class="lang"><button data-l="en">EN</button><button data-l="ru">RU</button></div></header>
+<header><div class="brand"><img src="img/logo.png" alt="" class="logo"><div><b>Canine Triage</b><span data-i="sub"></span></div></div><div class="lang"><button data-l="en">ENG</button><button data-l="ru">RU</button></div></header>
 <main id="main">
+<div class="pane" id="home"></div>
 <div class="pane" id="about">
+ <button class="backhome" data-go="home"><span data-i="backHome"></span></button>
  
  <div data-t="ru">
  <h2>О проекте</h2>
@@ -59,31 +93,69 @@ nav button.sel{color:var(--text-accent);font-weight:650}
  </div>
 </div>
 </main>
-<nav id="nav"><button data-p="sym"><i>🩺</i><span data-i="sym"></span></button><button data-p="tox"><i>🍫</i><span data-i="tox"></span></button><button data-p="chk"><i>✅</i><span data-i="chk"></span></button><button data-p="prof"><i>🐶</i><span data-i="prof"></span></button><button data-p="about"><i>ℹ️</i><span data-i="about"></span></button></nav>
+<nav id="nav"><button data-p="home"><i>🏠</i><span data-i="home"></span></button><button data-p="sym"><i>🩺</i><span data-i="sym"></span></button><button data-p="tox"><i>🍫</i><span data-i="tox"></span></button><button data-p="chk"><i>✅</i><span data-i="chk"></span></button><button data-p="prof"><i>🐶</i><span data-i="prof"></span></button></nav>
 </div>
 <script>
-// App shell: header, language switch and bottom tabs.
-// Each tab is a separate page in pages/. The language is passed as ?lang=en or ?lang=ru.
+// App shell: header, language switch, Home page and bottom tabs.
+// Each other tab is a separate page in pages/. The language is passed as ?lang=en or ?lang=ru.
+// Home page texts are in I below; the tips on Home come from data/checkup.json (items for the current month).
 const PAGES={sym:'pages/symptoms.html',tox:'pages/tox.html',chk:'pages/check.html',prof:'pages/profile.html'};
-const I={ru:{sub:'Помощник для владельцев собак · демо-проект',sym:'Симптомы',tox:'Съел что-то?',chk:'Проверить',prof:'Профиль',about:'О проекте'},
-         en:{sub:'A helper for dog owners · demo project',sym:'Symptoms',tox:'Ate something?',chk:'Check',prof:'Profile',about:'About'}};
-const main=document.getElementById('main');let F={},cur='sym',lang='en',openVet=false;
+const I={ru:{sub:'Помощник для владельцев собак · демо-проект',home:'Главная',sym:'Симптомы',tox:'Съел что-то?',chk:'Проверить',prof:'Профиль',backHome:'‹ На главную',
+  h1:'Проверка симптомов для собак',lead:'Ответьте на несколько простых вопросов о том, что вы видите, и узнайте, на что это похоже и нужно ли ехать к врачу прямо сейчас.',
+  go:'Проверить симптомы',disc:'Это любительский проект, основанный на ветеринарной литературе. Он не заменяет ветеринара.',
+  sos:'Тяжело дышит, упала или сильно кровоточит?',sosTxt:'Не ждите и не проходите тест: сразу везите к врачу.',sosBtn:'Найти ветклинику →',
+  toxH:'Собака что-то съела?',toxP:'Шоколад, виноград, лекарства: оценка опасной дозы на вес вашей собаки.',toxB:'Проверить дозу',
+  chkH:'Просто проверить',chkP:'Домашний осмотр за 5–10 минут раз в месяц и сезонные риски: клещи, жара, холод, колоски травы.',chkB:'Начать осмотр',
+  profH:'Профиль',profP:'Напоминания о прививках и обработках и сводка для врача, которую можно показать в клинике.',profB:'Открыть профиль',
+  find:'Найти ветклинику',tips:'Советы',tipsSub:'На этот месяц. Сезоны предварительные, ветеринар их ещё не проверил.',more:'Как проверить →',about:'О проекте',demo:'Демо-проект'},
+ en:{sub:'A helper for dog owners · demo project',home:'Home',sym:'Symptoms',tox:'Ate something?',chk:'Check',prof:'Profile',backHome:'‹ Back to Home',
+  h1:'Symptom checker for dogs',lead:'Answer a few simple questions about what you see, and find out what it looks like and whether you need a vet right now.',
+  go:'Check symptoms',disc:'This is an amateur project based on veterinary literature. It does not replace a vet.',
+  sos:'Struggling to breathe, collapsed or bleeding heavily?',sosTxt:'Don\'t wait and don\'t take the test: go to a vet right away.',sosBtn:'Find a vet clinic →',
+  toxH:'Did your dog eat something?',toxP:'Chocolate, grapes, medicines: how dangerous the dose is for your dog\'s weight.',toxB:'Check the dose',
+  chkH:'Just checking',chkP:'A 5–10 minute home check-up once a month, plus seasonal risks: ticks, heat, cold, grass awns.',chkB:'Start the check-up',
+  profH:'Profile',profP:'Vaccine and parasite reminders, and a summary you can show at the clinic.',profB:'Open the profile',
+  find:'Find a vet clinic',tips:'Tips',tipsSub:'For this month. Seasons are preliminary and not yet checked by a vet.',more:'How to check →',about:'About the project',demo:'Demo project'}};
+const main=document.getElementById('main');let F={},cur='home',lang='en',openVet=false,openClin=false,CHK=null;
 try{const l=localStorage.getItem('ct_lang');if(l==='ru'||l==='en')lang=l}catch(e){}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const loc=x=>Array.isArray(x)?x.map(loc):(x&&typeof x==='object')?(('ru' in x&&'en' in x&&Object.keys(x).length===2)?x[lang]:Object.fromEntries(Object.entries(x).map(([k,v])=>[k,loc(v)]))):x;
+function tips(){if(!CHK)return '';const m=new Date().getMonth()+1;const it=loc(CHK.items);
+ let L=it.filter(x=>x.months&&x.months.includes(m));if(L.length<3)L=L.concat(it.filter(x=>!x.months).slice(0,3-L.length));
+ return `<section class="tips"><h2>${I[lang].tips}</h2><div class="sub">${I[lang].tipsSub}</div><div class="strip">${L.map(x=>`<button class="tip" data-go="chk"><div class="ic">${x.icon}</div><b>${esc(x.title)}</b><span>${esc(x.how_to_check)}</span><em>${I[lang].more}</em></button>`).join('')}</div></section>`}
+function drawHome(){const t=I[lang];document.getElementById('home').innerHTML=`
+<section class="hero"><img src="img/logo.png" alt="Canine Triage" class="biglogo">
+<h1>${t.h1}</h1><p>${t.lead}</p>
+<button class="big" data-go="sym">${t.go}</button>
+<div class="disc">${t.disc}</div>
+<div class="sos"><b>${t.sos}</b> ${t.sosTxt}<button data-go="clinics">${t.sosBtn}</button></div></section>
+<section class="blocks">
+<div class="blk"><h2>${t.toxH}</h2><p>${t.toxP}</p><button class="mid" data-go="tox">${t.toxB}</button></div>
+<button class="find" data-go="clinics">${t.find}</button>
+<div class="blk"><h2>${t.chkH}</h2><p>${t.chkP}</p><button class="mid" data-go="chk">${t.chkB}</button></div>
+<div class="blk"><h2>${t.profH}</h2><p>${t.profP}</p><button class="mid" data-go="prof">${t.profB}</button></div>
+</section>${tips()}
+<div class="foot"><button data-go="about">${t.about}</button> · ${t.demo}</div>`}
 function show(p){cur=p;for(const el of main.children)el.classList.remove('on');
- if(p==='about'){document.getElementById('about').classList.add('on')}
- else{if(!F[p]){const f=document.createElement('iframe');f.title=p;f.setAttribute('allow','clipboard-write');f.src=PAGES[p]+'?lang='+lang+(p==='prof'&&openVet?'#vet':'');main.appendChild(f);F[p]=f}
-  else{try{F[p].contentWindow.postMessage(openVet&&p==='prof'?{tab:'vet'}:{refresh:true},'*')}catch(e){}}F[p].classList.add('on')}
- openVet=false;
+ document.getElementById('app').classList.toggle('home',p==='home');
+ if(p==='home'||p==='about'){document.getElementById(p).classList.add('on');document.getElementById(p).scrollTop=0}
+ else{const hash=p==='prof'&&openVet?'#vet':p==='sym'&&openClin?'#clinics':'';
+  if(!F[p]){const f=document.createElement('iframe');f.title=p;f.setAttribute('allow','clipboard-write');f.src=PAGES[p]+'?lang='+lang+hash;main.appendChild(f);F[p]=f}
+  else{try{F[p].contentWindow.postMessage(openVet&&p==='prof'?{tab:'vet'}:openClin&&p==='sym'?{view:'clinics'}:{refresh:true},'*')}catch(e){}}F[p].classList.add('on')}
+ openVet=false;openClin=false;
  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('sel',b.dataset.p===p))}
+function go(p){if(p==='clinics'){openClin=true;p='sym'}show(p)}
 function setLang(l){lang=l;try{localStorage.setItem('ct_lang',l)}catch(e){}
  document.documentElement.lang=l;for(const k in F)F[k].remove();F={};
  document.querySelectorAll('[data-i]').forEach(x=>x.textContent=I[l][x.dataset.i]);
  document.querySelectorAll('[data-t]').forEach(x=>x.style.display=x.dataset.t===l?'':'none');
  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('sel',b.dataset.l===l));
- show(cur)}
+ drawHome();show(cur)}
 document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.p)});
+main.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
 document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.l!==lang)setLang(b.dataset.l)});
 // A page asks to open Profile → For the vet (the "Summary saved" button).
 window.addEventListener('message',e=>{if(e.data&&e.data.go==='vet'){openVet=true;show('prof')}});
+fetch('data/checkup.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{CHK=d;drawHome()}).catch(()=>{});
 setLang(lang);
 </script></body></html>

@@ -51,3 +51,7 @@ I tested my own model on simulated dogs. When it uses only signs an owner can se
 2. Test on 20–30 real clinic cases and measure top-1 and top-3 accuracy, and especially missed urgent cases.
 3. Add a verified directory of Tashkent vet clinics.
 4. Check the values of the newer modules (vomiting and diarrhea, limping, not eating and lethargy, eyes) against veterinary references.
+
+## Font
+
+Headings use Jost (indestructible type*), SIL Open Font License 1.1, bundled in `css/fonts/`.

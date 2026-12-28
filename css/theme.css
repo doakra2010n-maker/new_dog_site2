@@ -1,16 +1,27 @@
-/* Colours and fonts for the whole app. Change them here to apply a new design everywhere. */
+/* Colours and fonts for the whole app. Change them here to apply a new design everywhere.
+   Palette from Доно's mock-up: slate header, sage green, white. Headings use the Jost font (css/fonts, SIL Open Font License). */
+@font-face{font-family:'Jost';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/jost-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Jost';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/jost-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{
-  --text-primary:#1d2421; --text-secondary:#4d5753; --text-muted:#7c8580;
-  --text-accent:#2f6f63;  /* main brand colour: buttons, active tabs */
+  --brand:#687677;        /* slate: header band */
+  --sage:#96a095;         /* sage green: language switch, card buttons */
+  --sage-light:#e4e8e2;   /* light sage: cards */
+  --ink:#232b2b;          /* dark main button */
+  --ink-text:#ffffff;
+  --text-primary:#1d2421; --text-secondary:#4a5453; --text-muted:#737d7b;
+  --text-accent:#4d5e5f;  /* buttons, links, active tabs (darker slate, readable on white) */
   --text-danger:#c0392b;  /* EMERGENCY: keep it red */
   --text-warning:#b8650a; /* URGENT */
   --text-success:#2b8a3e; /* normal / fine */
-  --surface-1:#ffffff; --border:#dde3e0; --bg:#f4f7f5;
+  --surface-1:#ffffff; --border:#dadfd8; --bg:#f4f5f2;
   --font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-head:'Jost',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 }
 @media (prefers-color-scheme:dark){:root{
-  --text-primary:#e8ecea; --text-secondary:#b7c0bc; --text-muted:#8e9894; --text-accent:#6fc2b0;
+  --brand:#3e4a4b; --sage:#7d897c; --sage-light:#252d2b; --ink:#dfe6e2; --ink-text:#161c1b;
+  --text-primary:#e8ecea; --text-secondary:#b7c0bc; --text-muted:#8e9894; --text-accent:#a9c0bc;
   --text-danger:#ff7b6b; --text-warning:#f0a54a; --text-success:#6fcf7f;
   --surface-1:#1c2321; --border:#34403c; --bg:#121816}}
 html,body{margin:0;background:var(--bg)}
+h1,h2{font-family:var(--font-head);letter-spacing:.1px}
 .page{padding:8px 14px 28px}
