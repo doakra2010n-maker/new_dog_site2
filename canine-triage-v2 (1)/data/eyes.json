@@ -1,0 +1,1409 @@
+{
+ "about": {
+  "ru": "Модуль «Глаза». Все вероятности — предварительные оценки, ещё не проверены ветеринаром.",
+  "en": "Eyes module. All probabilities are preliminary estimates, not yet checked by a vet."
+ },
+ "how_to_edit": {
+  "ru": "prior — начальная вероятность причины. p — вероятность ответа «да» на каждый вопрос при этой причине (для вопросов с вариантами — вероятность каждого варианта; сумма по вариантам = 1). red_flags — правила опасных признаков, они важнее вероятностей. default_urgency — что показать, если ни одно правило не сработало.",
+  "en": "prior: starting probability of the cause. p: probability of answering yes to each question for this cause (for multiple-choice questions, the probability of each option; options add up to 1). red_flags: danger-sign rules; they override the probabilities. default_urgency: what to show when no rule fires."
+ },
+ "settings": {
+  "max_questions": 12,
+  "stop_when_top_cause_reaches": 0.85,
+  "min_answers_before_stop": 5,
+  "demo": true,
+  "urgency": "flags",
+  "default_urgency": "watch",
+  "w": 0.7,
+  "min_gain": 0.01,
+  "null_class": "other"
+ },
+ "screening": [
+  "danger"
+ ],
+ "red_flags": [
+  {
+   "id": "danger",
+   "level": "emergency",
+   "all": [
+    "danger"
+   ],
+   "message": {
+    "ru": "Выпавший или выпирающий глаз, травма с кровью или внезапная слепота: к врачу сейчас. Если глаз выпал, накройте его чистой тканью, смоченной водой или физраствором, и не давайте собаке тереть.",
+    "en": "An eye that has popped out or bulges, an injury with blood, or sudden blindness: go to a vet now. If the eye has popped out, cover it with a clean cloth soaked in water or saline, and don't let the dog rub it."
+   }
+  },
+  {
+   "id": "glaucoma",
+   "level": "emergency",
+   "all": [
+    "cloudy=blue_whole"
+   ],
+   "message": {
+    "ru": "Глаз мутный или голубой и болит или краснеет: это может быть глаукома. Зрение можно потерять за часы — к врачу сейчас.",
+    "en": "The eye is cloudy or blue and painful or red: this may be glaucoma. Sight can be lost within hours: go to a vet now."
+   },
+   "any": [
+    "squint",
+    "red",
+    "pain_head"
+   ]
+  },
+  {
+   "id": "squint",
+   "level": "urgent",
+   "all": [
+    "squint"
+   ],
+   "message": {
+    "ru": "Щурится или держит глаз закрытым: глазу больно. Это может быть язва роговицы или соринка. К врачу сегодня. Не трите глаз и не капайте капли для людей.",
+    "en": "Squinting or keeping the eye closed means the eye hurts. It may be a corneal ulcer or something in the eye. See a vet today. Don't rub the eye or use human drops."
+   }
+  },
+  {
+   "id": "spot",
+   "level": "urgent",
+   "all": [
+    "cloudy=spot"
+   ],
+   "message": {
+    "ru": "Мутное пятно на поверхности глаза: возможна язва роговицы. К врачу сегодня.",
+    "en": "A cloudy spot on the surface of the eye: possibly a corneal ulcer. See a vet today."
+   }
+  },
+  {
+   "id": "blue",
+   "level": "urgent",
+   "all": [
+    "cloudy=blue_whole"
+   ],
+   "message": {
+    "ru": "Весь глаз стал мутным или голубым: к врачу сегодня.",
+    "en": "The whole eye turned cloudy or blue: see a vet today."
+   }
+  },
+  {
+   "id": "pain",
+   "level": "urgent",
+   "all": [
+    "pain_head"
+   ],
+   "message": {
+    "ru": "Глаз болит и собака вялая: к врачу сегодня.",
+    "en": "The eye hurts and the dog is lethargic: see a vet today."
+   }
+  },
+  {
+   "id": "thick",
+   "level": "check",
+   "all": [
+    "discharge=thick"
+   ],
+   "message": {
+    "ru": "Густые жёлтые или зелёные выделения: покажите врачу в ближайшие дни. Протирайте глаз ватным диском, смоченным тёплой кипячёной водой, от наружного угла к носу, отдельный диск для каждого глаза.",
+    "en": "Thick yellow or green discharge: see a vet in the next few days. Wipe the eye with a cotton pad soaked in warm boiled water, from the outer corner towards the nose, a new pad for each eye."
+   }
+  },
+  {
+   "id": "sticky",
+   "level": "check",
+   "all": [
+    "discharge=sticky"
+   ],
+   "message": {
+    "ru": "Липкие выделения и тусклый глаз: возможен сухой глаз. Покажите врачу в ближайшие дни.",
+    "en": "Sticky discharge and a dull eye: possibly dry eye. See a vet in the next few days."
+   }
+  },
+  {
+   "id": "lump",
+   "level": "check",
+   "all": [
+    "lump"
+   ],
+   "message": {
+    "ru": "Красный шарик в углу глаза: покажите врачу в ближайшие дни, не пытайтесь вправить сами.",
+    "en": "A red lump in the corner of the eye: see a vet in the next few days; don't try to push it back."
+   }
+  },
+  {
+   "id": "lens",
+   "level": "check",
+   "all": [],
+   "message": {
+    "ru": "Зрачок мутнеет или собака хуже видит: покажите врачу в ближайшие недели. Если глаз начнёт болеть или краснеть — сразу.",
+    "en": "The pupil is turning cloudy or the dog sees worse: see a vet in the next few weeks. If the eye becomes painful or red, go right away."
+   },
+   "any": [
+    "cloudy=lens",
+    "vision"
+   ]
+  },
+  {
+   "id": "lid",
+   "level": "check",
+   "all": [
+    "hair_touch"
+   ],
+   "message": {
+    "ru": "Веко завёрнуто или волоски трут глаз: покажите врачу в ближайшие дни, это может поцарапать глаз.",
+    "en": "The eyelid rolls in or hairs rub the eye: see a vet in the next few days, as it can scratch the eye."
+   }
+  },
+  {
+   "id": "long",
+   "level": "check",
+   "all": [
+    "duration=weeks"
+   ],
+   "message": {
+    "ru": "Беспокоит больше недели: покажите врачу в ближайшие дни.",
+    "en": "It has gone on for more than a week: see a vet in the next few days."
+   }
+  }
+ ],
+ "heads": {
+  "emergency": {
+   "ru": "ЭКСТРЕННО: поезжайте к ветеринару сейчас.",
+   "en": "EMERGENCY: go to a vet now."
+  },
+  "urgent": {
+   "ru": "СРОЧНО: нужен осмотр ветеринара сегодня.",
+   "en": "URGENT: the dog needs a vet exam today."
+  },
+  "check": {
+   "ru": "Не экстренно. Покажите собаку врачу в ближайшие дни.",
+   "en": "Not an emergency. Take the dog to a vet in the next few days."
+  },
+  "watch": {
+   "ru": "Опасных признаков не найдено. Протирайте глаз тёплой кипячёной водой и наблюдайте 1–2 дня. Не капайте капли для людей. Если начнёт щуриться, помутнеет или не станет лучше за 2 дня — к врачу.",
+   "en": "No danger signs found. Wipe the eye with warm boiled water and watch for 1–2 days. Don't use human eye drops. If the dog starts squinting, the eye turns cloudy, or it isn't better in 2 days, see a vet."
+  }
+ },
+ "clusters": {},
+ "questions": {
+  "age_class": {
+   "text": {
+    "ru": "Возраст",
+    "en": "Age"
+   },
+   "mode": "auto",
+   "kind": "categorical",
+   "options": {
+    "neonate": "",
+    "puppy": "",
+    "adult": "",
+    "senior": ""
+   }
+  },
+  "danger": {
+   "text": {
+    "ru": "Есть ли что-то из этого: глаз выпал или сильно выпирает из глазницы; травма глаза с кровью; глаз стал заметно больше другого; собака вдруг перестала видеть (натыкается на предметы)?",
+    "en": "Do you see any of these: the eye has popped out or bulges strongly; an eye injury with blood; one eye is clearly bigger than the other; the dog suddenly went blind (bumps into things)?"
+   },
+   "short": {
+    "ru": "опасные признаки",
+    "en": "danger signs"
+   },
+   "kind": "binary"
+  },
+  "which": {
+   "text": {
+    "ru": "Сколько глаз беспокоит?",
+    "en": "How many eyes are affected?"
+   },
+   "short": {
+    "ru": "какой глаз",
+    "en": "which eye"
+   },
+   "kind": "categorical",
+   "options": {
+    "one": {
+     "ru": "Один",
+     "en": "One"
+    },
+    "both": {
+     "ru": "Оба",
+     "en": "Both"
+    }
+   }
+  },
+  "squint": {
+   "text": {
+    "ru": "Щурится, держит глаз закрытым или боится света?",
+    "en": "Is the dog squinting, keeping the eye closed, or avoiding light?"
+   },
+   "short": {
+    "ru": "щурится",
+    "en": "squinting"
+   },
+   "kind": "binary"
+  },
+  "discharge": {
+   "text": {
+    "ru": "Какие выделения из глаза?",
+    "en": "What kind of discharge?"
+   },
+   "short": {
+    "ru": "выделения",
+    "en": "discharge"
+   },
+   "kind": "categorical",
+   "options": {
+    "none": {
+     "ru": "Нет",
+     "en": "None"
+    },
+    "watery": {
+     "ru": "Прозрачные слёзы",
+     "en": "Clear tears"
+    },
+    "thick": {
+     "ru": "Густые жёлтые или зелёные",
+     "en": "Thick yellow or green"
+    },
+    "sticky": {
+     "ru": "Липкие серые нитки, глаз тусклый",
+     "en": "Sticky grey strands, the eye looks dull"
+    }
+   }
+  },
+  "red": {
+   "text": {
+    "ru": "Белок глаза или веки красные?",
+    "en": "Is the white of the eye or the eyelid red?"
+   },
+   "short": {
+    "ru": "покраснение",
+    "en": "redness"
+   },
+   "kind": "binary"
+  },
+  "cloudy": {
+   "text": {
+    "ru": "Есть ли помутнение?",
+    "en": "Is there any cloudiness?"
+   },
+   "short": {
+    "ru": "помутнение",
+    "en": "cloudiness"
+   },
+   "kind": "categorical",
+   "options": {
+    "none": {
+     "ru": "Нет",
+     "en": "No"
+    },
+    "blue_whole": {
+     "ru": "Весь глаз мутный или голубой",
+     "en": "The whole eye looks cloudy or blue"
+    },
+    "spot": {
+     "ru": "Белое или мутное пятно на поверхности глаза",
+     "en": "A white or cloudy spot on the surface of the eye"
+    },
+    "lens": {
+     "ru": "Зрачок постепенно стал мутным или белым",
+     "en": "The pupil slowly turned cloudy or white"
+    }
+   }
+  },
+  "lump": {
+   "text": {
+    "ru": "Во внутреннем углу глаза красный «шарик» или припухлость?",
+    "en": "Is there a red “ball” or swelling in the inner corner of the eye?"
+   },
+   "short": {
+    "ru": "красный шарик в углу",
+    "en": "red lump in the corner"
+   },
+   "kind": "binary"
+  },
+  "rubbing": {
+   "text": {
+    "ru": "Трёт глаз лапой или о мебель?",
+    "en": "Does it rub the eye with a paw or against furniture?"
+   },
+   "short": {
+    "ru": "трёт глаз",
+    "en": "rubs the eye"
+   },
+   "kind": "binary"
+  },
+  "sudden_walk": {
+   "text": {
+    "ru": "Началось внезапно, после прогулки, игры в кустах, ветра или драки?",
+    "en": "Did it start suddenly, after a walk, playing in bushes, wind or a fight?"
+   },
+   "short": {
+    "ru": "внезапно после прогулки",
+    "en": "sudden after a walk"
+   },
+   "kind": "binary"
+  },
+  "itchy_skin": {
+   "text": {
+    "ru": "Также чешет морду, лапы или уши; хуже весной или летом?",
+    "en": "Does it also scratch its face, paws or ears; worse in spring or summer?"
+   },
+   "short": {
+    "ru": "зуд кожи",
+    "en": "itchy skin"
+   },
+   "kind": "binary"
+  },
+  "flat_face": {
+   "text": {
+    "ru": "Порода с короткой мордой и выпуклыми глазами (мопс, ши-тцу, пекинес, французский бульдог)?",
+    "en": "Is it a short-nosed breed with prominent eyes (pug, shih tzu, pekingese, French bulldog)?"
+   },
+   "short": {
+    "ru": "короткая морда",
+    "en": "short nose"
+   },
+   "kind": "binary"
+  },
+  "brown_stain": {
+   "text": {
+    "ru": "Под глазами коричневые или рыжие дорожки от слёз?",
+    "en": "Are there brown or reddish tear stains under the eyes?"
+   },
+   "short": {
+    "ru": "слёзные дорожки",
+    "en": "tear stains"
+   },
+   "kind": "binary"
+  },
+  "hair_touch": {
+   "text": {
+    "ru": "Веко завёрнуто внутрь или волоски касаются глаза?",
+    "en": "Does the eyelid roll inwards, or do hairs touch the eye?"
+   },
+   "short": {
+    "ru": "веко внутрь",
+    "en": "eyelid rolls in"
+   },
+   "kind": "binary"
+  },
+  "vision": {
+   "text": {
+    "ru": "Стала хуже видеть: натыкается в темноте, неуверенно на лестнице?",
+    "en": "Seeing worse: bumps into things in the dark, unsure on stairs?"
+   },
+   "short": {
+    "ru": "хуже видит",
+    "en": "sees worse"
+   },
+   "kind": "binary"
+  },
+  "pain_head": {
+   "text": {
+    "ru": "Не даёт трогать голову, вялая, хуже ест?",
+    "en": "Doesn't let you touch its head, lethargic, eating less?"
+   },
+   "short": {
+    "ru": "боль, вялость",
+    "en": "pain, lethargy"
+   },
+   "kind": "binary"
+  },
+  "duration": {
+   "text": {
+    "ru": "Как долго это длится?",
+    "en": "How long has this been going on?"
+   },
+   "short": {
+    "ru": "сколько длится",
+    "en": "duration"
+   },
+   "kind": "categorical",
+   "options": {
+    "hours": {
+     "ru": "Меньше суток",
+     "en": "Less than a day"
+    },
+    "days": {
+     "ru": "1–7 дней",
+     "en": "1–7 days"
+    },
+    "weeks": {
+     "ru": "Больше недели",
+     "en": "More than a week"
+    }
+   }
+  }
+ },
+ "diseases": [
+  {
+   "id": "conj",
+   "name": {
+    "ru": "Конъюнктивит (воспаление слизистой глаза)",
+    "en": "Conjunctivitis (inflamed eye lining)"
+   },
+   "prior": 0.2,
+   "confirm": {
+    "ru": "Осмотр глаза, иногда тест с краской и тест на количество слёз.",
+    "en": "Eye exam, sometimes a dye test and a tear test."
+   },
+   "home": {
+    "ru": "Протирайте глаз ватным диском, смоченным тёплой кипячёной водой, от наружного угла к носу, отдельный диск для каждого глаза. Покажите врачу, если выделения густые или не проходят за 2 дня. Не капайте капли для людей без врача: некоторые из них вредят глазу собаки.",
+    "en": "Wipe the eye with a cotton pad soaked in warm boiled water, from the outer corner towards the nose, a new pad for each eye. See a vet if the discharge is thick or doesn't clear in 2 days. Don't use human eye drops without a vet: some of them harm a dog's eye."
+   },
+   "p": {
+    "age_class": {
+     "neonate": 0.02,
+     "puppy": 0.3,
+     "adult": 0.5,
+     "senior": 0.18
+    },
+    "danger": 0.02,
+    "which": {
+     "one": 0.35,
+     "both": 0.65
+    },
+    "squint": 0.3,
+    "discharge": {
+     "none": 0.05,
+     "watery": 0.35,
+     "thick": 0.55,
+     "sticky": 0.05
+    },
+    "red": 0.9,
+    "cloudy": {
+     "none": 0.93,
+     "blue_whole": 0.02,
+     "spot": 0.03,
+     "lens": 0.02
+    },
+    "lump": 0.02,
+    "rubbing": 0.4,
+    "sudden_walk": 0.2,
+    "itchy_skin": 0.25,
+    "flat_face": 0.15,
+    "brown_stain": 0.2,
+    "hair_touch": 0.04,
+    "vision": 0.03,
+    "pain_head": 0.05,
+    "duration": {
+     "hours": 0.15,
+     "days": 0.6,
+     "weeks": 0.25
+    }
+   },
+   "src": {
+    "age_class": "estimate",
+    "danger": "estimate",
+    "which": "estimate",
+    "squint": "estimate",
+    "discharge": "estimate",
+    "red": "estimate",
+    "cloudy": "estimate",
+    "lump": "estimate",
+    "rubbing": "estimate",
+    "sudden_walk": "estimate",
+    "itchy_skin": "estimate",
+    "flat_face": "estimate",
+    "brown_stain": "estimate",
+    "hair_touch": "estimate",
+    "vision": "estimate",
+    "pain_head": "estimate",
+    "duration": "estimate"
+   },
+   "refs": [
+    "merck_conj_owner"
+   ]
+  },
+  {
+   "id": "allergy",
+   "name": {
+    "ru": "Аллергия (слезятся оба глаза)",
+    "en": "Allergy (both eyes watery)"
+   },
+   "prior": 0.15,
+   "confirm": {
+    "ru": "Осмотр; врач подберёт лечение аллергии.",
+    "en": "Exam; the vet chooses allergy treatment."
+   },
+   "home": {
+    "ru": "После прогулок протирайте морду и глаза влажной салфеткой. Если щурится или появился гной — к врачу. Не капайте капли для людей без врача: некоторые из них вредят глазу собаки.",
+    "en": "After walks wipe the face and eyes with a damp cloth. If the dog squints or pus appears, see a vet. Don't use human eye drops without a vet: some of them harm a dog's eye."
+   },
+   "p": {
+    "age_class": {
+     "neonate": 0.005,
+     "puppy": 0.2,
+     "adult": 0.6,
+     "senior": 0.195
+    },
+    "danger": 0.02,
+    "which": {
+     "one": 0.1,
+     "both": 0.9
+    },
+    "squint": 0.2,
+    "discharge": {
+     "none": 0.1,
+     "watery": 0.8,
+     "thick": 0.07,
+     "sticky": 0.03
+    },
+    "red": 0.75,
+    "cloudy": {
+     "none": 0.95,
+     "blue_whole": 0.01,
+     "spot": 0.02,
+     "lens": 0.02
+    },
+    "lump": 0.02,
+    "rubbing": 0.6,
+    "sudden_walk": 0.15,
+    "itchy_skin": 0.8,
+    "flat_face": 0.15,
+    "brown_stain": 0.3,
+    "hair_touch": 0.03,
+    "vision": 0.03,
+    "pain_head": 0.05,
+    "duration": {
+     "hours": 0.1,
+     "days": 0.4,
+     "weeks": 0.5
+    }
+   },
+   "src": {
+    "age_class": "estimate",
+    "danger": "estimate",
+    "which": "estimate",
+    "squint": "estimate",
+    "discharge": "estimate",
+    "red": "estimate",
+    "cloudy": "estimate",
+    "lump": "estimate",
+    "rubbing": "estimate",
+    "sudden_walk": "estimate",
+    "itchy_skin": "estimate",
+    "flat_face": "estimate",
+    "brown_stain": "estimate",
+    "hair_touch": "estimate",
+    "vision": "estimate",
+    "pain_head": "estimate",
+    "duration": "estimate"
+   },
+   "refs": [
+    "merck_conj_owner"
+   ]
+  },
+  {
+   "id": "foreign",
+   "name": {
+    "ru": "Соринка или травинка в глазу",
+    "en": "Something in the eye (dust, grass)"
+   },
+   "prior": 0.07,
+   "confirm": {
+    "ru": "Осмотр под увеличением, промывание, тест с краской на царапины.",
+    "en": "Exam under magnification, flushing, a dye test for scratches."
+   },
+   "home": {
+    "ru": "Можно аккуратно промыть глаз тёплой кипячёной водой или физраствором. Не пытайтесь достать соринку пальцами или пинцетом. Если щурится дольше пары часов — к врачу сегодня. Не капайте капли для людей без врача: некоторые из них вредят глазу собаки.",
+    "en": "You can gently rinse the eye with warm boiled water or saline. Don't try to remove it with fingers or tweezers. If the dog squints for more than a couple of hours, see a vet today. Don't use human eye drops without a vet: some of them harm a dog's eye."
+   },
+   "p": {
+    "age_class": {
+     "neonate": 0.005,
+     "puppy": 0.25,
+     "adult": 0.55,
+     "senior": 0.195
+    },
+    "danger": 0.1,
+    "which": {
+     "one": 0.95,
+     "both": 0.05
+    },
+    "squint": 0.85,
+    "discharge": {
+     "none": 0.05,
+     "watery": 0.85,
+     "thick": 0.07,
+     "sticky": 0.03
+    },
+    "red": 0.7,
+    "cloudy": {
+     "none": 0.8,
+     "blue_whole": 0.05,
+     "spot": 0.13,
+     "lens": 0.02
+    },
+    "lump": 0.02,
+    "rubbing": 0.75,
+    "sudden_walk": 0.8,
+    "itchy_skin": 0.12,
+    "flat_face": 0.15,
+    "brown_stain": 0.1,
+    "hair_touch": 0.03,
+    "vision": 0.05,
+    "pain_head": 0.2,
+    "duration": {
+     "hours": 0.7,
+     "days": 0.27,
+     "weeks": 0.03
+    }
+   },
+   "src": {
+    "age_class": "estimate",
+    "danger": "estimate",
+    "which": "estimate",
+    "squint": "estimate",
+    "discharge": "estimate",
+    "red": "estimate",
+    "cloudy": "estimate",
+    "lump": "estimate",
+    "rubbing": "estimate",
+    "sudden_walk": "estimate",
+    "itchy_skin": "estimate",
+    "flat_face": "estimate",
+    "brown_stain": "estimate",
+    "hair_touch": "estimate",
+    "vision": "estimate",
+    "pain_head": "estimate",
+    "duration": "estimate"
+   },
+   "refs": [
+    "merck_cornea_owner"
+   ]
+  },
+  {
+   "id": "ulcer",
+   "name": {
+    "ru": "Царапина или язва роговицы",
+    "en": "Scratch or ulcer on the eye surface (cornea)"
+   },
+   "prior": 0.1,
+   "confirm": {
+    "ru": "Тест с флуоресцеином (краска показывает язву).",
+    "en": "Fluorescein test (a dye shows the ulcer)."
+   },
+   "home": {
+    "ru": "К врачу сегодня: язва может быстро углубиться. Не давайте тереть глаз (воротник, если есть). Не капайте капли для людей без врача: некоторые из них вредят глазу собаки.",
+    "en": "See a vet today: an ulcer can deepen quickly. Don't let the dog rub the eye (use a cone if you have one). Don't use human eye drops without a vet: some of them harm a dog's eye."
+   },
+   "p": {
+    "age_class": {
+     "neonate": 0.005,
+     "puppy": 0.15,
+     "adult": 0.55,
+     "senior": 0.295
+    },
+    "danger": 0.1,
+    "which": {
+     "one": 0.9,
+     "both": 0.1
+    },
+    "squint": 0.9,
+    "discharge": {
+     "none": 0.05,
+     "watery": 0.75,
+     "thick": 0.15,
+     "sticky": 0.05
+    },
+    "red": 0.7,
+    "cloudy": {
+     "none": 0.35,
+     "blue_whole": 0.15,
+     "spot": 0.48,
+     "lens": 0.02
+    },
+    "lump": 0.02,
+    "rubbing": 0.55,
+    "sudden_walk": 0.5,
+    "itchy_skin": 0.12,
+    "flat_face": 0.4,
+    "brown_stain": 0.1,
+    "hair_touch": 0.12,
+    "vision": 0.15,
+    "pain_head": 0.3,
+    "duration": {
+     "hours": 0.45,
+     "days": 0.45,
+     "weeks": 0.1
+    }
+   },
+   "src": {
+    "age_class": "estimate",
+    "danger": "estimate",
+    "which": "estimate",
+    "squint": "estimate",
+    "discharge": "estimate",
+    "red": "estimate",
+    "cloudy": "estimate",
+    "lump": "estimate",
+    "rubbing": "estimate",
+    "sudden_walk": "estimate",
+    "itchy_skin": "estimate",
+    "flat_face": "estimate",
+    "brown_stain": "estimate",
+    "hair_touch": "estimate",
+    "vision": "estimate",
+    "pain_head": "estimate",
+    "duration": "estimate"
+   },
+   "refs": [
+    "merck_cornea_owner"
+   ]
+  },
+  {
+   "id": "dry",
+   "name": {
+    "ru": "Сухой глаз (мало слёз)",
+    "en": "Dry eye (not enough tears)"
+   },
+   "prior": 0.06,
+   "confirm": {
+    "ru": "Тест Ширмера (полоска измеряет количество слёз).",
+    "en": "Schirmer test (a strip measures tear production)."
+   },
+   "home": {
+    "ru": "Протирайте глаз ватным диском, смоченным тёплой кипячёной водой, от наружного угла к носу, отдельный диск для каждого глаза. Обычно нужно лечение на долгое время — покажите врачу в ближайшие дни. Не капайте капли для людей без врача: некоторые из них вредят глазу собаки.",
+    "en": "Wipe the eye with a cotton pad soaked in warm boiled water, from the outer corner towards the nose, a new pad for each eye. It usually needs long-term treatment; see a vet in the next few days. Don't use human eye drops without a vet: some of them harm a dog's eye."
+   },
+   "p": {
+    "age_class": {
+     "neonate": 0.005,
+     "puppy": 0.05,
+     "adult": 0.45,
+     "senior": 0.495
+    },
+    "danger": 0.02,
+    "which": {
+     "one": 0.35,
+     "both": 0.65
+    },
+    "squint": 0.35,
+    "discharge": {
+     "none": 0.05,
+     "watery": 0.05,
+     "thick": 0.3,
+     "sticky": 0.6
+    },
+    "red": 0.7,
+    "cloudy": {
+     "none": 0.65,
+     "blue_whole": 0.05,
+     "spot": 0.28,
+     "lens": 0.02
+    },
+    "lump": 0.02,
+    "rubbing": 0.3,
+    "sudden_walk": 0.05,
+    "itchy_skin": 0.12,
+    "flat_face": 0.35,
+    "brown_stain": 0.1,
+    "hair_touch": 0.05,
+    "vision": 0.15,
+    "pain_head": 0.05,
+    "duration": {
+     "hours": 0.03,
+     "days": 0.17,
+     "weeks": 0.8
+    }
+   },
+   "src": {
+    "age_class": "estimate",
+    "danger": "estimate",
+    "which": "estimate",
+    "squint": "estimate",
+    "discharge": "estimate",
+    "red": "estimate",
+    "cloudy": "estimate",
+    "lump": "estimate",
+    "rubbing": "estimate",
+    "sudden_walk": "estimate",
+    "itchy_skin": "estimate",
+    "flat_face": "estimate",
+    "brown_stain": "estimate",
+    "hair_touch": "estimate",
+    "vision": "estimate",
+    "pain_head": "estimate",
+    "duration": "estimate"
+   },
+   "refs": [
+    "merck_cornea_owner"
+   ]
+  },
+  {
+   "id": "cherry",
+   "name": {
+    "ru": "Выпадение железы третьего века («вишнёвый глаз»)",
+    "en": "Prolapsed third-eyelid gland (“cherry eye”)"
+   },
+   "prior": 0.04,
+   "confirm": {
+    "ru": "Осмотр; часто нужна небольшая операция, чтобы вернуть железу на место.",
+    "en": "Exam; often a small surgery to put the gland back."
+   },
+   "home": {
+    "ru": "Не пытайтесь вправить сами. Покажите врачу в ближайшие дни. Не капайте капли для людей без врача: некоторые из них вредят глазу собаки.",
+    "en": "Don't try to push it back yourself. See a vet in the next few days. Don't use human eye drops without a vet: some of them harm a dog's eye."
+   },
+   "p": {
+    "age_class": {
+     "neonate": 0.01,
+     "puppy": 0.7,
+     "adult": 0.27,
+     "senior": 0.02
+    },
+    "danger": 0.02,
+    "which": {
+     "one": 0.8,
+     "both": 0.2
+    },
+    "squint": 0.1,
+    "discharge": {
+     "none": 0.3,
+     "watery": 0.5,
+     "thick": 0.15,
+     "sticky": 0.05
+    },
+    "red": 0.5,
+    "cloudy": {
+     "none": 0.95,
+     "blue_whole": 0.01,
+     "spot": 0.02,
+     "lens": 0.02
+    },
+    "lump": 0.95,
+    "rubbing": 0.2,
+    "sudden_walk": 0.1,
+    "itchy_skin": 0.12,
+    "flat_face": 0.3,
+    "brown_stain": 0.15,
+    "hair_touch": 0.05,
+    "vision": 0.03,
+    "pain_head": 0.05,
+    "duration": {
+     "hours": 0.3,
+     "days": 0.4,
+     "weeks": 0.3
+    }
+   },
+   "src": {
+    "age_class": "estimate",
+    "danger": "estimate",
+    "which": "estimate",
+    "squint": "estimate",
+    "discharge": "estimate",
+    "red": "estimate",
+    "cloudy": "estimate",
+    "lump": "estimate",
+    "rubbing": "estimate",
+    "sudden_walk": "estimate",
+    "itchy_skin": "estimate",
+    "flat_face": "estimate",
+    "brown_stain": "estimate",
+    "hair_touch": "estimate",
+    "vision": "estimate",
+    "pain_head": "estimate",
+    "duration": "estimate"
+   },
+   "refs": [
+    "merck_eyelid_owner"
+   ]
+  },
+  {
+   "id": "eyelid",
+   "name": {
+    "ru": "Заворот века или ресницы трут глаз",
+    "en": "Eyelid rolling in, or lashes rubbing the eye"
+   },
+   "prior": 0.06,
+   "confirm": {
+    "ru": "Осмотр век; иногда нужна операция.",
+    "en": "Eyelid exam; sometimes surgery is needed."
+   },
+   "home": {
+    "ru": "Протирайте глаз ватным диском, смоченным тёплой кипячёной водой, от наружного угла к носу, отдельный диск для каждого глаза. Покажите врачу в ближайшие дни: трение может поцарапать глаз. Не капайте капли для людей без врача: некоторые из них вредят глазу собаки.",
+    "en": "Wipe the eye with a cotton pad soaked in warm boiled water, from the outer corner towards the nose, a new pad for each eye. See a vet in the next few days: rubbing can scratch the eye. Don't use human eye drops without a vet: some of them harm a dog's eye."
+   },
+   "p": {
+    "age_class": {
+     "neonate": 0.01,
+     "puppy": 0.6,
+     "adult": 0.3,
+     "senior": 0.09
+    },
+    "danger": 0.02,
+    "which": {
+     "one": 0.3,
+     "both": 0.7
+    },
+    "squint": 0.55,
+    "discharge": {
+     "none": 0.05,
+     "watery": 0.7,
+     "thick": 0.2,
+     "sticky": 0.05
+    },
+    "red": 0.6,
+    "cloudy": {
+     "none": 0.8,
+     "blue_whole": 0.03,
+     "spot": 0.15,
+     "lens": 0.02
+    },
+    "lump": 0.02,
+    "rubbing": 0.5,
+    "sudden_walk": 0.05,
+    "itchy_skin": 0.12,
+    "flat_face": 0.3,
+    "brown_stain": 0.45,
+    "hair_touch": 0.8,
+    "vision": 0.05,
+    "pain_head": 0.1,
+    "duration": {
+     "hours": 0.03,
+     "days": 0.17,
+     "weeks": 0.8
+    }
+   },
+   "src": {
+    "age_class": "estimate",
+    "danger": "estimate",
+    "which": "estimate",
+    "squint": "estimate",
+    "discharge": "estimate",
+    "red": "estimate",
+    "cloudy": "estimate",
+    "lump": "estimate",
+    "rubbing": "estimate",
+    "sudden_walk": "estimate",
+    "itchy_skin": "estimate",
+    "flat_face": "estimate",
+    "brown_stain": "estimate",
+    "hair_touch": "estimate",
+    "vision": "estimate",
+    "pain_head": "estimate",
+    "duration": "estimate"
+   },
+   "refs": [
+    "merck_eyelid_owner"
+   ]
+  },
+  {
+   "id": "glaucoma",
+   "name": {
+    "ru": "Глаукома (высокое давление в глазу)",
+    "en": "Glaucoma (high pressure in the eye)"
+   },
+   "prior": 0.025,
+   "confirm": {
+    "ru": "Измерение давления в глазу (тонометрия).",
+    "en": "Measuring the pressure in the eye (tonometry)."
+   },
+   "home": {
+    "ru": "К врачу сейчас: при глаукоме зрение можно потерять за часы. Не капайте капли для людей без врача: некоторые из них вредят глазу собаки.",
+    "en": "Go to a vet now: with glaucoma, sight can be lost within hours. Don't use human eye drops without a vet: some of them harm a dog's eye."
+   },
+   "p": {
+    "age_class": {
+     "neonate": 0.005,
+     "puppy": 0.03,
+     "adult": 0.45,
+     "senior": 0.515
+    },
+    "danger": 0.4,
+    "which": {
+     "one": 0.85,
+     "both": 0.15
+    },
+    "squint": 0.8,
+    "discharge": {
+     "none": 0.3,
+     "watery": 0.6,
+     "thick": 0.07,
+     "sticky": 0.03
+    },
+    "red": 0.85,
+    "cloudy": {
+     "none": 0.3,
+     "blue_whole": 0.65,
+     "spot": 0.03,
+     "lens": 0.02
+    },
+    "lump": 0.02,
+    "rubbing": 0.3,
+    "sudden_walk": 0.1,
+    "itchy_skin": 0.12,
+    "flat_face": 0.12,
+    "brown_stain": 0.1,
+    "hair_touch": 0.03,
+    "vision": 0.55,
+    "pain_head": 0.7,
+    "duration": {
+     "hours": 0.5,
+     "days": 0.4,
+     "weeks": 0.1
+    }
+   },
+   "src": {
+    "age_class": "estimate",
+    "danger": "estimate",
+    "which": "estimate",
+    "squint": "estimate",
+    "discharge": "estimate",
+    "red": "estimate",
+    "cloudy": "estimate",
+    "lump": "estimate",
+    "rubbing": "estimate",
+    "sudden_walk": "estimate",
+    "itchy_skin": "estimate",
+    "flat_face": "estimate",
+    "brown_stain": "estimate",
+    "hair_touch": "estimate",
+    "vision": "estimate",
+    "pain_head": "estimate",
+    "duration": "estimate"
+   },
+   "refs": [
+    "merck_glaucoma_owner"
+   ]
+  },
+  {
+   "id": "uveitis",
+   "name": {
+    "ru": "Воспаление внутри глаза (увеит)",
+    "en": "Inflammation inside the eye (uveitis)"
+   },
+   "prior": 0.035,
+   "confirm": {
+    "ru": "Осмотр глаза, давление, анализы крови на причину.",
+    "en": "Eye exam, pressure check, blood tests for the cause."
+   },
+   "home": {
+    "ru": "К врачу сегодня. Держите собаку в полутёмной комнате, если ей больно от света. Не капайте капли для людей без врача: некоторые из них вредят глазу собаки.",
+    "en": "See a vet today. Keep the dog in a dim room if light hurts. Don't use human eye drops without a vet: some of them harm a dog's eye."
+   },
+   "p": {
+    "age_class": {
+     "neonate": 0.005,
+     "puppy": 0.1,
+     "adult": 0.5,
+     "senior": 0.395
+    },
+    "danger": 0.15,
+    "which": {
+     "one": 0.7,
+     "both": 0.3
+    },
+    "squint": 0.8,
+    "discharge": {
+     "none": 0.3,
+     "watery": 0.6,
+     "thick": 0.07,
+     "sticky": 0.03
+    },
+    "red": 0.9,
+    "cloudy": {
+     "none": 0.35,
+     "blue_whole": 0.45,
+     "spot": 0.1,
+     "lens": 0.1
+    },
+    "lump": 0.02,
+    "rubbing": 0.3,
+    "sudden_walk": 0.1,
+    "itchy_skin": 0.12,
+    "flat_face": 0.15,
+    "brown_stain": 0.1,
+    "hair_touch": 0.03,
+    "vision": 0.3,
+    "pain_head": 0.55,
+    "duration": {
+     "hours": 0.3,
+     "days": 0.55,
+     "weeks": 0.15
+    }
+   },
+   "src": {
+    "age_class": "estimate",
+    "danger": "estimate",
+    "which": "estimate",
+    "squint": "estimate",
+    "discharge": "estimate",
+    "red": "estimate",
+    "cloudy": "estimate",
+    "lump": "estimate",
+    "rubbing": "estimate",
+    "sudden_walk": "estimate",
+    "itchy_skin": "estimate",
+    "flat_face": "estimate",
+    "brown_stain": "estimate",
+    "hair_touch": "estimate",
+    "vision": "estimate",
+    "pain_head": "estimate",
+    "duration": "estimate"
+   },
+   "refs": [
+    "merck_glaucoma_owner"
+   ]
+  },
+  {
+   "id": "cataract",
+   "name": {
+    "ru": "Помутнение хрусталика (катаракта или возрастное)",
+    "en": "Cloudy lens (cataract or age-related)"
+   },
+   "prior": 0.1,
+   "confirm": {
+    "ru": "Осмотр глаза; врач отличит катаракту от безвредного возрастного помутнения.",
+    "en": "Eye exam; the vet tells a cataract from harmless age-related cloudiness."
+   },
+   "home": {
+    "ru": "Не срочно, если глаз не болит и не красный. Не переставляйте мебель, чтобы собаке было легче ориентироваться. Покажите врачу в ближайшие недели. Не капайте капли для людей без врача: некоторые из них вредят глазу собаки.",
+    "en": "Not urgent if the eye isn't painful or red. Don't move furniture around, so the dog can find its way. See a vet in the next few weeks. Don't use human eye drops without a vet: some of them harm a dog's eye."
+   },
+   "p": {
+    "age_class": {
+     "neonate": 0.005,
+     "puppy": 0.05,
+     "adult": 0.25,
+     "senior": 0.695
+    },
+    "danger": 0.02,
+    "which": {
+     "one": 0.3,
+     "both": 0.7
+    },
+    "squint": 0.03,
+    "discharge": {
+     "none": 0.85,
+     "watery": 0.12,
+     "thick": 0.02,
+     "sticky": 0.01
+    },
+    "red": 0.05,
+    "cloudy": {
+     "none": 0.05,
+     "blue_whole": 0.03,
+     "spot": 0.02,
+     "lens": 0.9
+    },
+    "lump": 0.02,
+    "rubbing": 0.02,
+    "sudden_walk": 0.03,
+    "itchy_skin": 0.12,
+    "flat_face": 0.15,
+    "brown_stain": 0.1,
+    "hair_touch": 0.03,
+    "vision": 0.75,
+    "pain_head": 0.03,
+    "duration": {
+     "hours": 0.02,
+     "days": 0.08,
+     "weeks": 0.9
+    }
+   },
+   "src": {
+    "age_class": "estimate",
+    "danger": "estimate",
+    "which": "estimate",
+    "squint": "estimate",
+    "discharge": "estimate",
+    "red": "estimate",
+    "cloudy": "estimate",
+    "lump": "estimate",
+    "rubbing": "estimate",
+    "sudden_walk": "estimate",
+    "itchy_skin": "estimate",
+    "flat_face": "estimate",
+    "brown_stain": "estimate",
+    "hair_touch": "estimate",
+    "vision": "estimate",
+    "pain_head": "estimate",
+    "duration": "estimate"
+   },
+   "refs": [
+    "merck_cornea_owner"
+   ]
+  },
+  {
+   "id": "tear_stain",
+   "name": {
+    "ru": "Слёзные дорожки (обычно безвредно)",
+    "en": "Tear stains (usually harmless)"
+   },
+   "prior": 0.08,
+   "confirm": {
+    "ru": "Осмотр век и слёзных протоков.",
+    "en": "Exam of the eyelids and tear ducts."
+   },
+   "home": {
+    "ru": "Протирайте шерсть под глазами влажной салфеткой каждый день и подстригайте волоски у глаз. Если глаз красный или щурится — к врачу. Не капайте капли для людей без врача: некоторые из них вредят глазу собаки.",
+    "en": "Wipe the fur under the eyes with a damp cloth daily and trim hairs near the eyes. If the eye is red or the dog squints, see a vet. Don't use human eye drops without a vet: some of them harm a dog's eye."
+   },
+   "p": {
+    "age_class": {
+     "neonate": 0.01,
+     "puppy": 0.35,
+     "adult": 0.5,
+     "senior": 0.14
+    },
+    "danger": 0.01,
+    "which": {
+     "one": 0.1,
+     "both": 0.9
+    },
+    "squint": 0.03,
+    "discharge": {
+     "none": 0.1,
+     "watery": 0.85,
+     "thick": 0.03,
+     "sticky": 0.02
+    },
+    "red": 0.05,
+    "cloudy": {
+     "none": 0.96,
+     "blue_whole": 0.01,
+     "spot": 0.01,
+     "lens": 0.02
+    },
+    "lump": 0.02,
+    "rubbing": 0.05,
+    "sudden_walk": 0.03,
+    "itchy_skin": 0.12,
+    "flat_face": 0.35,
+    "brown_stain": 0.9,
+    "hair_touch": 0.1,
+    "vision": 0.02,
+    "pain_head": 0.02,
+    "duration": {
+     "hours": 0.02,
+     "days": 0.08,
+     "weeks": 0.9
+    }
+   },
+   "src": {
+    "age_class": "estimate",
+    "danger": "estimate",
+    "which": "estimate",
+    "squint": "estimate",
+    "discharge": "estimate",
+    "red": "estimate",
+    "cloudy": "estimate",
+    "lump": "estimate",
+    "rubbing": "estimate",
+    "sudden_walk": "estimate",
+    "itchy_skin": "estimate",
+    "flat_face": "estimate",
+    "brown_stain": "estimate",
+    "hair_touch": "estimate",
+    "vision": "estimate",
+    "pain_head": "estimate",
+    "duration": "estimate"
+   },
+   "refs": [
+    "merck_tear_owner"
+   ]
+  },
+  {
+   "id": "other",
+   "name": {
+    "ru": "Другая причина (нет в этом модуле)",
+    "en": "Another cause (not in this module)"
+   },
+   "prior": 0.08,
+   "p": {
+    "age_class": {
+     "neonate": 0.03,
+     "puppy": 0.25,
+     "adult": 0.45,
+     "senior": 0.27
+    },
+    "danger": 0.1,
+    "which": {
+     "one": 0.5,
+     "both": 0.5
+    },
+    "squint": 0.3,
+    "discharge": {
+     "none": 0.3,
+     "watery": 0.4,
+     "thick": 0.2,
+     "sticky": 0.1
+    },
+    "red": 0.4,
+    "cloudy": {
+     "none": 0.7,
+     "blue_whole": 0.1,
+     "spot": 0.1,
+     "lens": 0.1
+    },
+    "lump": 0.05,
+    "rubbing": 0.25,
+    "sudden_walk": 0.15,
+    "itchy_skin": 0.15,
+    "flat_face": 0.15,
+    "brown_stain": 0.1,
+    "hair_touch": 0.05,
+    "vision": 0.1,
+    "pain_head": 0.15,
+    "duration": {
+     "hours": 0.25,
+     "days": 0.4,
+     "weeks": 0.35
+    }
+   },
+   "src": {
+    "age_class": "estimate",
+    "danger": "estimate",
+    "which": "estimate",
+    "squint": "estimate",
+    "discharge": "estimate",
+    "red": "estimate",
+    "cloudy": "estimate",
+    "lump": "estimate",
+    "rubbing": "estimate",
+    "sudden_walk": "estimate",
+    "itchy_skin": "estimate",
+    "flat_face": "estimate",
+    "brown_stain": "estimate",
+    "hair_touch": "estimate",
+    "vision": "estimate",
+    "pain_head": "estimate",
+    "duration": "estimate"
+   },
+   "refs": [
+    "merck_conj_owner"
+   ]
+  }
+ ],
+ "sources": {
+  "merck_conj_owner": {
+   "short": "Merck (owners): Disorders of the Conjunctiva in Dogs",
+   "citation": "Merck Veterinary Manual, Disorders of the Conjunctiva in Dogs",
+   "url": "https://www.merckvetmanual.com/dog-owners/eye-disorders-of-dogs/disorders-of-the-conjunctiva-in-dogs"
+  },
+  "merck_cornea_owner": {
+   "short": "Merck (owners): Disorders of the Cornea in Dogs",
+   "citation": "Merck Veterinary Manual, Disorders of the Cornea in Dogs",
+   "url": "https://www.merckvetmanual.com/dog-owners/eye-disorders-of-dogs/disorders-of-the-cornea-in-dogs"
+  },
+  "merck_eyelid_owner": {
+   "short": "Merck (owners): Disorders of the Eyelids in Dogs",
+   "citation": "Merck Veterinary Manual, Disorders of the Eyelids in Dogs",
+   "url": "https://www.merckvetmanual.com/dog-owners/eye-disorders-of-dogs/disorders-of-the-eyelids-in-dogs"
+  },
+  "merck_glaucoma_owner": {
+   "short": "Merck (owners): Glaucoma in Dogs",
+   "citation": "Merck Veterinary Manual, Glaucoma in Dogs",
+   "url": "https://www.merckvetmanual.com/dog-owners/eye-disorders-of-dogs/glaucoma-in-dogs"
+  },
+  "merck_tear_owner": {
+   "short": "Merck (owners): Disorders of the Nasal Cavity and Tear Ducts in Dogs",
+   "citation": "Merck Veterinary Manual, Disorders of the Nasal Cavity and Tear Ducts in Dogs",
+   "url": "https://www.merckvetmanual.com/dog-owners/eye-disorders-of-dogs/disorders-of-the-nasal-cavity-and-tear-ducts-in-dogs"
+  }
+ },
+ "sources_note": {
+  "ru": "src — откуда взято каждое число p. «estimate» = экспертная оценка (не проверена). refs — где почитать про болезнь в целом. Когда проверили число по источнику, замените «estimate» на id источника в квадратных скобках.",
+  "en": "src: where each p value comes from. \"estimate\" = expert estimate (not checked). refs: where to read about the disease in general. When you check a value against a source, replace \"estimate\" with the source id in square brackets."
+ }
+}

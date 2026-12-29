@@ -1,0 +1,1426 @@
+{
+ "about": {
+  "ru": "Модуль «Зуд, кожа, уши». ДЕМО: все вероятности — предварительные оценки, ещё не проверены ветеринаром.",
+  "en": "Itching, skin and ears module. DEMO: all probabilities are preliminary estimates, not yet checked by a vet."
+ },
+ "how_to_edit": {
+  "ru": "prior — начальная вероятность причины. p — вероятность ответа «да» на каждый вопрос при этой причине (для вопросов с вариантами — вероятность каждого варианта). questions — тексты вопросов. red_flags — правила опасных признаков, они важнее вероятностей.",
+  "en": "prior: starting probability of the cause. p: probability of answering yes to each question when the dog has this cause (for multiple-choice questions, the probability of each option). questions: question texts. red_flags: danger-sign rules; they override the probabilities."
+ },
+ "settings": {
+  "max_questions": 12,
+  "stop_when_top_cause_reaches": 0.85,
+  "min_answers_before_stop": 4,
+  "demo": true,
+  "urgency": "flags",
+  "w": 0.7,
+  "min_gain": 0.01,
+  "null_class": "other"
+ },
+ "screening": [
+  "danger"
+ ],
+ "red_flags": [
+  {
+   "id": "danger",
+   "level": "urgent",
+   "all": [
+    "danger"
+   ],
+   "message": {
+    "ru": "Наклон головы, потеря равновесия, отёк морды или глаза, вялость: это может быть глубокое воспаление уха, аллергическая реакция или общая болезнь. Если собаке тяжело дышать, поезжайте немедленно.",
+    "en": "Head tilt, loss of balance, swollen face or eye, lethargy: this may be a deep ear infection, an allergic reaction or a general illness. If the dog struggles to breathe, go immediately."
+   }
+  },
+  {
+   "id": "grass_awn",
+   "level": "urgent",
+   "all": [
+    "head_shake",
+    "one_ear",
+    "sudden_grass"
+   ],
+   "message": {
+    "ru": "Внезапно, одно ухо, сразу после травы: похоже на ость в ухе. Ничего не капайте, к врачу сегодня или завтра.",
+    "en": "Sudden, one ear, right after grass: looks like a grass seed in the ear. Don't put anything in; see a vet today or tomorrow."
+   }
+  },
+  {
+   "id": "contagious",
+   "level": "note",
+   "any": [
+    "people_itch"
+   ],
+   "all": [],
+   "message": {
+    "ru": "Зуд или сыпь у людей и других животных: причина может быть заразной (чесотка, лишай, клещи). Мойте руки и скажите об этом врачу.",
+    "en": "Itching or rash in people and other pets: the cause may be contagious (scabies, ringworm, mites). Wash your hands and tell the vet."
+   }
+  }
+ ],
+ "heads": {
+  "urgent": {
+   "ru": "СРОЧНО: нужен осмотр ветеринара сегодня.",
+   "en": "URGENT: the dog needs a vet exam today."
+  },
+  "check": {
+   "ru": "Не экстренно. Покажите собаку врачу в ближайшие дни.",
+   "en": "Not an emergency. Take the dog to a vet in the next few days."
+  },
+  "emergency": {
+   "ru": "ЭКСТРЕННО: поезжайте к ветеринару сейчас.",
+   "en": "EMERGENCY: go to a vet now."
+  },
+  "watch": {
+   "ru": "Срочных признаков нет.",
+   "en": "No urgent signs."
+  }
+ },
+ "clusters": {},
+ "questions": {
+  "age_class": {
+   "text": {
+    "ru": "Возраст",
+    "en": "Age"
+   },
+   "mode": "auto",
+   "kind": "categorical",
+   "options": {
+    "neonate": "",
+    "puppy": "",
+    "adult": "",
+    "senior": ""
+   }
+  },
+  "danger": {
+   "text": {
+    "ru": "Есть ли что-то из этого: голова наклонена набок или собака теряет равновесие; внезапно опухла морда или губы; опух или закрылся глаз; собака вялая и не ест?",
+    "en": "Do you see any of these: head tilted or loss of balance; sudden swelling of the face or lips; a swollen or closed eye; the dog is lethargic and not eating?"
+   },
+   "short": {
+    "ru": "опасные признаки",
+    "en": "danger signs"
+   },
+   "kind": "binary",
+   "mode": "visual"
+  },
+  "itch": {
+   "text": {
+    "ru": "Собака часто чешется, вылизывается или грызёт кожу?",
+    "en": "Does the dog often scratch, lick or chew its skin?"
+   },
+   "short": {
+    "ru": "частый зуд",
+    "en": "frequent itching"
+   },
+   "kind": "binary",
+   "mode": "visual"
+  },
+  "location": {
+   "text": {
+    "ru": "Где проблема заметнее всего?",
+    "en": "Where is the problem most visible?"
+   },
+   "short": {
+    "ru": "место",
+    "en": "location"
+   },
+   "kind": "categorical",
+   "options": {
+    "rump": {
+     "ru": "Спина у хвоста, задние лапы",
+     "en": "Lower back near the tail, hind legs"
+    },
+    "paws_face": {
+     "ru": "Лапы, морда, подмышки, живот",
+     "en": "Paws, face, armpits, belly"
+    },
+    "ears_elbows": {
+     "ru": "Края ушей, локти, грудь",
+     "en": "Ear edges, elbows, chest"
+    },
+    "one_spot": {
+     "ru": "Одно место",
+     "en": "One spot"
+    },
+    "eyes_face": {
+     "ru": "Вокруг глаз и рта",
+     "en": "Around the eyes and mouth"
+    },
+    "flanks": {
+     "ru": "Бока, одинаково с двух сторон",
+     "en": "Flanks, the same on both sides"
+    },
+    "ears_only": {
+     "ru": "Только уши, кожа в порядке",
+     "en": "Only the ears, skin is fine"
+    }
+   },
+   "mode": "visual"
+  },
+  "head_shake": {
+   "text": {
+    "ru": "Трясёт головой или чешет ухо лапой?",
+    "en": "Shakes its head or scratches an ear with a paw?"
+   },
+   "short": {
+    "ru": "трясёт головой",
+    "en": "head shaking"
+   },
+   "kind": "binary",
+   "mode": "visual"
+  },
+  "one_ear": {
+   "text": {
+    "ru": "Беспокоит только одно ухо?",
+    "en": "Only one ear is affected?"
+   },
+   "short": {
+    "ru": "одно ухо",
+    "en": "one ear"
+   },
+   "kind": "binary",
+   "parent": "head_shake",
+   "mode": "visual"
+  },
+  "sudden_grass": {
+   "text": {
+    "ru": "Началось внезапно, сразу после прогулки в высокой или сухой траве?",
+    "en": "Did it start suddenly, right after a walk in tall or dry grass?"
+   },
+   "short": {
+    "ru": "внезапно после травы",
+    "en": "sudden after grass"
+   },
+   "kind": "binary",
+   "parent": "head_shake",
+   "mode": "visual"
+  },
+  "ear_dark": {
+   "text": {
+    "ru": "В ухе тёмные сухие крошки, похожие на молотый кофе?",
+    "en": "Dark dry crumbs in the ear that look like coffee grounds?"
+   },
+   "short": {
+    "ru": "«кофейные» крошки в ухе",
+    "en": "“coffee ground” crumbs in the ear"
+   },
+   "kind": "binary",
+   "parent": "head_shake",
+   "mode": "visual"
+  },
+  "ear_smell": {
+   "text": {
+    "ru": "Из уха неприятный запах или влажные жёлтые или коричневые выделения?",
+    "en": "Bad smell from the ear, or moist yellow or brown discharge?"
+   },
+   "short": {
+    "ru": "запах или выделения из уха",
+    "en": "ear smell or discharge"
+   },
+   "kind": "binary",
+   "parent": "head_shake",
+   "mode": "visual"
+  },
+  "fleas_seen": {
+   "text": {
+    "ru": "Видели блох или чёрные крупинки в шерсти? (На мокрой салфетке крупинки краснеют.)",
+    "en": "Have you seen fleas or black specks in the coat? (On a wet tissue the specks turn red.)"
+   },
+   "short": {
+    "ru": "блохи или «блошиная грязь»",
+    "en": "fleas or “flea dirt”"
+   },
+   "kind": "binary",
+   "mode": "visual"
+  },
+  "flea_prev": {
+   "text": {
+    "ru": "Вы обрабатываете собаку от блох каждый месяц?",
+    "en": "Do you treat the dog for fleas every month?"
+   },
+   "short": {
+    "ru": "регулярная обработка от блох",
+    "en": "regular flea treatment"
+   },
+   "kind": "binary",
+   "mode": "visual"
+  },
+  "night_itch": {
+   "text": {
+    "ru": "Зуд очень сильный: чешется даже ночью и прерывает еду?",
+    "en": "Is the itching very strong: scratching even at night and interrupting meals?"
+   },
+   "short": {
+    "ru": "очень сильный зуд",
+    "en": "very strong itching"
+   },
+   "kind": "binary",
+   "mode": "visual"
+  },
+  "seasonal": {
+   "text": {
+    "ru": "Зуд сильнее в определённое время года (весна или лето)?",
+    "en": "Is the itching worse at a certain time of year (spring or summer)?"
+   },
+   "short": {
+    "ru": "сезонность",
+    "en": "seasonal"
+   },
+   "kind": "binary",
+   "mode": "visual"
+  },
+  "gi_signs": {
+   "text": {
+    "ru": "Также часто мягкий стул, газы или стул больше 3 раз в день?",
+    "en": "Also often soft stool, gas or stool more than 3 times a day?"
+   },
+   "short": {
+    "ru": "проблемы со стулом",
+    "en": "stool problems"
+   },
+   "kind": "binary",
+   "mode": "visual"
+  },
+  "moist_patch": {
+   "text": {
+    "ru": "Внезапно появилось влажное, красное, мокнущее пятно, которое быстро растёт?",
+    "en": "Did a moist, red, oozing patch appear suddenly and grow fast?"
+   },
+   "short": {
+    "ru": "мокнущее пятно",
+    "en": "oozing patch"
+   },
+   "kind": "binary",
+   "mode": "visual"
+  },
+  "round_patches": {
+   "text": {
+    "ru": "Есть круглые пятна без шерсти с шелушением?",
+    "en": "Are there round hairless patches with flaking?"
+   },
+   "short": {
+    "ru": "круглые лысые пятна",
+    "en": "round bald patches"
+   },
+   "kind": "binary",
+   "mode": "visual"
+  },
+  "pustules": {
+   "text": {
+    "ru": "На коже гнойнички, корочки или «прыщики»?",
+    "en": "Pustules, crusts or “pimples” on the skin?"
+   },
+   "short": {
+    "ru": "гнойнички или корочки",
+    "en": "pustules or crusts"
+   },
+   "kind": "binary",
+   "mode": "visual"
+  },
+  "people_itch": {
+   "text": {
+    "ru": "У людей или других животных в доме тоже появились сыпь или зуд?",
+    "en": "Do people or other pets at home also have a rash or itching?"
+   },
+   "short": {
+    "ru": "зуд или сыпь у других",
+    "en": "itch or rash in others"
+   },
+   "kind": "binary",
+   "mode": "visual"
+  },
+  "hairloss_noitch": {
+   "text": {
+    "ru": "Шерсть редеет, но собака почти не чешется?",
+    "en": "The coat is thinning, but the dog hardly scratches?"
+   },
+   "short": {
+    "ru": "облысение без зуда",
+    "en": "hair loss without itching"
+   },
+   "kind": "binary",
+   "mode": "visual"
+  },
+  "lethargy_gain": {
+   "text": {
+    "ru": "Собака стала вялой, набирает вес или ищет тепло?",
+    "en": "Has the dog become sluggish, gaining weight or seeking warmth?"
+   },
+   "short": {
+    "ru": "вялость и набор веса",
+    "en": "lethargy and weight gain"
+   },
+   "kind": "binary",
+   "mode": "visual"
+  }
+ },
+ "diseases": [
+  {
+   "id": "flea_allergy",
+   "name": {
+    "ru": "Аллергия на блох (блошиный дерматит)",
+    "en": "Flea allergy (flea allergy dermatitis)"
+   },
+   "prior": 0.14,
+   "confirm": {
+    "ru": "Осмотр шерсти и «блошиной грязи»; часто достаточно пробной обработки от блох.",
+    "en": "Checks the coat for “flea dirt”; often a trial flea treatment is enough."
+   },
+   "home": {
+    "ru": "Обработайте от блох всех животных в доме средством, которое подобрал врач, и повторяйте каждый месяц. Постирайте лежанку в горячей воде. Даже одна блоха вызывает сильный зуд.",
+    "en": "Treat all pets in the home with a flea product your vet chose, and repeat monthly. Wash the bedding in hot water. Even one flea can cause strong itching."
+   },
+   "p": {
+    "age_class": {
+     "neonate": 0.02,
+     "puppy": 0.2,
+     "adult": 0.5,
+     "senior": 0.28
+    },
+    "danger": 0.03,
+    "itch": 0.95,
+    "location": {
+     "rump": 0.7,
+     "paws_face": 0.1,
+     "ears_elbows": 0.05,
+     "one_spot": 0.08,
+     "eyes_face": 0.02,
+     "flanks": 0.03,
+     "ears_only": 0.02
+    },
+    "head_shake": 0.1,
+    "one_ear": 0.5,
+    "sudden_grass": 0.08,
+    "ear_dark": 0.05,
+    "ear_smell": 0.3,
+    "fleas_seen": 0.6,
+    "flea_prev": 0.12,
+    "night_itch": 0.4,
+    "seasonal": 0.5,
+    "gi_signs": 0.05,
+    "moist_patch": 0.2,
+    "round_patches": 0.03,
+    "pustules": 0.25,
+    "people_itch": 0.12,
+    "hairloss_noitch": 0.03,
+    "lethargy_gain": 0.04
+   },
+   "src": {
+    "age_class": "estimate",
+    "danger": "estimate",
+    "itch": "estimate",
+    "location": "estimate",
+    "head_shake": "estimate",
+    "one_ear": "estimate",
+    "sudden_grass": "estimate",
+    "ear_dark": "estimate",
+    "ear_smell": "estimate",
+    "fleas_seen": "estimate",
+    "flea_prev": "estimate",
+    "night_itch": "estimate",
+    "seasonal": "estimate",
+    "gi_signs": "estimate",
+    "moist_patch": "estimate",
+    "round_patches": "estimate",
+    "pustules": "estimate",
+    "people_itch": "estimate",
+    "hairloss_noitch": "estimate",
+    "lethargy_gain": "estimate"
+   },
+   "refs": [
+    "merck_flea"
+   ]
+  },
+  {
+   "id": "atopy",
+   "name": {
+    "ru": "Аллергия на пыльцу, пыль, клещей дома (атопия)",
+    "en": "Allergy to pollen, dust, house dust mites (atopy)"
+   },
+   "prior": 0.14,
+   "confirm": {
+    "ru": "Врач сначала исключает блох, чесотку и пищевую аллергию; лечение подбирается надолго.",
+    "en": "The vet first rules out fleas, scabies and food allergy; treatment is long-term."
+   },
+   "home": {
+    "ru": "После прогулки протирайте лапы и морду влажной тканью. Записывайте, когда зуд сильнее (сезон, место прогулки). Не давайте антигистаминные для людей без врача.",
+    "en": "Wipe paws and face with a damp cloth after walks. Note when itching is worse (season, walk location). Don't give human antihistamines without a vet."
+   },
+   "p": {
+    "age_class": {
+     "neonate": 0.01,
+     "puppy": 0.2,
+     "adult": 0.65,
+     "senior": 0.14
+    },
+    "danger": 0.03,
+    "itch": 0.95,
+    "location": {
+     "rump": 0.08,
+     "paws_face": 0.7,
+     "ears_elbows": 0.04,
+     "one_spot": 0.05,
+     "eyes_face": 0.06,
+     "flanks": 0.02,
+     "ears_only": 0.05
+    },
+    "head_shake": 0.5,
+    "one_ear": 0.15,
+    "sudden_grass": 0.04,
+    "ear_dark": 0.05,
+    "ear_smell": 0.4,
+    "fleas_seen": 0.08,
+    "flea_prev": 0.5,
+    "night_itch": 0.3,
+    "seasonal": 0.65,
+    "gi_signs": 0.08,
+    "moist_patch": 0.15,
+    "round_patches": 0.03,
+    "pustules": 0.25,
+    "people_itch": 0.03,
+    "hairloss_noitch": 0.03,
+    "lethargy_gain": 0.05
+   },
+   "src": {
+    "age_class": "estimate",
+    "danger": "estimate",
+    "itch": "estimate",
+    "location": "estimate",
+    "head_shake": "estimate",
+    "one_ear": "estimate",
+    "sudden_grass": "estimate",
+    "ear_dark": "estimate",
+    "ear_smell": "estimate",
+    "fleas_seen": "estimate",
+    "flea_prev": "estimate",
+    "night_itch": "estimate",
+    "seasonal": "estimate",
+    "gi_signs": "estimate",
+    "moist_patch": "estimate",
+    "round_patches": "estimate",
+    "pustules": "estimate",
+    "people_itch": "estimate",
+    "hairloss_noitch": "estimate",
+    "lethargy_gain": "estimate"
+   },
+   "refs": [
+    "merck_atopy",
+    "merck_allergy_owner"
+   ]
+  },
+  {
+   "id": "food_allergy",
+   "name": {
+    "ru": "Пищевая аллергия",
+    "en": "Food allergy"
+   },
+   "prior": 0.08,
+   "confirm": {
+    "ru": "Строгая диета 8 недель по плану врача. Анализы крови на аллергию здесь ненадёжны.",
+    "en": "A strict 8-week elimination diet planned by the vet. Blood allergy tests are unreliable here."
+   },
+   "home": {
+    "ru": "Не меняйте корм много раз подряд сами: это мешает найти причину. Запишите всё, что собака ест, включая лакомства и еду со стола.",
+    "en": "Don't keep switching food on your own: it hides the cause. Write down everything the dog eats, including treats and table food."
+   },
+   "p": {
+    "age_class": {
+     "neonate": 0.01,
+     "puppy": 0.3,
+     "adult": 0.5,
+     "senior": 0.19
+    },
+    "danger": 0.03,
+    "itch": 0.95,
+    "location": {
+     "rump": 0.2,
+     "paws_face": 0.55,
+     "ears_elbows": 0.04,
+     "one_spot": 0.05,
+     "eyes_face": 0.06,
+     "flanks": 0.03,
+     "ears_only": 0.07
+    },
+    "head_shake": 0.5,
+    "one_ear": 0.15,
+    "sudden_grass": 0.04,
+    "ear_dark": 0.05,
+    "ear_smell": 0.4,
+    "fleas_seen": 0.08,
+    "flea_prev": 0.5,
+    "night_itch": 0.35,
+    "seasonal": 0.1,
+    "gi_signs": 0.45,
+    "moist_patch": 0.15,
+    "round_patches": 0.03,
+    "pustules": 0.25,
+    "people_itch": 0.03,
+    "hairloss_noitch": 0.03,
+    "lethargy_gain": 0.05
+   },
+   "src": {
+    "age_class": "estimate",
+    "danger": "estimate",
+    "itch": "estimate",
+    "location": "estimate",
+    "head_shake": "estimate",
+    "one_ear": "estimate",
+    "sudden_grass": "estimate",
+    "ear_dark": "estimate",
+    "ear_smell": "estimate",
+    "fleas_seen": "estimate",
+    "flea_prev": "estimate",
+    "night_itch": "estimate",
+    "seasonal": "estimate",
+    "gi_signs": "estimate",
+    "moist_patch": "estimate",
+    "round_patches": "estimate",
+    "pustules": "estimate",
+    "people_itch": "estimate",
+    "hairloss_noitch": "estimate",
+    "lethargy_gain": "estimate"
+   },
+   "refs": [
+    "merck_food",
+    "merck_allergy_owner"
+   ]
+  },
+  {
+   "id": "otitis",
+   "name": {
+    "ru": "Воспаление уха (наружный отит)",
+    "en": "Ear inflammation (otitis externa)"
+   },
+   "prior": 0.18,
+   "confirm": {
+    "ru": "Осмотр уха отоскопом и мазок из уха под микроскопом (бактерии или дрожжи).",
+    "en": "Looks in the ear with an otoscope and checks an ear swab under the microscope (bacteria or yeast)."
+   },
+   "home": {
+    "ru": "Ничего не капайте в ухо до осмотра: если барабанная перепонка повреждена, некоторые капли вредны. Не чистите глубоко ватными палочками.",
+    "en": "Don't put anything in the ear before the exam: if the eardrum is damaged, some drops are harmful. Don't clean deep with cotton buds."
+   },
+   "p": {
+    "age_class": {
+     "neonate": 0.02,
+     "puppy": 0.2,
+     "adult": 0.5,
+     "senior": 0.28
+    },
+    "danger": 0.03,
+    "itch": 0.7,
+    "location": {
+     "rump": 0.03,
+     "paws_face": 0.12,
+     "ears_elbows": 0.03,
+     "one_spot": 0.03,
+     "eyes_face": 0.02,
+     "flanks": 0.02,
+     "ears_only": 0.75
+    },
+    "head_shake": 0.9,
+    "one_ear": 0.6,
+    "sudden_grass": 0.08,
+    "ear_dark": 0.15,
+    "ear_smell": 0.8,
+    "fleas_seen": 0.08,
+    "flea_prev": 0.5,
+    "night_itch": 0.2,
+    "seasonal": 0.3,
+    "gi_signs": 0.05,
+    "moist_patch": 0.05,
+    "round_patches": 0.03,
+    "pustules": 0.05,
+    "people_itch": 0.03,
+    "hairloss_noitch": 0.03,
+    "lethargy_gain": 0.08
+   },
+   "src": {
+    "age_class": "estimate",
+    "danger": "estimate",
+    "itch": "estimate",
+    "location": "estimate",
+    "head_shake": "estimate",
+    "one_ear": "estimate",
+    "sudden_grass": "estimate",
+    "ear_dark": "estimate",
+    "ear_smell": "estimate",
+    "fleas_seen": "estimate",
+    "flea_prev": "estimate",
+    "night_itch": "estimate",
+    "seasonal": "estimate",
+    "gi_signs": "estimate",
+    "moist_patch": "estimate",
+    "round_patches": "estimate",
+    "pustules": "estimate",
+    "people_itch": "estimate",
+    "hairloss_noitch": "estimate",
+    "lethargy_gain": "estimate"
+   },
+   "refs": [
+    "merck_otitis",
+    "merck_otitis_owner"
+   ]
+  },
+  {
+   "id": "ear_mites",
+   "name": {
+    "ru": "Ушной клещ (отодектоз)",
+    "en": "Ear mites (otodectes)"
+   },
+   "prior": 0.05,
+   "confirm": {
+    "ru": "Врач видит клещей в мазке из уха за несколько минут.",
+    "en": "The vet can see mites in an ear swab within minutes."
+   },
+   "home": {
+    "ru": "Проверьте уши других собак и кошек в доме: клещ передаётся. Лечить нужно всех животных одновременно.",
+    "en": "Check the ears of other dogs and cats at home: mites spread. All animals must be treated at the same time."
+   },
+   "p": {
+    "age_class": {
+     "neonate": 0.05,
+     "puppy": 0.55,
+     "adult": 0.3,
+     "senior": 0.1
+    },
+    "danger": 0.03,
+    "itch": 0.9,
+    "location": {
+     "rump": 0.02,
+     "paws_face": 0.05,
+     "ears_elbows": 0.08,
+     "one_spot": 0.02,
+     "eyes_face": 0.02,
+     "flanks": 0.01,
+     "ears_only": 0.8
+    },
+    "head_shake": 0.95,
+    "one_ear": 0.15,
+    "sudden_grass": 0.03,
+    "ear_dark": 0.8,
+    "ear_smell": 0.3,
+    "fleas_seen": 0.1,
+    "flea_prev": 0.5,
+    "night_itch": 0.3,
+    "seasonal": 0.2,
+    "gi_signs": 0.05,
+    "moist_patch": 0.05,
+    "round_patches": 0.03,
+    "pustules": 0.05,
+    "people_itch": 0.3,
+    "hairloss_noitch": 0.03,
+    "lethargy_gain": 0.08
+   },
+   "src": {
+    "age_class": "estimate",
+    "danger": "estimate",
+    "itch": "estimate",
+    "location": "estimate",
+    "head_shake": "estimate",
+    "one_ear": "estimate",
+    "sudden_grass": "estimate",
+    "ear_dark": "estimate",
+    "ear_smell": "estimate",
+    "fleas_seen": "estimate",
+    "flea_prev": "estimate",
+    "night_itch": "estimate",
+    "seasonal": "estimate",
+    "gi_signs": "estimate",
+    "moist_patch": "estimate",
+    "round_patches": "estimate",
+    "pustules": "estimate",
+    "people_itch": "estimate",
+    "hairloss_noitch": "estimate",
+    "lethargy_gain": "estimate"
+   },
+   "refs": [
+    "merck_mange",
+    "merck_otitis"
+   ]
+  },
+  {
+   "id": "sarcoptes",
+   "name": {
+    "ru": "Чесотка (саркоптоз)",
+    "en": "Scabies (sarcoptic mange)"
+   },
+   "prior": 0.05,
+   "confirm": {
+    "ru": "Соскоб кожи. Клещей находят не всегда, поэтому врач может назначить пробное лечение.",
+    "en": "Skin scraping. Mites aren't always found, so the vet may prescribe trial treatment."
+   },
+   "home": {
+    "ru": "Заразно для других собак и может вызывать зуд у людей. Держите собаку отдельно от других животных, постирайте лежанку.",
+    "en": "Contagious to other dogs and can make people itch. Keep the dog away from other animals and wash the bedding."
+   },
+   "p": {
+    "age_class": {
+     "neonate": 0.02,
+     "puppy": 0.2,
+     "adult": 0.5,
+     "senior": 0.28
+    },
+    "danger": 0.03,
+    "itch": 0.97,
+    "location": {
+     "rump": 0.08,
+     "paws_face": 0.1,
+     "ears_elbows": 0.7,
+     "one_spot": 0.03,
+     "eyes_face": 0.03,
+     "flanks": 0.03,
+     "ears_only": 0.03
+    },
+    "head_shake": 0.2,
+    "one_ear": 0.5,
+    "sudden_grass": 0.08,
+    "ear_dark": 0.05,
+    "ear_smell": 0.1,
+    "fleas_seen": 0.08,
+    "flea_prev": 0.5,
+    "night_itch": 0.85,
+    "seasonal": 0.2,
+    "gi_signs": 0.05,
+    "moist_patch": 0.1,
+    "round_patches": 0.1,
+    "pustules": 0.4,
+    "people_itch": 0.5,
+    "hairloss_noitch": 0.03,
+    "lethargy_gain": 0.08
+   },
+   "src": {
+    "age_class": "estimate",
+    "danger": "estimate",
+    "itch": "estimate",
+    "location": "estimate",
+    "head_shake": "estimate",
+    "one_ear": "estimate",
+    "sudden_grass": "estimate",
+    "ear_dark": "estimate",
+    "ear_smell": "estimate",
+    "fleas_seen": "estimate",
+    "flea_prev": "estimate",
+    "night_itch": "estimate",
+    "seasonal": "estimate",
+    "gi_signs": "estimate",
+    "moist_patch": "estimate",
+    "round_patches": "estimate",
+    "pustules": "estimate",
+    "people_itch": "estimate",
+    "hairloss_noitch": "estimate",
+    "lethargy_gain": "estimate"
+   },
+   "refs": [
+    "merck_mange",
+    "merck_mites_owner"
+   ]
+  },
+  {
+   "id": "hot_spot",
+   "name": {
+    "ru": "«Горячая точка» (острый мокнущий дерматит)",
+    "en": "“Hot spot” (acute moist dermatitis)"
+   },
+   "prior": 0.07,
+   "confirm": {
+    "ru": "Осмотр; врач выстригает шерсть, назначает лечение и ищет причину (часто блохи или уши).",
+    "en": "Exam; the vet clips the fur, prescribes treatment and looks for the trigger (often fleas or ears)."
+   },
+   "home": {
+    "ru": "Не давайте лизать это место (воротник или футболка). Не мажьте мазями для людей. Пятно растёт быстро, к врачу в течение 1–2 дней.",
+    "en": "Don't let the dog lick the spot (cone or T-shirt). Don't use human ointments. The spot grows fast: see a vet within 1–2 days."
+   },
+   "p": {
+    "age_class": {
+     "neonate": 0.02,
+     "puppy": 0.2,
+     "adult": 0.5,
+     "senior": 0.28
+    },
+    "danger": 0.03,
+    "itch": 0.9,
+    "location": {
+     "rump": 0.07,
+     "paws_face": 0.05,
+     "ears_elbows": 0.02,
+     "one_spot": 0.8,
+     "eyes_face": 0.02,
+     "flanks": 0.02,
+     "ears_only": 0.02
+    },
+    "head_shake": 0.15,
+    "one_ear": 0.5,
+    "sudden_grass": 0.08,
+    "ear_dark": 0.05,
+    "ear_smell": 0.3,
+    "fleas_seen": 0.3,
+    "flea_prev": 0.5,
+    "night_itch": 0.3,
+    "seasonal": 0.5,
+    "gi_signs": 0.1,
+    "moist_patch": 0.9,
+    "round_patches": 0.05,
+    "pustules": 0.3,
+    "people_itch": 0.03,
+    "hairloss_noitch": 0.03,
+    "lethargy_gain": 0.08
+   },
+   "src": {
+    "age_class": "estimate",
+    "danger": "estimate",
+    "itch": "estimate",
+    "location": "estimate",
+    "head_shake": "estimate",
+    "one_ear": "estimate",
+    "sudden_grass": "estimate",
+    "ear_dark": "estimate",
+    "ear_smell": "estimate",
+    "fleas_seen": "estimate",
+    "flea_prev": "estimate",
+    "night_itch": "estimate",
+    "seasonal": "estimate",
+    "gi_signs": "estimate",
+    "moist_patch": "estimate",
+    "round_patches": "estimate",
+    "pustules": "estimate",
+    "people_itch": "estimate",
+    "hairloss_noitch": "estimate",
+    "lethargy_gain": "estimate"
+   },
+   "refs": [
+    "merck_pyoderma"
+   ]
+  },
+  {
+   "id": "ringworm",
+   "name": {
+    "ru": "Стригущий лишай (грибок)",
+    "en": "Ringworm (fungus)"
+   },
+   "prior": 0.04,
+   "confirm": {
+    "ru": "Лампа Вуда, посев или ПЦР шерсти.",
+    "en": "Wood's lamp, fungal culture or PCR of hairs."
+   },
+   "home": {
+    "ru": "Заразно для людей, особенно детей. Мойте руки после контакта, пылесосьте, не пускайте собаку в кровать.",
+    "en": "Contagious to people, especially children. Wash hands after contact, vacuum, keep the dog off the bed."
+   },
+   "p": {
+    "age_class": {
+     "neonate": 0.03,
+     "puppy": 0.45,
+     "adult": 0.35,
+     "senior": 0.17
+    },
+    "danger": 0.03,
+    "itch": 0.25,
+    "location": {
+     "rump": 0.05,
+     "paws_face": 0.15,
+     "ears_elbows": 0.05,
+     "one_spot": 0.35,
+     "eyes_face": 0.25,
+     "flanks": 0.1,
+     "ears_only": 0.05
+    },
+    "head_shake": 0.05,
+    "one_ear": 0.5,
+    "sudden_grass": 0.08,
+    "ear_dark": 0.05,
+    "ear_smell": 0.3,
+    "fleas_seen": 0.08,
+    "flea_prev": 0.5,
+    "night_itch": 0.05,
+    "seasonal": 0.2,
+    "gi_signs": 0.1,
+    "moist_patch": 0.05,
+    "round_patches": 0.8,
+    "pustules": 0.15,
+    "people_itch": 0.35,
+    "hairloss_noitch": 0.3,
+    "lethargy_gain": 0.08
+   },
+   "src": {
+    "age_class": "estimate",
+    "danger": "estimate",
+    "itch": "estimate",
+    "location": "estimate",
+    "head_shake": "estimate",
+    "one_ear": "estimate",
+    "sudden_grass": "estimate",
+    "ear_dark": "estimate",
+    "ear_smell": "estimate",
+    "fleas_seen": "estimate",
+    "flea_prev": "estimate",
+    "night_itch": "estimate",
+    "seasonal": "estimate",
+    "gi_signs": "estimate",
+    "moist_patch": "estimate",
+    "round_patches": "estimate",
+    "pustules": "estimate",
+    "people_itch": "estimate",
+    "hairloss_noitch": "estimate",
+    "lethargy_gain": "estimate"
+   },
+   "refs": [
+    "merck_ringworm"
+   ]
+  },
+  {
+   "id": "demodex",
+   "name": {
+    "ru": "Демодекоз",
+    "en": "Demodex mange"
+   },
+   "prior": 0.04,
+   "confirm": {
+    "ru": "Глубокий соскоб кожи или исследование волосков.",
+    "en": "Deep skin scraping or hair examination."
+   },
+   "home": {
+    "ru": "Людям не передаётся. У щенков часто проходит сам, но форму болезни должен оценить врач.",
+    "en": "Not contagious to people. In puppies it often clears on its own, but a vet should assess the form."
+   },
+   "p": {
+    "age_class": {
+     "neonate": 0.02,
+     "puppy": 0.7,
+     "adult": 0.2,
+     "senior": 0.08
+    },
+    "danger": 0.03,
+    "itch": 0.25,
+    "location": {
+     "rump": 0.03,
+     "paws_face": 0.15,
+     "ears_elbows": 0.03,
+     "one_spot": 0.1,
+     "eyes_face": 0.6,
+     "flanks": 0.06,
+     "ears_only": 0.03
+    },
+    "head_shake": 0.05,
+    "one_ear": 0.5,
+    "sudden_grass": 0.08,
+    "ear_dark": 0.05,
+    "ear_smell": 0.3,
+    "fleas_seen": 0.08,
+    "flea_prev": 0.5,
+    "night_itch": 0.05,
+    "seasonal": 0.2,
+    "gi_signs": 0.1,
+    "moist_patch": 0.05,
+    "round_patches": 0.5,
+    "pustules": 0.35,
+    "people_itch": 0.03,
+    "hairloss_noitch": 0.5,
+    "lethargy_gain": 0.08
+   },
+   "src": {
+    "age_class": "estimate",
+    "danger": "estimate",
+    "itch": "estimate",
+    "location": "estimate",
+    "head_shake": "estimate",
+    "one_ear": "estimate",
+    "sudden_grass": "estimate",
+    "ear_dark": "estimate",
+    "ear_smell": "estimate",
+    "fleas_seen": "estimate",
+    "flea_prev": "estimate",
+    "night_itch": "estimate",
+    "seasonal": "estimate",
+    "gi_signs": "estimate",
+    "moist_patch": "estimate",
+    "round_patches": "estimate",
+    "pustules": "estimate",
+    "people_itch": "estimate",
+    "hairloss_noitch": "estimate",
+    "lethargy_gain": "estimate"
+   },
+   "refs": [
+    "merck_mange",
+    "merck_mites_owner"
+   ]
+  },
+  {
+   "id": "pyoderma",
+   "name": {
+    "ru": "Бактериальная инфекция кожи (пиодермия)",
+    "en": "Bacterial skin infection (pyoderma)"
+   },
+   "prior": 0.07,
+   "confirm": {
+    "ru": "Мазок с кожи под микроскопом; врач ищет основную причину, часто это аллергия.",
+    "en": "Skin cytology under the microscope; the vet looks for the underlying cause, often allergy."
+   },
+   "home": {
+    "ru": "Не выдавливайте гнойнички. Антибиотики давайте только по назначению врача.",
+    "en": "Don't squeeze the pustules. Give antibiotics only if a vet prescribes them."
+   },
+   "p": {
+    "age_class": {
+     "neonate": 0.02,
+     "puppy": 0.2,
+     "adult": 0.5,
+     "senior": 0.28
+    },
+    "danger": 0.03,
+    "itch": 0.7,
+    "location": {
+     "rump": 0.2,
+     "paws_face": 0.2,
+     "ears_elbows": 0.05,
+     "one_spot": 0.15,
+     "eyes_face": 0.05,
+     "flanks": 0.3,
+     "ears_only": 0.05
+    },
+    "head_shake": 0.1,
+    "one_ear": 0.5,
+    "sudden_grass": 0.08,
+    "ear_dark": 0.05,
+    "ear_smell": 0.3,
+    "fleas_seen": 0.15,
+    "flea_prev": 0.5,
+    "night_itch": 0.2,
+    "seasonal": 0.2,
+    "gi_signs": 0.1,
+    "moist_patch": 0.15,
+    "round_patches": 0.3,
+    "pustules": 0.85,
+    "people_itch": 0.03,
+    "hairloss_noitch": 0.1,
+    "lethargy_gain": 0.08
+   },
+   "src": {
+    "age_class": "estimate",
+    "danger": "estimate",
+    "itch": "estimate",
+    "location": "estimate",
+    "head_shake": "estimate",
+    "one_ear": "estimate",
+    "sudden_grass": "estimate",
+    "ear_dark": "estimate",
+    "ear_smell": "estimate",
+    "fleas_seen": "estimate",
+    "flea_prev": "estimate",
+    "night_itch": "estimate",
+    "seasonal": "estimate",
+    "gi_signs": "estimate",
+    "moist_patch": "estimate",
+    "round_patches": "estimate",
+    "pustules": "estimate",
+    "people_itch": "estimate",
+    "hairloss_noitch": "estimate",
+    "lethargy_gain": "estimate"
+   },
+   "refs": [
+    "merck_pyoderma"
+   ]
+  },
+  {
+   "id": "hypothyroid",
+   "name": {
+    "ru": "Гормональная причина облысения (например, гипотиреоз)",
+    "en": "Hormonal hair loss (e.g. hypothyroidism)"
+   },
+   "prior": 0.03,
+   "confirm": {
+    "ru": "Анализ крови на гормоны щитовидной железы.",
+    "en": "Blood test for thyroid hormones."
+   },
+   "home": {
+    "ru": "Это не срочно, но само не пройдёт. Запишите, как меняются вес, активность и шерсть.",
+    "en": "Not urgent, but it won't go away on its own. Note changes in weight, energy and coat."
+   },
+   "p": {
+    "age_class": {
+     "neonate": 0.01,
+     "puppy": 0.01,
+     "adult": 0.43,
+     "senior": 0.55
+    },
+    "danger": 0.03,
+    "itch": 0.15,
+    "location": {
+     "rump": 0.1,
+     "paws_face": 0.04,
+     "ears_elbows": 0.04,
+     "one_spot": 0.04,
+     "eyes_face": 0.04,
+     "flanks": 0.7,
+     "ears_only": 0.04
+    },
+    "head_shake": 0.15,
+    "one_ear": 0.5,
+    "sudden_grass": 0.08,
+    "ear_dark": 0.05,
+    "ear_smell": 0.2,
+    "fleas_seen": 0.1,
+    "flea_prev": 0.5,
+    "night_itch": 0.03,
+    "seasonal": 0.05,
+    "gi_signs": 0.1,
+    "moist_patch": 0.05,
+    "round_patches": 0.05,
+    "pustules": 0.2,
+    "people_itch": 0.03,
+    "hairloss_noitch": 0.8,
+    "lethargy_gain": 0.7
+   },
+   "src": {
+    "age_class": "estimate",
+    "danger": "estimate",
+    "itch": "estimate",
+    "location": "estimate",
+    "head_shake": "estimate",
+    "one_ear": "estimate",
+    "sudden_grass": "estimate",
+    "ear_dark": "estimate",
+    "ear_smell": "estimate",
+    "fleas_seen": "estimate",
+    "flea_prev": "estimate",
+    "night_itch": "estimate",
+    "seasonal": "estimate",
+    "gi_signs": "estimate",
+    "moist_patch": "estimate",
+    "round_patches": "estimate",
+    "pustules": "estimate",
+    "people_itch": "estimate",
+    "hairloss_noitch": "estimate",
+    "lethargy_gain": "estimate"
+   },
+   "refs": [
+    "merck_hypothyroid",
+    "merck_alopecia_owner"
+   ]
+  },
+  {
+   "id": "foreign_body_ear",
+   "name": {
+    "ru": "Инородное тело в ухе (ость травы)",
+    "en": "Foreign body in the ear (grass seed)"
+   },
+   "prior": 0.03,
+   "confirm": {
+    "ru": "Осмотр отоскопом и извлечение, иногда под лёгким наркозом.",
+    "en": "Otoscope exam and removal, sometimes under light sedation."
+   },
+   "home": {
+    "ru": "Не пытайтесь достать сами и ничего не капайте: ость может уйти глубже.",
+    "en": "Don't try to remove it yourself and don't put drops in: the seed can go deeper."
+   },
+   "p": {
+    "age_class": {
+     "neonate": 0.02,
+     "puppy": 0.2,
+     "adult": 0.5,
+     "senior": 0.28
+    },
+    "danger": 0.03,
+    "itch": 0.4,
+    "location": {
+     "rump": 0.01,
+     "paws_face": 0.03,
+     "ears_elbows": 0.02,
+     "one_spot": 0.02,
+     "eyes_face": 0.01,
+     "flanks": 0.01,
+     "ears_only": 0.9
+    },
+    "head_shake": 0.95,
+    "one_ear": 0.95,
+    "sudden_grass": 0.8,
+    "ear_dark": 0.03,
+    "ear_smell": 0.1,
+    "fleas_seen": 0.1,
+    "flea_prev": 0.5,
+    "night_itch": 0.1,
+    "seasonal": 0.6,
+    "gi_signs": 0.1,
+    "moist_patch": 0.05,
+    "round_patches": 0.05,
+    "pustules": 0.1,
+    "people_itch": 0.03,
+    "hairloss_noitch": 0.1,
+    "lethargy_gain": 0.08
+   },
+   "src": {
+    "age_class": "estimate",
+    "danger": "estimate",
+    "itch": "estimate",
+    "location": "estimate",
+    "head_shake": "estimate",
+    "one_ear": "estimate",
+    "sudden_grass": "estimate",
+    "ear_dark": "estimate",
+    "ear_smell": "estimate",
+    "fleas_seen": "estimate",
+    "flea_prev": "estimate",
+    "night_itch": "estimate",
+    "seasonal": "estimate",
+    "gi_signs": "estimate",
+    "moist_patch": "estimate",
+    "round_patches": "estimate",
+    "pustules": "estimate",
+    "people_itch": "estimate",
+    "hairloss_noitch": "estimate",
+    "lethargy_gain": "estimate"
+   },
+   "refs": [
+    "merck_otitis"
+   ]
+  },
+  {
+   "id": "other",
+   "name": {
+    "ru": "Другая причина (её нет в этом модуле)",
+    "en": "Another cause (not in this module)"
+   },
+   "prior": 0.08,
+   "confirm": {
+    "ru": "Осмотр врача.",
+    "en": "Vet examination."
+   },
+   "home": {
+    "ru": "Запишите, когда началось и что менялось (корм, прогулки, средства).",
+    "en": "Write down when it started and what changed (food, walks, products)."
+   },
+   "p": {
+    "age_class": {
+     "neonate": 0.02,
+     "puppy": 0.2,
+     "adult": 0.5,
+     "senior": 0.28
+    },
+    "danger": 0.03,
+    "itch": 0.5,
+    "location": {
+     "rump": 0.15,
+     "paws_face": 0.15,
+     "ears_elbows": 0.1,
+     "one_spot": 0.15,
+     "eyes_face": 0.1,
+     "flanks": 0.15,
+     "ears_only": 0.2
+    },
+    "head_shake": 0.2,
+    "one_ear": 0.5,
+    "sudden_grass": 0.08,
+    "ear_dark": 0.05,
+    "ear_smell": 0.3,
+    "fleas_seen": 0.1,
+    "flea_prev": 0.5,
+    "night_itch": 0.15,
+    "seasonal": 0.2,
+    "gi_signs": 0.1,
+    "moist_patch": 0.05,
+    "round_patches": 0.05,
+    "pustules": 0.1,
+    "people_itch": 0.04,
+    "hairloss_noitch": 0.1,
+    "lethargy_gain": 0.08
+   },
+   "src": {
+    "age_class": "estimate",
+    "danger": "estimate",
+    "itch": "estimate",
+    "location": "estimate",
+    "head_shake": "estimate",
+    "one_ear": "estimate",
+    "sudden_grass": "estimate",
+    "ear_dark": "estimate",
+    "ear_smell": "estimate",
+    "fleas_seen": "estimate",
+    "flea_prev": "estimate",
+    "night_itch": "estimate",
+    "seasonal": "estimate",
+    "gi_signs": "estimate",
+    "moist_patch": "estimate",
+    "round_patches": "estimate",
+    "pustules": "estimate",
+    "people_itch": "estimate",
+    "hairloss_noitch": "estimate",
+    "lethargy_gain": "estimate"
+   },
+   "refs": [
+    "merck_pruritus"
+   ]
+  }
+ ],
+ "sources": {
+  "merck_flea": {
+   "short": "Merck: Flea Allergy Dermatitis",
+   "citation": "Merck Veterinary Manual, Flea Allergy Dermatitis",
+   "url": "https://www.merckvetmanual.com/integumentary-system/fleas-and-flea-allergy-dermatitis/flea-allergy-dermatitis-in-dogs-and-cats"
+  },
+  "merck_atopy": {
+   "short": "Merck: Atopic Dermatitis in Dogs",
+   "citation": "Merck Veterinary Manual, Atopic Dermatitis in Dogs",
+   "url": "https://www.merckvetmanual.com/integumentary-system/atopic-skin-conditions-in-dogs-and-cats/atopic-dermatitis-in-dogs"
+  },
+  "merck_food": {
+   "short": "Merck: Cutaneous Food Allergy",
+   "citation": "Merck Veterinary Manual, Cutaneous Food Allergy",
+   "url": "https://www.merckvetmanual.com/integumentary-system/food-allergy/cutaneous-food-allergy-in-animals"
+  },
+  "merck_allergy_owner": {
+   "short": "Merck (owners): Allergies in Dogs",
+   "citation": "Merck Veterinary Manual, Allergies in Dogs",
+   "url": "https://www.merckvetmanual.com/dog-owners/skin-disorders-of-dogs/allergies-in-dogs"
+  },
+  "merck_otitis": {
+   "short": "Merck: Otitis Externa",
+   "citation": "Merck Veterinary Manual, Otitis Externa",
+   "url": "https://www.merckvetmanual.com/ear-disorders/otitis-externa/otitis-externa-in-animals"
+  },
+  "merck_otitis_owner": {
+   "short": "Merck (owners): Ear Infections and Otitis Externa in Dogs",
+   "citation": "Merck Veterinary Manual, Ear Infections and Otitis Externa in Dogs",
+   "url": "https://www.merckvetmanual.com/dog-owners/ear-disorders-of-dogs/ear-infections-and-otitis-externa-in-dogs"
+  },
+  "merck_mange": {
+   "short": "Merck: Mange in Dogs and Cats",
+   "citation": "Merck Veterinary Manual, Mange in Dogs and Cats",
+   "url": "https://www.merckvetmanual.com/integumentary-system/mange/mange-in-dogs-and-cats"
+  },
+  "merck_mites_owner": {
+   "short": "Merck (owners): Mite Infestation in Dogs",
+   "citation": "Merck Veterinary Manual, Mite Infestation in Dogs",
+   "url": "https://www.merckvetmanual.com/dog-owners/skin-disorders-of-dogs/mite-infestation-mange-acariasis-scabies-in-dogs"
+  },
+  "merck_ringworm": {
+   "short": "Merck: Dermatophytosis in Dogs and Cats",
+   "citation": "Merck Veterinary Manual, Dermatophytosis in Dogs and Cats",
+   "url": "https://www.merckvetmanual.com/integumentary-system/dermatophytosis/dermatophytosis-in-dogs-and-cats"
+  },
+  "merck_pyoderma": {
+   "short": "Merck: Pyoderma in Dogs and Cats",
+   "citation": "Merck Veterinary Manual, Pyoderma in Dogs and Cats",
+   "url": "https://www.merckvetmanual.com/integumentary-system/pyoderma/pyoderma-in-dogs-and-cats"
+  },
+  "merck_hypothyroid": {
+   "short": "Merck: Hypothyroidism in Animals",
+   "citation": "Merck Veterinary Manual, Hypothyroidism in Animals",
+   "url": "https://www.merckvetmanual.com/endocrine-system/the-thyroid-gland/hypothyroidism"
+  },
+  "merck_alopecia_owner": {
+   "short": "Merck (owners): Hair Loss in Dogs",
+   "citation": "Merck Veterinary Manual, Hair Loss in Dogs",
+   "url": "https://www.merckvetmanual.com/dog-owners/skin-disorders-of-dogs/hair-loss-alopecia-in-dogs"
+  },
+  "merck_pruritus": {
+   "short": "Merck: Pruritus in Animals",
+   "citation": "Merck Veterinary Manual, Pruritus in Animals",
+   "url": "https://www.merckvetmanual.com/integumentary-system/integumentary-system-introduction/pruritus-in-animals"
+  }
+ },
+ "sources_note": {
+  "ru": "src — откуда взято каждое число p: список id статей из sources, «estimate» = экспертная оценка (ещё не проверена), «qualitative» = в статье есть только описание без процентов. refs — где почитать про болезнь в целом (это не значит, что числа взяты оттуда). Когда проверили число по источнику, замените «estimate» на id источника.",
+  "en": "src: where each p value comes from: a list of source ids from sources, \"estimate\" = expert estimate (not yet checked), \"qualitative\" = the paper describes the sign but gives no percentage. refs: where to read about the disease in general (the numbers are not necessarily taken from there). When you check a value against a source, replace \"estimate\" with that source id."
+ }
+}

@@ -54,4 +54,4 @@ I tested my own model on simulated dogs. When it uses only signs an owner can se
 
 ## Font
 
-Headings use Jost (indestructible type*), SIL Open Font License 1.1, bundled in `css/fonts/`.
+Nunito (The Nunito Project Authors), SIL Open Font License 1.1, bundled in `css/fonts/` with its licence.

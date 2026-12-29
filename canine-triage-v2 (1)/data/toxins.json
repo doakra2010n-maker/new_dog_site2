@@ -1,0 +1,482 @@
+{
+ "how_to_edit": {
+  "ru": "amount — что вводит владелец: grams, pieces, tablets или none. dose: mg_per_kg = количество × mg_per_unit (или мг в таблетке) ÷ вес; g_per_kg = граммы ÷ вес; none = доза не считается. levels — пороги: выбирается последний, у которого from ≤ доза. Уровни: low, call, urgent, emergency. Пороги примерные и должны быть проверены по источникам и ветеринаром.",
+  "en": "amount: what the owner enters: grams, pieces, tablets or none. dose: mg_per_kg = amount × mg_per_unit (or mg per tablet) ÷ weight; g_per_kg = grams ÷ weight; none = no dose is calculated. levels: thresholds; the last one whose from ≤ dose is used. Levels: low, call, urgent, emergency. Thresholds are approximate and must be checked against sources and by a vet."
+ },
+ "substances": [
+  {
+   "id": "choc_milk",
+   "name": {
+    "ru": "Молочный шоколад",
+    "en": "Milk chocolate"
+   },
+   "amount": "grams",
+   "dose": "mg_per_kg",
+   "mg_per_unit": 2.4,
+   "dose_label": {
+    "ru": "мг/кг метилксантинов (теобромин и кофеин)",
+    "en": "mg/kg of methylxanthines (theobromine and caffeine)"
+   },
+   "levels": [
+    {
+     "from": 0,
+     "level": "call",
+     "message": {
+      "ru": "Обычно без серьёзных симптомов, но может быть рвота или понос. Следите 12 часов: беспокойство, частое дыхание, дрожь — звоните врачу.",
+      "en": "Usually no serious symptoms, but vomiting or diarrhea may occur. Watch for 12 hours: restlessness, fast breathing, trembling: call a vet."
+     }
+    },
+    {
+     "from": 20,
+     "level": "urgent",
+     "message": {
+      "ru": "Вероятны рвота, понос, жажда, возбуждение. Врач может вызвать рвоту, если прошло меньше 2 часов.",
+      "en": "Vomiting, diarrhea, thirst and excitement are likely. A vet may induce vomiting if less than 2 hours have passed."
+     }
+    },
+    {
+     "from": 40,
+     "level": "emergency",
+     "message": {
+      "ru": "Доза может влиять на сердце: учащённый пульс, нарушения ритма.",
+      "en": "This dose can affect the heart: fast pulse, irregular rhythm."
+     }
+    },
+    {
+     "from": 60,
+     "level": "emergency",
+     "message": {
+      "ru": "Опасная доза: возможны судороги. Не ждите симптомов.",
+      "en": "Dangerous dose: seizures are possible. Do not wait for symptoms."
+     }
+    }
+   ]
+  },
+  {
+   "id": "choc_dark",
+   "name": {
+    "ru": "Тёмный шоколад",
+    "en": "Dark chocolate"
+   },
+   "amount": "grams",
+   "dose": "mg_per_kg",
+   "mg_per_unit": 5.5,
+   "dose_label": {
+    "ru": "мг/кг метилксантинов (теобромин и кофеин)",
+    "en": "mg/kg of methylxanthines (theobromine and caffeine)"
+   },
+   "levels": [
+    {
+     "from": 0,
+     "level": "call",
+     "message": {
+      "ru": "Обычно без серьёзных симптомов, но может быть рвота или понос. Следите 12 часов: беспокойство, частое дыхание, дрожь — звоните врачу.",
+      "en": "Usually no serious symptoms, but vomiting or diarrhea may occur. Watch for 12 hours: restlessness, fast breathing, trembling: call a vet."
+     }
+    },
+    {
+     "from": 20,
+     "level": "urgent",
+     "message": {
+      "ru": "Вероятны рвота, понос, жажда, возбуждение. Врач может вызвать рвоту, если прошло меньше 2 часов.",
+      "en": "Vomiting, diarrhea, thirst and excitement are likely. A vet may induce vomiting if less than 2 hours have passed."
+     }
+    },
+    {
+     "from": 40,
+     "level": "emergency",
+     "message": {
+      "ru": "Доза может влиять на сердце: учащённый пульс, нарушения ритма.",
+      "en": "This dose can affect the heart: fast pulse, irregular rhythm."
+     }
+    },
+    {
+     "from": 60,
+     "level": "emergency",
+     "message": {
+      "ru": "Опасная доза: возможны судороги. Не ждите симптомов.",
+      "en": "Dangerous dose: seizures are possible. Do not wait for symptoms."
+     }
+    }
+   ]
+  },
+  {
+   "id": "choc_bitter",
+   "name": {
+    "ru": "Горький шоколад 70% и выше",
+    "en": "Bitter chocolate 70% and above"
+   },
+   "amount": "grams",
+   "dose": "mg_per_kg",
+   "mg_per_unit": 8,
+   "dose_label": {
+    "ru": "мг/кг метилксантинов (теобромин и кофеин)",
+    "en": "mg/kg of methylxanthines (theobromine and caffeine)"
+   },
+   "levels": [
+    {
+     "from": 0,
+     "level": "call",
+     "message": {
+      "ru": "Обычно без серьёзных симптомов, но может быть рвота или понос. Следите 12 часов: беспокойство, частое дыхание, дрожь — звоните врачу.",
+      "en": "Usually no serious symptoms, but vomiting or diarrhea may occur. Watch for 12 hours: restlessness, fast breathing, trembling: call a vet."
+     }
+    },
+    {
+     "from": 20,
+     "level": "urgent",
+     "message": {
+      "ru": "Вероятны рвота, понос, жажда, возбуждение. Врач может вызвать рвоту, если прошло меньше 2 часов.",
+      "en": "Vomiting, diarrhea, thirst and excitement are likely. A vet may induce vomiting if less than 2 hours have passed."
+     }
+    },
+    {
+     "from": 40,
+     "level": "emergency",
+     "message": {
+      "ru": "Доза может влиять на сердце: учащённый пульс, нарушения ритма.",
+      "en": "This dose can affect the heart: fast pulse, irregular rhythm."
+     }
+    },
+    {
+     "from": 60,
+     "level": "emergency",
+     "message": {
+      "ru": "Опасная доза: возможны судороги. Не ждите симптомов.",
+      "en": "Dangerous dose: seizures are possible. Do not wait for symptoms."
+     }
+    }
+   ]
+  },
+  {
+   "id": "cocoa",
+   "name": {
+    "ru": "Какао-порошок",
+    "en": "Cocoa powder"
+   },
+   "amount": "grams",
+   "dose": "mg_per_kg",
+   "mg_per_unit": 26,
+   "dose_label": {
+    "ru": "мг/кг метилксантинов (теобромин и кофеин)",
+    "en": "mg/kg of methylxanthines (theobromine and caffeine)"
+   },
+   "levels": [
+    {
+     "from": 0,
+     "level": "call",
+     "message": {
+      "ru": "Обычно без серьёзных симптомов, но может быть рвота или понос. Следите 12 часов: беспокойство, частое дыхание, дрожь — звоните врачу.",
+      "en": "Usually no serious symptoms, but vomiting or diarrhea may occur. Watch for 12 hours: restlessness, fast breathing, trembling: call a vet."
+     }
+    },
+    {
+     "from": 20,
+     "level": "urgent",
+     "message": {
+      "ru": "Вероятны рвота, понос, жажда, возбуждение. Врач может вызвать рвоту, если прошло меньше 2 часов.",
+      "en": "Vomiting, diarrhea, thirst and excitement are likely. A vet may induce vomiting if less than 2 hours have passed."
+     }
+    },
+    {
+     "from": 40,
+     "level": "emergency",
+     "message": {
+      "ru": "Доза может влиять на сердце: учащённый пульс, нарушения ритма.",
+      "en": "This dose can affect the heart: fast pulse, irregular rhythm."
+     }
+    },
+    {
+     "from": 60,
+     "level": "emergency",
+     "message": {
+      "ru": "Опасная доза: возможны судороги. Не ждите симптомов.",
+      "en": "Dangerous dose: seizures are possible. Do not wait for symptoms."
+     }
+    }
+   ]
+  },
+  {
+   "id": "choc_white",
+   "name": {
+    "ru": "Белый шоколад",
+    "en": "White chocolate"
+   },
+   "amount": "grams",
+   "dose": "mg_per_kg",
+   "mg_per_unit": 0.04,
+   "dose_label": {
+    "ru": "мг/кг метилксантинов (теобромин и кофеин)",
+    "en": "mg/kg of methylxanthines (theobromine and caffeine)"
+   },
+   "levels": [
+    {
+     "from": 0,
+     "level": "low",
+     "message": {
+      "ru": "Обычно без серьёзных симптомов, но может быть рвота или понос. Следите 12 часов: беспокойство, частое дыхание, дрожь — звоните врачу.",
+      "en": "Usually no serious symptoms, but vomiting or diarrhea may occur. Watch for 12 hours: restlessness, fast breathing, trembling: call a vet."
+     }
+    },
+    {
+     "from": 20,
+     "level": "urgent",
+     "message": {
+      "ru": "Вероятны рвота, понос, жажда, возбуждение. Врач может вызвать рвоту, если прошло меньше 2 часов.",
+      "en": "Vomiting, diarrhea, thirst and excitement are likely. A vet may induce vomiting if less than 2 hours have passed."
+     }
+    },
+    {
+     "from": 40,
+     "level": "emergency",
+     "message": {
+      "ru": "Доза может влиять на сердце: учащённый пульс, нарушения ритма.",
+      "en": "This dose can affect the heart: fast pulse, irregular rhythm."
+     }
+    },
+    {
+     "from": 60,
+     "level": "emergency",
+     "message": {
+      "ru": "Опасная доза: возможны судороги. Не ждите симптомов.",
+      "en": "Dangerous dose: seizures are possible. Do not wait for symptoms."
+     }
+    }
+   ]
+  },
+  {
+   "id": "grapes",
+   "name": {
+    "ru": "Виноград или изюм",
+    "en": "Grapes or raisins"
+   },
+   "amount": "pieces",
+   "dose": "none",
+   "levels": [
+    {
+     "from": 0,
+     "level": "urgent",
+     "message": {
+      "ru": "Безопасной дозы нет: даже несколько ягод могут повредить почки у некоторых собак. Врач может вызвать рвоту в первые 2 часа.",
+      "en": "There is no safe dose: even a few grapes can damage the kidneys in some dogs. A vet may induce vomiting within the first 2 hours."
+     }
+    }
+   ]
+  },
+  {
+   "id": "xylitol",
+   "name": {
+    "ru": "Жвачка или сладости с ксилитом",
+    "en": "Gum or sweets with xylitol"
+   },
+   "amount": "none",
+   "dose": "none",
+   "levels": [
+    {
+     "from": 0,
+     "level": "emergency",
+     "message": {
+      "ru": "Ксилит быстро снижает сахар в крови (слабость, шатание, судороги) и может повредить печень. Возьмите упаковку с собой.",
+      "en": "Xylitol quickly lowers blood sugar (weakness, wobbling, seizures) and can damage the liver. Bring the package with you."
+     }
+    }
+   ]
+  },
+  {
+   "id": "onion",
+   "name": {
+    "ru": "Лук (сырой, жареный, сушёный)",
+    "en": "Onion (raw, fried, dried)"
+   },
+   "amount": "grams",
+   "dose": "g_per_kg",
+   "dose_label": {
+    "ru": "г на кг веса",
+    "en": "g per kg of body weight"
+   },
+   "levels": [
+    {
+     "from": 0,
+     "level": "low",
+     "message": {
+      "ru": "Лук и чеснок разрушают эритроциты: анемия появляется через 1–5 дней. Следите за дёснами (бледные?), цветом мочи (тёмная?) и слабостью — это модуль «Бледные дёсны, кровь».",
+      "en": "Onion and garlic destroy red blood cells: anemia appears after 1 to 5 days. Watch the gums (pale?), urine color (dark?) and weakness: this is the “Pale gums, bleeding” module."
+     }
+    },
+    {
+     "from": 5,
+     "level": "call",
+     "message": {
+      "ru": "Лук и чеснок разрушают эритроциты: анемия появляется через 1–5 дней. Следите за дёснами (бледные?), цветом мочи (тёмная?) и слабостью — это модуль «Бледные дёсны, кровь».",
+      "en": "Onion and garlic destroy red blood cells: anemia appears after 1 to 5 days. Watch the gums (pale?), urine color (dark?) and weakness: this is the “Pale gums, bleeding” module."
+     }
+    },
+    {
+     "from": 15,
+     "level": "urgent",
+     "message": {
+      "ru": "Лук и чеснок разрушают эритроциты: анемия появляется через 1–5 дней. Следите за дёснами (бледные?), цветом мочи (тёмная?) и слабостью — это модуль «Бледные дёсны, кровь».",
+      "en": "Onion and garlic destroy red blood cells: anemia appears after 1 to 5 days. Watch the gums (pale?), urine color (dark?) and weakness: this is the “Pale gums, bleeding” module."
+     }
+    }
+   ]
+  },
+  {
+   "id": "garlic",
+   "name": {
+    "ru": "Чеснок",
+    "en": "Garlic"
+   },
+   "amount": "grams",
+   "dose": "g_per_kg",
+   "dose_label": {
+    "ru": "г на кг веса",
+    "en": "g per kg of body weight"
+   },
+   "levels": [
+    {
+     "from": 0,
+     "level": "low",
+     "message": {
+      "ru": "Лук и чеснок разрушают эритроциты: анемия появляется через 1–5 дней. Следите за дёснами (бледные?), цветом мочи (тёмная?) и слабостью — это модуль «Бледные дёсны, кровь».",
+      "en": "Onion and garlic destroy red blood cells: anemia appears after 1 to 5 days. Watch the gums (pale?), urine color (dark?) and weakness: this is the “Pale gums, bleeding” module."
+     }
+    },
+    {
+     "from": 1,
+     "level": "call",
+     "message": {
+      "ru": "Лук и чеснок разрушают эритроциты: анемия появляется через 1–5 дней. Следите за дёснами (бледные?), цветом мочи (тёмная?) и слабостью — это модуль «Бледные дёсны, кровь».",
+      "en": "Onion and garlic destroy red blood cells: anemia appears after 1 to 5 days. Watch the gums (pale?), urine color (dark?) and weakness: this is the “Pale gums, bleeding” module."
+     }
+    },
+    {
+     "from": 5,
+     "level": "urgent",
+     "message": {
+      "ru": "Лук и чеснок разрушают эритроциты: анемия появляется через 1–5 дней. Следите за дёснами (бледные?), цветом мочи (тёмная?) и слабостью — это модуль «Бледные дёсны, кровь».",
+      "en": "Onion and garlic destroy red blood cells: anemia appears after 1 to 5 days. Watch the gums (pale?), urine color (dark?) and weakness: this is the “Pale gums, bleeding” module."
+     }
+    }
+   ]
+  },
+  {
+   "id": "ibu",
+   "name": {
+    "ru": "Ибупрофен (Нурофен)",
+    "en": "Ibuprofen (Nurofen)"
+   },
+   "amount": "tablets",
+   "dose": "mg_per_kg",
+   "mg_per_tablet_default": 200,
+   "dose_label": {
+    "ru": "мг/кг",
+    "en": "mg/kg"
+   },
+   "levels": [
+    {
+     "from": 0,
+     "level": "call",
+     "message": {
+      "ru": "Небольшая доза, но лекарства для людей опасны для собак: позвоните врачу.",
+      "en": "A small dose, but human medicines are dangerous for dogs: call a vet."
+     }
+    },
+    {
+     "from": 25,
+     "level": "urgent",
+     "message": {
+      "ru": "Риск язвы желудка: рвота с кровью или чёрный стул в ближайшие дни.",
+      "en": "Risk of stomach ulcer: bloody vomit or black stool in the coming days."
+     }
+    },
+    {
+     "from": 175,
+     "level": "emergency",
+     "message": {
+      "ru": "Риск повреждения почек.",
+      "en": "Risk of kidney damage."
+     }
+    }
+   ]
+  },
+  {
+   "id": "para",
+   "name": {
+    "ru": "Парацетамол",
+    "en": "Paracetamol"
+   },
+   "amount": "tablets",
+   "dose": "mg_per_kg",
+   "mg_per_tablet_default": 500,
+   "dose_label": {
+    "ru": "мг/кг",
+    "en": "mg/kg"
+   },
+   "levels": [
+    {
+     "from": 0,
+     "level": "call",
+     "message": {
+      "ru": "Небольшая доза, но позвоните врачу: собаки чувствительнее людей.",
+      "en": "A small dose, but call a vet: dogs are more sensitive than people."
+     }
+    },
+    {
+     "from": 50,
+     "level": "urgent",
+     "message": {
+      "ru": "Парацетамол опасен для печени и крови собаки.",
+      "en": "Paracetamol is dangerous for a dog's liver and blood."
+     }
+    },
+    {
+     "from": 100,
+     "level": "emergency",
+     "message": {
+      "ru": "Парацетамол опасен для печени и крови собаки.",
+      "en": "Paracetamol is dangerous for a dog's liver and blood."
+     }
+    }
+   ]
+  },
+  {
+   "id": "rat",
+   "name": {
+    "ru": "Яд от крыс и мышей",
+    "en": "Rat and mouse poison"
+   },
+   "amount": "none",
+   "dose": "none",
+   "levels": [
+    {
+     "from": 0,
+     "level": "emergency",
+     "message": {
+      "ru": "Многие крысиные яды нарушают свёртывание крови; кровотечение начинается через 2–5 дней, когда уже поздно. Возьмите упаковку с собой.",
+      "en": "Many rat poisons stop the blood from clotting; bleeding starts after 2 to 5 days, when it is already late. Bring the package with you."
+     }
+    }
+   ]
+  },
+  {
+   "id": "bones",
+   "name": {
+    "ru": "Варёные кости",
+    "en": "Cooked bones"
+   },
+   "amount": "none",
+   "dose": "none",
+   "levels": [
+    {
+     "from": 0,
+     "level": "call",
+     "message": {
+      "ru": "Варёные кости ломаются на острые осколки. Не вызывайте рвоту. Рвота, запор, кровь в стуле или боль в животе — к врачу.",
+      "en": "Cooked bones break into sharp splinters. Do not induce vomiting. Vomiting, constipation, blood in stool or belly pain: see a vet."
+     }
+    }
+   ]
+  }
+ ]
+}
