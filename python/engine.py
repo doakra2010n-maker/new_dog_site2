@@ -134,10 +134,60 @@ class Engine:
             expected += p_o * self.entropy([x / t for x in raw])
         return max(0.0, h0 - expected)
 
+    # --- какие опасные признаки ещё не выяснены
+    LEVEL = {"emergency": 2, "urgent": 1}
+
+    def _state(self, answers, cond):
+        """Состояние одного условия правила: yes, no, skip («не знаю») или open (ещё не спросили)."""
+        q, _, o = cond.partition("=")
+        f = self.questions[q]
+        if q in answers:
+            return ("skip" if answers[q] == "skip" else "yes" if answers[q] == (o or "yes") else "no"), q
+        if f.get("mode") in ("auto", "clinical"):
+            return "no", q
+        needs = ([(f["parent"], ["yes"])] if f["parent"] else []) + list(f["ask_if"].items())
+        for k, ok in needs:
+            if k not in answers:
+                return "open", k
+            if answers[k] == "skip":
+                return "skip", k
+            if answers[k] not in ok:
+                return "no", q
+        return "open", q
+
+    def live_rules(self, answers):
+        """Срочные и экстренные правила, которые ещё могут сработать и повысить срочность."""
+        now = max([self.LEVEL.get(r["level"], 0) for r in self.flags(answers)] + [0])
+        out = []
+        for r in self.red_flags:
+            lv = self.LEVEL.get(r["level"], 0)
+            if lv <= now:
+                continue
+            all_ = [self._state(answers, c) for c in r.get("all") or []]
+            any_ = [self._state(answers, c) for c in r.get("any") or []]
+            if any(s == "no" for s, _ in all_) or (any_ and all(s == "no" for s, _ in any_)):
+                continue
+            out.append((lv, all_ + ([] if any(s == "yes" for s, _ in any_) else any_)))
+        return [conds for _, conds in sorted(out, key=lambda x: -x[0])]
+
+    def danger_question(self, answers):
+        for conds in self.live_rules(answers):
+            for s, q in conds:
+                if s == "open":
+                    return q
+        return None
+
+    def unchecked(self, answers):
+        """Вопросы об опасных признаках с ответом «не знаю», из-за которых срочность не выяснена."""
+        return list(dict.fromkeys(q for conds in self.live_rules(answers) for s, q in conds if s == "skip"))
+
     def next_question(self, post, answers):
         for q_id in self.screening:                      # сначала опасные признаки
             if self.eligible(q_id, answers):
                 return q_id, "screening"
+        q_id = self.danger_question(answers)             # потом остальные вопросы, от которых зависит срочность
+        if q_id:
+            return q_id, "danger"
         cands = [q for q in self.questions if self.eligible(q, answers)]
         if not cands:
             return None, "no_questions"
@@ -217,10 +267,9 @@ def run(engine, answer_fn, age="adult"):
         top = max(p for d, p in post.items() if d != null)
         early = (s.get("stop_when_top_cause_reaches") is not None
                  and len(order) >= s["min_answers_before_stop"] and top >= s["stop_when_top_cause_reaches"])
-        if any(r["level"] == "emergency" for r in fl) or len(order) >= s["max_questions"] or early:
-            break
-        q_id, _ = engine.next_question(post, answers)
-        if not q_id:
+        q_id, reason = engine.next_question(post, answers)
+        must = reason in ("screening", "danger")         # пока не выяснены опасные признаки, опрос не заканчивается
+        if any(r["level"] == "emergency" for r in fl) or not q_id or (not must and (len(order) >= s["max_questions"] or early)):
             break
         answers[q_id] = answer_fn(q_id, engine.questions[q_id])
         order.append(q_id)
@@ -239,7 +288,8 @@ def run(engine, answer_fn, age="adult"):
         shown = []   # опасный признак нашли в самом начале: причину не угадываем, сразу к врачу
     nul = next((r[2] for r in rank if r[0] == null), 0)
     return {"urgency": u, "headline": head, "flags": [r["message"] for r in fl],
-            "top": [(name, round(100 * p)) for _, name, p in shown], "other": round(100 * nul), "answers": answers}
+            "top": [(name, round(100 * p)) for _, name, p in shown], "other": round(100 * nul), "answers": answers, "order": order,
+            "ids": [r[0] for r in shown], "unchecked": engine.unchecked(answers)}
 
 
 def ask_in_terminal(q_id, q):
@@ -265,6 +315,10 @@ if __name__ == "__main__":
     print("\n=== " + str(res["headline"]))
     for m in res["flags"]:
         print("  ! " + m)
+    if res["unchecked"] and res["urgency"] != "emergency":
+        print("  ! Не удалось проверить опасные признаки, позвоните врачу / Danger signs not checked, call a vet:")
+        for q in res["unchecked"]:
+            print("      " + eng.questions[q]["text"])
     print("На что похоже / Most likely:")
     for name, pct in res["top"]:
         print(f"  {pct:3d}%  {name}")

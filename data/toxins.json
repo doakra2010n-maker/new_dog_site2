@@ -1,7 +1,7 @@
 {
  "how_to_edit": {
-  "ru": "amount — что вводит владелец: grams, pieces, tablets или none. dose: mg_per_kg = количество × mg_per_unit (или мг в таблетке) ÷ вес; g_per_kg = граммы ÷ вес; none = доза не считается. levels — пороги: выбирается последний, у которого from ≤ доза. Уровни: low, call, urgent, emergency. Пороги примерные и должны быть проверены по источникам и ветеринаром.",
-  "en": "amount: what the owner enters: grams, pieces, tablets or none. dose: mg_per_kg = amount × mg_per_unit (or mg per tablet) ÷ weight; g_per_kg = grams ÷ weight; none = no dose is calculated. levels: thresholds; the last one whose from ≤ dose is used. Levels: low, call, urgent, emergency. Thresholds are approximate and must be checked against sources and by a vet."
+  "ru": "amount — что вводит владелец: grams, pieces, tablets или none. dose: mg_per_kg = количество × mg_per_unit (или мг в таблетке) ÷ вес; g_per_kg = граммы ÷ вес; none = доза не считается. levels — пороги: выбирается последний, у которого from ≤ доза. Уровни: low, call, urgent, emergency. Пороги примерные и должны быть проверены по источникам и ветеринаром. raw_equivalent — сколько граммов сырого продукта в 1 г сушёного (в сыром луке около 11% сухого вещества, в порошке около 95%, отсюда 9). hint — подсказка под полями. refs — id источников из списка sources внизу файла. basis — что взято из источника, а что наш расчёт или запас; показывается под ответом. Если dose: none, поле веса не показывается.",
+  "en": "amount: what the owner enters: grams, pieces, tablets or none. dose: mg_per_kg = amount × mg_per_unit (or mg per tablet) ÷ weight; g_per_kg = grams ÷ weight; none = no dose is calculated. levels: thresholds; the last one whose from ≤ dose is used. Levels: low, call, urgent, emergency. Thresholds are approximate and must be checked against sources and by a vet. raw_equivalent: how many grams of the raw food are in 1 g of the dried one (raw onion is about 11% dry matter, powder about 95%, hence 9). hint: a note under the fields. refs: ids from the sources list at the end of the file. basis: what comes from the source and what is our calculation or margin; shown under the answer. With dose: none the weight field is hidden."
  },
  "substances": [
   {
@@ -22,8 +22,8 @@
      "from": 0,
      "level": "call",
      "message": {
-      "ru": "Обычно без серьёзных симптомов, но может быть рвота или понос. Следите 12 часов: беспокойство, частое дыхание, дрожь — звоните врачу.",
-      "en": "Usually no serious symptoms, but vomiting or diarrhea may occur. Watch for 12 hours: restlessness, fast breathing, trembling: call a vet."
+      "ru": "Обычно без серьёзных симптомов, но может быть рвота или понос. Следите 24 часа: беспокойство, частое дыхание, дрожь — звоните врачу.",
+      "en": "Usually no serious symptoms, but vomiting or diarrhea may occur. Watch for 24 hours: restlessness, fast breathing, trembling: call a vet."
      }
     },
     {
@@ -50,7 +50,14 @@
       "en": "Dangerous dose: seizures are possible. Do not wait for symptoms."
      }
     }
-   ]
+   ],
+   "refs": [
+    "merck_choc"
+   ],
+   "basis": {
+    "ru": "Пороги 20, 40 и 60 мг/кг и содержание теобромина и кофеина взяты из справочника. Срок наблюдения 24 часа взят с запасом.",
+    "en": "The 20, 40 and 60 mg/kg thresholds and the theobromine and caffeine content come from the manual. Watching for 24 hours is our safety margin."
+   }
   },
   {
    "id": "choc_dark",
@@ -70,8 +77,8 @@
      "from": 0,
      "level": "call",
      "message": {
-      "ru": "Обычно без серьёзных симптомов, но может быть рвота или понос. Следите 12 часов: беспокойство, частое дыхание, дрожь — звоните врачу.",
-      "en": "Usually no serious symptoms, but vomiting or diarrhea may occur. Watch for 12 hours: restlessness, fast breathing, trembling: call a vet."
+      "ru": "Обычно без серьёзных симптомов, но может быть рвота или понос. Следите 24 часа: беспокойство, частое дыхание, дрожь — звоните врачу.",
+      "en": "Usually no serious symptoms, but vomiting or diarrhea may occur. Watch for 24 hours: restlessness, fast breathing, trembling: call a vet."
      }
     },
     {
@@ -98,17 +105,24 @@
       "en": "Dangerous dose: seizures are possible. Do not wait for symptoms."
      }
     }
-   ]
+   ],
+   "refs": [
+    "merck_choc"
+   ],
+   "basis": {
+    "ru": "Пороги 20, 40 и 60 мг/кг и содержание теобромина и кофеина взяты из справочника. Срок наблюдения 24 часа взят с запасом.",
+    "en": "The 20, 40 and 60 mg/kg thresholds and the theobromine and caffeine content come from the manual. Watching for 24 hours is our safety margin."
+   }
   },
   {
    "id": "choc_bitter",
    "name": {
-    "ru": "Горький шоколад 70% и выше",
-    "en": "Bitter chocolate 70% and above"
+    "ru": "Горький шоколад 70–85%",
+    "en": "Bitter chocolate 70–85%"
    },
    "amount": "grams",
    "dose": "mg_per_kg",
-   "mg_per_unit": 8,
+   "mg_per_unit": 11,
    "dose_label": {
     "ru": "мг/кг метилксантинов (теобромин и кофеин)",
     "en": "mg/kg of methylxanthines (theobromine and caffeine)"
@@ -118,8 +132,8 @@
      "from": 0,
      "level": "call",
      "message": {
-      "ru": "Обычно без серьёзных симптомов, но может быть рвота или понос. Следите 12 часов: беспокойство, частое дыхание, дрожь — звоните врачу.",
-      "en": "Usually no serious symptoms, but vomiting or diarrhea may occur. Watch for 12 hours: restlessness, fast breathing, trembling: call a vet."
+      "ru": "Обычно без серьёзных симптомов, но может быть рвота или понос. Следите 24 часа: беспокойство, частое дыхание, дрожь — звоните врачу.",
+      "en": "Usually no serious symptoms, but vomiting or diarrhea may occur. Watch for 24 hours: restlessness, fast breathing, trembling: call a vet."
      }
     },
     {
@@ -146,7 +160,69 @@
       "en": "Dangerous dose: seizures are possible. Do not wait for symptoms."
      }
     }
-   ]
+   ],
+   "refs": [
+    "merck_choc"
+   ],
+   "basis": {
+    "ru": "Пороги 20, 40 и 60 мг/кг взяты из справочника. 11 мг в грамме мы посчитали: 70% от несладкого шоколада (15,5 мг/г). Срок наблюдения 24 часа взят с запасом.",
+    "en": "The 20, 40 and 60 mg/kg thresholds come from the manual. We calculated 11 mg per gram as 70% of unsweetened chocolate (15.5 mg/g). Watching for 24 hours is our safety margin."
+   }
+  },
+  {
+   "id": "choc_baking",
+   "name": {
+    "ru": "Горький шоколад от 86% или несладкий для выпечки",
+    "en": "Bitter chocolate 86% and above, or unsweetened baking chocolate"
+   },
+   "amount": "grams",
+   "dose": "mg_per_kg",
+   "mg_per_unit": 15.5,
+   "dose_label": {
+    "ru": "мг/кг метилксантинов (теобромин и кофеин)",
+    "en": "mg/kg of methylxanthines (theobromine and caffeine)"
+   },
+   "levels": [
+    {
+     "from": 0,
+     "level": "call",
+     "message": {
+      "ru": "Обычно без серьёзных симптомов, но может быть рвота или понос. Следите 24 часа: беспокойство, частое дыхание, дрожь — звоните врачу.",
+      "en": "Usually no serious symptoms, but vomiting or diarrhea may occur. Watch for 24 hours: restlessness, fast breathing, trembling: call a vet."
+     }
+    },
+    {
+     "from": 20,
+     "level": "urgent",
+     "message": {
+      "ru": "Вероятны рвота, понос, жажда, возбуждение. Врач может вызвать рвоту, если прошло меньше 2 часов.",
+      "en": "Vomiting, diarrhea, thirst and excitement are likely. A vet may induce vomiting if less than 2 hours have passed."
+     }
+    },
+    {
+     "from": 40,
+     "level": "emergency",
+     "message": {
+      "ru": "Доза может влиять на сердце: учащённый пульс, нарушения ритма.",
+      "en": "This dose can affect the heart: fast pulse, irregular rhythm."
+     }
+    },
+    {
+     "from": 60,
+     "level": "emergency",
+     "message": {
+      "ru": "Опасная доза: возможны судороги. Не ждите симптомов.",
+      "en": "Dangerous dose: seizures are possible. Do not wait for symptoms."
+     }
+    }
+   ],
+   "refs": [
+    "merck_choc"
+   ],
+   "basis": {
+    "ru": "Пороги 20, 40 и 60 мг/кг и содержание теобромина и кофеина взяты из справочника. Срок наблюдения 24 часа взят с запасом.",
+    "en": "The 20, 40 and 60 mg/kg thresholds and the theobromine and caffeine content come from the manual. Watching for 24 hours is our safety margin."
+   }
   },
   {
    "id": "cocoa",
@@ -156,7 +232,7 @@
    },
    "amount": "grams",
    "dose": "mg_per_kg",
-   "mg_per_unit": 26,
+   "mg_per_unit": 28.5,
    "dose_label": {
     "ru": "мг/кг метилксантинов (теобромин и кофеин)",
     "en": "mg/kg of methylxanthines (theobromine and caffeine)"
@@ -166,8 +242,8 @@
      "from": 0,
      "level": "call",
      "message": {
-      "ru": "Обычно без серьёзных симптомов, но может быть рвота или понос. Следите 12 часов: беспокойство, частое дыхание, дрожь — звоните врачу.",
-      "en": "Usually no serious symptoms, but vomiting or diarrhea may occur. Watch for 12 hours: restlessness, fast breathing, trembling: call a vet."
+      "ru": "Обычно без серьёзных симптомов, но может быть рвота или понос. Следите 24 часа: беспокойство, частое дыхание, дрожь — звоните врачу.",
+      "en": "Usually no serious symptoms, but vomiting or diarrhea may occur. Watch for 24 hours: restlessness, fast breathing, trembling: call a vet."
      }
     },
     {
@@ -194,7 +270,14 @@
       "en": "Dangerous dose: seizures are possible. Do not wait for symptoms."
      }
     }
-   ]
+   ],
+   "refs": [
+    "merck_choc"
+   ],
+   "basis": {
+    "ru": "Пороги 20, 40 и 60 мг/кг и содержание теобромина и кофеина взяты из справочника. Срок наблюдения 24 часа взят с запасом.",
+    "en": "The 20, 40 and 60 mg/kg thresholds and the theobromine and caffeine content come from the manual. Watching for 24 hours is our safety margin."
+   }
   },
   {
    "id": "choc_white",
@@ -214,8 +297,8 @@
      "from": 0,
      "level": "low",
      "message": {
-      "ru": "Обычно без серьёзных симптомов, но может быть рвота или понос. Следите 12 часов: беспокойство, частое дыхание, дрожь — звоните врачу.",
-      "en": "Usually no serious symptoms, but vomiting or diarrhea may occur. Watch for 12 hours: restlessness, fast breathing, trembling: call a vet."
+      "ru": "Обычно без серьёзных симптомов, но может быть рвота или понос. Следите 24 часа: беспокойство, частое дыхание, дрожь — звоните врачу.",
+      "en": "Usually no serious symptoms, but vomiting or diarrhea may occur. Watch for 24 hours: restlessness, fast breathing, trembling: call a vet."
      }
     },
     {
@@ -242,7 +325,14 @@
       "en": "Dangerous dose: seizures are possible. Do not wait for symptoms."
      }
     }
-   ]
+   ],
+   "refs": [
+    "merck_choc"
+   ],
+   "basis": {
+    "ru": "Пороги 20, 40 и 60 мг/кг и содержание теобромина и кофеина взяты из справочника. Срок наблюдения 24 часа взят с запасом.",
+    "en": "The 20, 40 and 60 mg/kg thresholds and the theobromine and caffeine content come from the manual. Watching for 24 hours is our safety margin."
+   }
   },
   {
    "id": "grapes",
@@ -257,11 +347,18 @@
      "from": 0,
      "level": "urgent",
      "message": {
-      "ru": "Безопасной дозы нет: даже несколько ягод могут повредить почки у некоторых собак. Врач может вызвать рвоту в первые 2 часа.",
-      "en": "There is no safe dose: even a few grapes can damage the kidneys in some dogs. A vet may induce vomiting within the first 2 hours."
+      "ru": "Безопасной дозы нет: даже несколько ягод могут повредить почки у некоторых собак. Чем раньше врач вызовет рвоту, тем лучше.",
+      "en": "There is no safe dose: even a few grapes can damage the kidneys in some dogs. The sooner a vet induces vomiting, the better."
      }
     }
-   ]
+   ],
+   "refs": [
+    "merck_grape"
+   ],
+   "basis": {
+    "ru": "Безопасной дозы нет, поэтому вес не нужен. Число ягод попадёт в сводку для врача.",
+    "en": "There is no safe dose, so weight is not needed. The number of grapes goes into the summary for the vet."
+   }
   },
   {
    "id": "xylitol",
@@ -280,13 +377,20 @@
       "en": "Xylitol quickly lowers blood sugar (weakness, wobbling, seizures) and can damage the liver. Bring the package with you."
      }
     }
-   ]
+   ],
+   "refs": [
+    "merck_xylitol"
+   ],
+   "basis": {
+    "ru": "Мы считаем опасным любое количество, поэтому вес не нужен.",
+    "en": "We treat any amount as dangerous, so weight is not needed."
+   }
   },
   {
    "id": "onion",
    "name": {
-    "ru": "Лук (сырой, жареный, сушёный)",
-    "en": "Onion (raw, fried, dried)"
+    "ru": "Лук (сырой, варёный, жареный)",
+    "en": "Onion (raw, boiled, fried)"
    },
    "amount": "grams",
    "dose": "g_per_kg",
@@ -304,7 +408,7 @@
      }
     },
     {
-     "from": 5,
+     "from": 2.5,
      "level": "call",
      "message": {
       "ru": "Лук и чеснок разрушают эритроциты: анемия появляется через 1–5 дней. Следите за дёснами (бледные?), цветом мочи (тёмная?) и слабостью — это модуль «Бледные дёсны, кровь».",
@@ -312,20 +416,85 @@
      }
     },
     {
-     "from": 15,
+     "from": 5,
      "level": "urgent",
      "message": {
       "ru": "Лук и чеснок разрушают эритроциты: анемия появляется через 1–5 дней. Следите за дёснами (бледные?), цветом мочи (тёмная?) и слабостью — это модуль «Бледные дёсны, кровь».",
       "en": "Onion and garlic destroy red blood cells: anemia appears after 1 to 5 days. Watch the gums (pale?), urine color (dark?) and weakness: this is the “Pale gums, bleeding” module."
      }
     }
-   ]
+   ],
+   "hint": {
+    "ru": "Жареный лук теряет воду и становится легче: указывайте вес до жарки.",
+    "en": "Fried onion loses water and weighs less: enter the weight before frying."
+   },
+   "refs": [
+    "merck_allium",
+    "cope2005"
+   ],
+   "basis": {
+    "ru": "«Срочно» от 5 г/кг: отравление отмечают, если съедено больше 0,5% веса. «Позвоните» от 2,5 г/кг это наш запас.",
+    "en": "“Urgent” from 5 g/kg: poisoning is seen when more than 0.5% of body weight is eaten. “Call” from 2.5 g/kg is our safety margin."
+   }
+  },
+  {
+   "id": "onion_dry",
+   "name": {
+    "ru": "Сушёный лук (порошок, хлопья, суп из пакетика)",
+    "en": "Dried onion (powder, flakes, soup mix)"
+   },
+   "amount": "grams",
+   "dose": "g_per_kg",
+   "raw_equivalent": 9,
+   "dose_label": {
+    "ru": "г на кг веса в пересчёте на сырой лук",
+    "en": "g per kg of body weight, as raw onion"
+   },
+   "levels": [
+    {
+     "from": 0,
+     "level": "low",
+     "message": {
+      "ru": "Лук и чеснок разрушают эритроциты: анемия появляется через 1–5 дней. Следите за дёснами (бледные?), цветом мочи (тёмная?) и слабостью — это модуль «Бледные дёсны, кровь».",
+      "en": "Onion and garlic destroy red blood cells: anemia appears after 1 to 5 days. Watch the gums (pale?), urine color (dark?) and weakness: this is the “Pale gums, bleeding” module."
+     }
+    },
+    {
+     "from": 2.5,
+     "level": "call",
+     "message": {
+      "ru": "Лук и чеснок разрушают эритроциты: анемия появляется через 1–5 дней. Следите за дёснами (бледные?), цветом мочи (тёмная?) и слабостью — это модуль «Бледные дёсны, кровь».",
+      "en": "Onion and garlic destroy red blood cells: anemia appears after 1 to 5 days. Watch the gums (pale?), urine color (dark?) and weakness: this is the “Pale gums, bleeding” module."
+     }
+    },
+    {
+     "from": 5,
+     "level": "urgent",
+     "message": {
+      "ru": "Лук и чеснок разрушают эритроциты: анемия появляется через 1–5 дней. Следите за дёснами (бледные?), цветом мочи (тёмная?) и слабостью — это модуль «Бледные дёсны, кровь».",
+      "en": "Onion and garlic destroy red blood cells: anemia appears after 1 to 5 days. Watch the gums (pale?), urine color (dark?) and weakness: this is the “Pale gums, bleeding” module."
+     }
+    }
+   ],
+   "hint": {
+    "ru": "1 г сушёного лука считается как 9 г сырого. Чайная ложка порошка весит примерно 2,5 г.",
+    "en": "1 g of dried onion counts as 9 g of raw onion. A teaspoon of powder weighs about 2.5 g."
+   },
+   "refs": [
+    "merck_allium",
+    "cope2005",
+    "food_water"
+   ],
+   "basis": {
+    "ru": "Пороги как у сырого лука. Множитель 9 мы посчитали по содержанию воды: в сыром луке 89%, в сушёном около 5%.",
+    "en": "Same thresholds as raw onion. We calculated the factor of 9 from water content: 89% in raw onion, about 5% in dried."
+   }
   },
   {
    "id": "garlic",
    "name": {
-    "ru": "Чеснок",
-    "en": "Garlic"
+    "ru": "Чеснок (свежий)",
+    "en": "Garlic (fresh)"
    },
    "amount": "grams",
    "dose": "g_per_kg",
@@ -337,6 +506,14 @@
     {
      "from": 0,
      "level": "low",
+     "message": {
+      "ru": "Лук и чеснок разрушают эритроциты: анемия появляется через 1–5 дней. Следите за дёснами (бледные?), цветом мочи (тёмная?) и слабостью — это модуль «Бледные дёсны, кровь».",
+      "en": "Onion and garlic destroy red blood cells: anemia appears after 1 to 5 days. Watch the gums (pale?), urine color (dark?) and weakness: this is the “Pale gums, bleeding” module."
+     }
+    },
+    {
+     "from": 0.5,
+     "level": "call",
      "message": {
       "ru": "Лук и чеснок разрушают эритроциты: анемия появляется через 1–5 дней. Следите за дёснами (бледные?), цветом мочи (тёмная?) и слабостью — это модуль «Бледные дёсны, кровь».",
       "en": "Onion and garlic destroy red blood cells: anemia appears after 1 to 5 days. Watch the gums (pale?), urine color (dark?) and weakness: this is the “Pale gums, bleeding” module."
@@ -344,6 +521,50 @@
     },
     {
      "from": 1,
+     "level": "urgent",
+     "message": {
+      "ru": "Лук и чеснок разрушают эритроциты: анемия появляется через 1–5 дней. Следите за дёснами (бледные?), цветом мочи (тёмная?) и слабостью — это модуль «Бледные дёсны, кровь».",
+      "en": "Onion and garlic destroy red blood cells: anemia appears after 1 to 5 days. Watch the gums (pale?), urine color (dark?) and weakness: this is the “Pale gums, bleeding” module."
+     }
+    }
+   ],
+   "hint": {
+    "ru": "Один зубчик весит примерно 3–5 г.",
+    "en": "One clove weighs about 3 to 5 g."
+   },
+   "refs": [
+    "merck_allium",
+    "cope2005"
+   ],
+   "basis": {
+    "ru": "Чеснок в 3–5 раз токсичнее лука. Точной дозы источники не дают: 1 г/кг это наш расчёт (5 ÷ 5), 0,5 г/кг наш запас.",
+    "en": "Garlic is 3 to 5 times more toxic than onion. The sources give no exact dose: 1 g/kg is our calculation (5 ÷ 5), and 0.5 g/kg is our safety margin."
+   }
+  },
+  {
+   "id": "garlic_dry",
+   "name": {
+    "ru": "Сушёный чеснок или порошок",
+    "en": "Dried garlic or powder"
+   },
+   "amount": "grams",
+   "dose": "g_per_kg",
+   "raw_equivalent": 2.3,
+   "dose_label": {
+    "ru": "г на кг веса в пересчёте на свежий чеснок",
+    "en": "g per kg of body weight, as fresh garlic"
+   },
+   "levels": [
+    {
+     "from": 0,
+     "level": "low",
+     "message": {
+      "ru": "Лук и чеснок разрушают эритроциты: анемия появляется через 1–5 дней. Следите за дёснами (бледные?), цветом мочи (тёмная?) и слабостью — это модуль «Бледные дёсны, кровь».",
+      "en": "Onion and garlic destroy red blood cells: anemia appears after 1 to 5 days. Watch the gums (pale?), urine color (dark?) and weakness: this is the “Pale gums, bleeding” module."
+     }
+    },
+    {
+     "from": 0.5,
      "level": "call",
      "message": {
       "ru": "Лук и чеснок разрушают эритроциты: анемия появляется через 1–5 дней. Следите за дёснами (бледные?), цветом мочи (тёмная?) и слабостью — это модуль «Бледные дёсны, кровь».",
@@ -351,14 +572,27 @@
      }
     },
     {
-     "from": 5,
+     "from": 1,
      "level": "urgent",
      "message": {
       "ru": "Лук и чеснок разрушают эритроциты: анемия появляется через 1–5 дней. Следите за дёснами (бледные?), цветом мочи (тёмная?) и слабостью — это модуль «Бледные дёсны, кровь».",
       "en": "Onion and garlic destroy red blood cells: anemia appears after 1 to 5 days. Watch the gums (pale?), urine color (dark?) and weakness: this is the “Pale gums, bleeding” module."
      }
     }
-   ]
+   ],
+   "hint": {
+    "ru": "1 г сушёного чеснока считается как 2,3 г свежего.",
+    "en": "1 g of dried garlic counts as 2.3 g of fresh garlic."
+   },
+   "refs": [
+    "merck_allium",
+    "cope2005",
+    "food_water"
+   ],
+   "basis": {
+    "ru": "Пороги как у свежего чеснока, это наш расчёт. Множитель 2,3 мы посчитали по содержанию воды: в свежем 59%, в порошке 6%.",
+    "en": "Same thresholds as fresh garlic, which are our calculation. We calculated the factor of 2.3 from water content: 59% in fresh garlic, 6% in powder."
+   }
   },
   {
    "id": "ibu",
@@ -397,8 +631,24 @@
       "ru": "Риск повреждения почек.",
       "en": "Risk of kidney damage."
      }
+    },
+    {
+     "from": 400,
+     "level": "emergency",
+     "message": {
+      "ru": "Опасно для жизни: возможны судороги и кома. Не ждите симптомов.",
+      "en": "Life-threatening: seizures and coma are possible. Do not wait for symptoms."
+     }
     }
-   ]
+   ],
+   "refs": [
+    "merck_pain",
+    "dvm_ibu"
+   ],
+   "basis": {
+    "ru": "Пороги 25, 175 и 400 мг/кг взяты из источников.",
+    "en": "The 25, 175 and 400 mg/kg thresholds come from the sources."
+   }
   },
   {
    "id": "para",
@@ -438,7 +688,14 @@
       "en": "Paracetamol is dangerous for a dog's liver and blood."
      }
     }
-   ]
+   ],
+   "refs": [
+    "merck_pain"
+   ],
+   "basis": {
+    "ru": "100 мг/кг взято из справочника, 50 мг/кг это наш запас.",
+    "en": "100 mg/kg comes from the manual, and 50 mg/kg is our safety margin."
+   }
   },
   {
    "id": "rat",
@@ -453,11 +710,19 @@
      "from": 0,
      "level": "emergency",
      "message": {
-      "ru": "Многие крысиные яды нарушают свёртывание крови; кровотечение начинается через 2–5 дней, когда уже поздно. Возьмите упаковку с собой.",
-      "en": "Many rat poisons stop the blood from clotting; bleeding starts after 2 to 5 days, when it is already late. Bring the package with you."
+      "ru": "Многие крысиные яды нарушают свёртывание крови: кровотечение обычно начинается через 3–7 дней, а лечение лучше начать до него. Некоторые яды действуют уже в первые часы или сутки. Возьмите упаковку с собой.",
+      "en": "Many rat poisons stop the blood from clotting: bleeding usually starts after 3 to 7 days, and treatment works best before that. Some poisons act within hours or a day. Bring the package with you."
      }
     }
-   ]
+   ],
+   "refs": [
+    "merck_rat",
+    "merck_rat_owner"
+   ],
+   "basis": {
+    "ru": "Яды бывают очень разные, поэтому к врачу нужно при любом количестве и вес не нужен.",
+    "en": "These poisons differ a lot, so any amount needs a vet and weight is not needed."
+   }
   },
   {
    "id": "bones",
@@ -476,7 +741,77 @@
       "en": "Cooked bones break into sharp splinters. Do not induce vomiting. Vomiting, constipation, blood in stool or belly pain: see a vet."
      }
     }
-   ]
+   ],
+   "refs": [
+    "akc_bone",
+    "fda_bone"
+   ],
+   "basis": {
+    "ru": "Опасны осколки, а не доза, поэтому вес не нужен.",
+    "en": "The danger is the splinters, not the dose, so weight is not needed."
+   }
   }
- ]
+ ],
+ "sources": {
+  "merck_choc": {
+   "short": "Merck Vet Manual: Chocolate",
+   "citation": "Merck Veterinary Manual, Chocolate Toxicosis in Animals",
+   "url": "https://www.merckvetmanual.com/toxicology/food-hazards/chocolate-toxicosis-in-animals"
+  },
+  "merck_grape": {
+   "short": "Merck Vet Manual: Grapes and raisins",
+   "citation": "Merck Veterinary Manual, Grape, Raisin, and Tamarind Toxicosis in Dogs",
+   "url": "https://www.merckvetmanual.com/toxicology/food-hazards/grape-raisin-and-tamarind-vitis-spp-tamarindus-spp-toxicosis-in-dogs"
+  },
+  "merck_xylitol": {
+   "short": "Merck Vet Manual: Xylitol",
+   "citation": "Merck Veterinary Manual, Xylitol Toxicosis in Dogs",
+   "url": "https://www.merckvetmanual.com/toxicology/food-hazards/xylitol-toxicosis-in-dogs"
+  },
+  "merck_allium": {
+   "short": "Merck Vet Manual: Garlic and onion",
+   "citation": "Merck Veterinary Manual, Garlic and Onion (Allium spp) Toxicosis in Animals",
+   "url": "https://www.merckvetmanual.com/toxicology/food-hazards/garlic-and-onion-allium-spp-toxicosis-in-animals"
+  },
+  "cope2005": {
+   "short": "ASPCA: Allium poisoning (PDF)",
+   "citation": "Allium species poisoning in dogs and cats. Veterinary Medicine, August 2005, 562-566",
+   "url": "https://www.aspcapro.org/sites/default/files/c-vetm0805_562-566.pdf"
+  },
+  "food_water": {
+   "short": "Foodstruct: water in raw and dried onion and garlic",
+   "citation": "Foodstruct, water content per 100 g",
+   "url": "https://foodstruct.com/compare/onion-vs-spices-garlicpowder"
+  },
+  "merck_pain": {
+   "short": "Merck Vet Manual: Painkillers",
+   "citation": "Merck Veterinary Manual, Toxicoses From Human Analgesics in Animals",
+   "url": "https://merckvetmanual.com/toxicology/toxicities-from-human-drugs/analgesics-toxicity"
+  },
+  "dvm_ibu": {
+   "short": "dvm360: Ibuprofen toxicosis",
+   "citation": "Toxicology brief: Ibuprofen toxicosis in dogs, cats, and ferrets. dvm360",
+   "url": "https://www.dvm360.com/view/toxciology-brief-ibuprofen-toxicosis-dogs-cats-and-ferrets"
+  },
+  "merck_rat": {
+   "short": "Merck Vet Manual: Anticoagulant rat poison",
+   "citation": "Merck Veterinary Manual, Anticoagulant Rodenticide Poisoning in Animals",
+   "url": "https://www.merckvetmanual.com/toxicology/rodenticide-poisoning/anticoagulant-rodenticide-poisoning-in-animals"
+  },
+  "merck_rat_owner": {
+   "short": "Merck (owners): Rodenticide poisoning",
+   "citation": "Merck Veterinary Manual, Rodenticide Poisoning",
+   "url": "https://www.merckvetmanual.com/special-pet-topics/poisoning/rodenticide-poisoning"
+  },
+  "akc_bone": {
+   "short": "AKC: What to do if a dog eats a chicken bone",
+   "citation": "American Kennel Club, What to Do if Your Dog Eats a Chicken Bone",
+   "url": "https://www.akc.org/expert-advice/health/what-to-do-dog-eats-chicken-bone/"
+  },
+  "fda_bone": {
+   "short": "FDA: Bones are unsafe for your dog",
+   "citation": "FDA, No Bones About It: Bones are Unsafe for Your Dog (reprinted by the City of Albuquerque)",
+   "url": "https://www.cabq.gov/pets/news/no-bones-about-it-bones-are-unsafe-for-your-dog"
+  }
+ }
 }

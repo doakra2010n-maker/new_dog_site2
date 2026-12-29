@@ -1397,8 +1397,8 @@
     "en": "Listening to the heart, chest X-ray, heart ultrasound."
    },
    "home": {
-    "ru": "Посчитайте вдохи во сне за минуту: больше 30–35 — к врачу. Покажите врачу в ближайшие дни; если дышит тяжело — сразу.",
-    "en": "Count breaths per minute while asleep: more than 30–35 means see a vet. See a vet in the next few days; if breathing is hard, go right away."
+    "ru": "Посчитайте вдохи во сне за минуту: больше 30, если это повторяется при нескольких подсчётах, — к врачу. Покажите врачу в ближайшие дни; если дышит тяжело — сразу.",
+    "en": "Count breaths per minute while asleep: more than 30, if repeated counts agree, means see a vet. See a vet in the next few days; if breathing is hard, go right away."
    },
    "p": {
     "age_class": {

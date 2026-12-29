@@ -1,57 +1,97 @@
 # Canine Triage
 
-**A helper for dog owners: recognize the likely cause of what you see, and know when to go to the vet.**
+**A free website that helps dog owners decide how soon their dog needs a vet.**
 
-Live demo (works on a phone, English / Russian): https://doakra2010n-maker.github.io/new_dog_site2/
+[Open the site](https://doakra2010n-maker.github.io/new_dog_site2/) · works on phone and computer · English and Russian · no account
 
-> This is a student research prototype. It does not diagnose and does not replace a veterinarian.
+![Home page: the question "What's wrong with your dog?" and a drawn dog with glasses looking out of the grass](docs/home.jpg)
 
-## Why
+> This is a student project based on veterinary literature. It does not diagnose and does not replace a vet. If you think your dog is unwell, it is better to see a vet than not to.
 
-Many dog owners in Uzbekistan can't easily reach a vet, and many illnesses are only noticed late. I wanted a tool that a dog owner could use every day. It should help them notice early signs and understand which causes fit what they see. It should also tell them clearly when a dog needs a vet now.
+## Why I made it
 
-## What it does
+Many dog owners in Uzbekistan can't easily reach a vet, and many illnesses are noticed late. I wanted something an owner can open at home, answer a few simple questions, and get a clear answer: go now, go today, go in the next few days, or watch at home.
 
-- **Symptoms.** The owner picks a complaint, from six modules: "Itching, skin, ears", "Vomiting and diarrhea", "Limping", "Not eating, lethargy", "Eyes" and "Pale gums, bleeding, bruises". The app asks a few questions and ranks the most likely causes. For each cause it shows *why it thinks so*, *what the vet will check* and *what the owner can safely do now*.
-- **Just checking.** A 5–10 minute monthly home check-up, plus seasonal items: ticks, fleas, grass seeds, heat and cold.
-- **Ate something?** A dose-per-weight checker for chocolate, grapes, xylitol, onion, human painkillers and other common poisons.
-- **Profile.** Reminders for vaccines and parasite treatments, tips by breed type, and a one-page summary for the vet that automatically collects the latest results of every module.
+## What you can do with it
 
-## How it works
+| Section | What it does |
+|---|---|
+| **Symptoms** | Choose one of six complaints and answer up to 12 questions (up to 15 for pale gums). You see how urgent it is, the most likely causes, why the site thinks so, what the vet will check and what is safe to do at home. |
+| **Ate something?** | Choose one of 16 foods, medicines and poisons. Where the dose matters, the site calculates it from the dog's weight. For poisons, bones, xylitol and grapes the answer appears right away. Every answer links to its sources. |
+| **Check-up** | A 5 to 10 minute home check once a month, with extra items for the season: ticks, fleas, heat, cold. |
+| **Profile** | A passport for your dog with reminders for vaccines and parasite treatments, and a summary for the vet that you can copy and send. |
 
-- **A naive Bayes model.** Each cause starts with a prior probability, and every answer updates it. The main engine covers **20 causes of anemia and bleeding** (plus "no anemia / other cause") and uses **49 signs**.
-- **Adaptive questions.** The next question is the one with the highest expected information gain, so the cause list narrows fast.
-- **Robustness.** Likelihoods are softened and clamped, and there is always an "other cause" option. No cause ever reaches 0% or 100%.
-- **Evidence tracking.** Every value in the model is labeled as coming from the literature (45 values from about 12 papers) or as an expert estimate.
+The six complaints are itching, skin and ears; vomiting and diarrhea; limping; not eating and lethargy; eyes; pale gums, bleeding and bruises.
 
+## How it decides
 
-## Safety
+1. **Danger signs come first.** The site asks every question that could make the case urgent before it starts guessing the cause. Fixed rules check the answers, separately from the probabilities. If a danger sign is found, the site says to go to a vet, whatever the most likely cause is. Puppies under 3 weeks are always sent to a vet.
+2. **Then it narrows down the causes.** Each cause starts with a probability, and every answer updates it (a naive Bayes model). The next question is the one expected to tell the remaining causes apart best.
+3. **It says when it doesn't know.** If several causes fit about equally, it says so. If a danger sign is answered "Don't know", it says the sign could not be checked and tells the owner to call a vet.
 
-- Danger signs are checked **first**, by fixed rules that sit outside the probability model. If a danger sign is present, the app says "see a vet now", whatever the ranking says.
-- The **most urgent result always wins**. An earlier bug let a calm headline appear above an urgent warning. Testing found it, and it was fixed.
-- When the answers fit several causes about equally, the app says so instead of showing a confident guess.
-- The app never gives a diagnosis or medicine doses. Advice is limited to safe steps, for example "don't give human painkillers" or "bring the poison package".
-- Data stays on the phone. There are no accounts.
+## Where the numbers come from
 
-## What I learned
+- **Food and poison doses:** the Merck Veterinary Manual, ASPCA and other references, linked under every answer. Some thresholds are my own calculation or safety margin, and the site says which ones.
+- **Pale gums, bleeding and bruises:** 39 of the 495 probabilities come from published studies. The rest are expert estimates.
+- **The other five complaints:** all probabilities are expert estimates for now, with links for further reading.
 
-I tested my own model on simulated dogs. When it uses only signs an owner can see, the correct cause of anemia was ranked first only 27% of the time, and in the top 3 61% of the time. Many blood diseases look the same from outside, and only a blood test can tell them apart. This changed the project. Instead of trying to "diagnose everything", it now focuses on everyday problems where owners *can* see the difference, and keeps urgent warnings first.
+## What I have checked
 
-## Limitations
+The website and the Python version in `python/` gave the same questions, urgency and percentages in 360 random interviews.
 
-- No real clinic cases yet. The simulation only shows how consistent the model is with itself, not how accurate it is in real life.
-- Most model values are expert estimates. The skin and ears, vomiting and diarrhea, limping, not eating and lethargy, and eyes modules, the season months, the toxicity thresholds and the stopping rule are preliminary.
-- Three veterinarians in Tashkent have agreed to review the rules. Their review is in progress.
-- Not covered yet: seizures, coughing and breathing problems, and other symptom groups. (Heatstroke and bloat are caught only as danger signs inside other modules.)
-- The list of checked clinics is still being collected; for now the app links to a map search.
+I also tested each complaint on 2000 simulated dogs with `python/accuracy.py`. The simulated dogs answer according to the site's own probabilities, so this shows how well the questions work, **not how accurate the site is on real dogs**.
+
+| Complaint | Right cause came first | Right cause in the top three |
+|---|---|---|
+| Itching, skin, ears | 71% | 92% |
+| Vomiting and diarrhea | 71% | 92% |
+| Limping | 71% | 92% |
+| Not eating, lethargy | 64% | 86% |
+| Eyes | 78% | 96% |
+| Pale gums, bleeding, bruises | 33% | 60% |
+
+In the same test, no simulated dog that met an urgent rule was told to wait.
+
+**What I learned.** Many blood diseases look the same from the outside, and only a blood test can tell them apart. That is why the last row is so low, and why the site puts urgency first and the list of causes second.
+
+## Limits
+
+- It has not been tested on real clinic cases yet.
+- Three vets in Tashkent have agreed to review the rules. The review is not finished, and the dose thresholds have not been checked by a vet.
+- There are no separate sections yet for seizures, coughing or breathing problems, urine problems or sudden changes in behavior.
+- The clinic phone numbers and hours come from the clinics' own websites and can change.
 
 ## Next steps
 
-1. Apply the vets' feedback to the rules and values.
-2. Test on 20–30 real clinic cases and measure top-1 and top-3 accuracy, and especially missed urgent cases.
-3. Add a verified directory of Tashkent vet clinics.
-4. Check the values of the newer modules (vomiting and diarrhea, limping, not eating and lethargy, eyes) against veterinary references.
+1. Apply the vets' corrections.
+2. Test on 20 to 30 real clinic cases, and look first at urgent cases the site missed.
+3. Replace estimates with numbers from studies where they exist.
+4. Add more clinics.
 
-## Font
+## Privacy
 
-Nunito (The Nunito Project Authors), SIL Open Font License 1.1, bundled in `css/fonts/` with its licence.
+Everything you enter stays in your browser, on your device. There are no accounts and no analytics.
+
+## Run it on your computer
+
+The site is plain HTML, CSS and JavaScript, with nothing to install or build. It needs a local server, because browsers don't load the data files from a page opened by double click:
+
+```
+python3 -m http.server 8000
+```
+
+Then open http://localhost:8000.
+
+| Folder | What is inside |
+|---|---|
+| `data/` | Causes, questions, doses, check-up items and clinics, in both languages |
+| `js/` | One file per section. `engine.js` does the calculation |
+| `css/` | `theme.css` has the colors and font, `site.css` has the layout |
+| `img/` | The logo and the dog drawing |
+| `python/` | The same engine in Python, with comments, and the accuracy test |
+
+To change causes, questions or doses, edit the files in `data/`. Most of them start with a short `how_to_edit` note.
+
+## Credits
+
+The font is Nunito by The Nunito Project Authors, under the SIL Open Font License 1.1. The licence is in `css/fonts/`.

@@ -2,17 +2,17 @@
 (() => {
 const TXT={
  ru:{months:['Янв','Фев','Мар','Апр','Май','Июн','Июл','Авг','Сен','Окт','Ноя','Дек'],ok:'Норма',bad:'Что-то нашёл',na:'Не смог',
-  title:'Просто проверить',intro:'Короткий осмотр дома, 5–10 минут. Помогает заметить болезнь раньше, чем она изменит поведение собаки. Делайте раз в месяц, а сезонное — после прогулок.',
+  title:'Чек-ап',intro:'Короткая проверка дома, 5–10 минут. Помогает заметить болезнь раньше, чем она изменит поведение собаки. Делайте раз в месяц, а сезонное — после прогулок.',
   of:'из',season:'Сейчас сезон',monthly:'Каждый месяц',done:'Готово',disc:'Сезоны указаны предварительно; их нужно уточнить у ветеринаров Ташкента. Это не диагноз.',
-  sum:'Итог проверки',nOk:'норма',nBad:'находки',nNa:'не проверено',todo:'Что делать',allOk:'Ничего тревожного не найдено. Следующая полная проверка через месяц.',
+  sum:'Итог чек-апа',nOk:'норма',nBad:'находки',nNa:'не проверено',todo:'Что делать',allOk:'Ничего тревожного не найдено. Следующая полная проверка через месяц.',
   diary:'📒 Дневник',diaryTxt:'Скоро здесь будет история всех проверок с датами: через несколько месяцев будет видно, что изменилось (вес, шишки, цвет дёсен).',
-  back:'Назад к списку',proto:'Учебный прототип. Не заменяет ветеринара.'},
+  part:(a,b)=>`Проверено ${a} из ${b}. Среди проверенного ничего тревожного, но вывод делать рано.`,left:'Осталось проверить',none:'Пока ничего не проверено. Вернитесь к списку, когда собака будет рядом. Если вас что-то беспокоит, пройдите «Симптомы».',back:'Назад к списку',proto:'Учебный прототип. Не заменяет ветеринара.'},
  en:{months:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],ok:'Normal',bad:'Found something',na:"Couldn't check",
   title:'Just checking',intro:"A short home check-up, 5–10 minutes. It helps notice illness before it changes the dog's behavior. Do it once a month, and the seasonal items after walks.",
   of:'of',season:'In season now',monthly:'Every month',done:'Done',disc:'Seasons are preliminary and need to be confirmed with Tashkent vets. This is not a diagnosis.',
   sum:'Check-up summary',nOk:'normal',nBad:'findings',nNa:'not checked',todo:'What to do',allOk:'Nothing worrying found. Next full check in a month.',
   diary:'📒 Diary',diaryTxt:'Coming soon: a history of all check-ups with dates, so after a few months you can see what changed (weight, lumps, gum color).',
-  back:'Back to the list',proto:'Educational prototype. Does not replace a vet.'}};
+  part:(a,b)=>`${a} of ${b} checked. Nothing worrying among them, but it is too early to say all is well.`,left:'Still to check',none:'Nothing has been checked yet. Come back to the list when the dog is with you. If something worries you, use Symptoms.',back:'Back to the list',proto:'Educational prototype. Does not replace a vet.'}};
 let t, V, ITEMS = [], month = new Date().getMonth() + 1, st = {}, summary = false;
 const list = () => ITEMS.filter(x => !x.months || x.months.includes(month));
 function item(x) {
@@ -30,8 +30,9 @@ ${se.length ? `<h2>${t.season}</h2><ul class="items">${se.map(item).join('')}</u
 }
 function done() {
   const L = list(), bad = L.filter(x => st[x.id] === 'bad'), ok = L.filter(x => st[x.id] === 'ok').length, na = L.length - ok - bad.length;
-  V.innerHTML = `<div class="wrap pad"><div class="solo verdict u-${bad.length ? 'urgent' : ok ? 'watch' : 'check'}"><h1>${t.sum}</h1><dl class="nums"><div><dd>${ok}</dd><dt>${t.nOk}</dt></div><div><dd>${bad.length}</dd><dt>${t.nBad}</dt></div><div><dd>${na}</dd><dt>${t.nNa}</dt></div></dl></div>
-<div class="card solo">${bad.length ? `<h2>${t.todo}</h2><ul class="rows">${bad.map(x => `<li><h3>${esc(x.title)}</h3><p>${esc(x.if_found)}</p></li>`).join('')}</ul>` : ok ? `<h2>${t.allOk}</h2>` : ''}
+  V.innerHTML = `<div class="wrap pad"><div class="solo verdict u-${bad.length ? 'urgent' : ok === L.length ? 'watch' : 'check'}"><h1>${t.sum}</h1><dl class="nums"><div><dd>${ok}</dd><dt>${t.nOk}</dt></div><div><dd>${bad.length}</dd><dt>${t.nBad}</dt></div><div><dd>${na}</dd><dt>${t.nNa}</dt></div></dl></div>
+<div class="card solo">${bad.length ? `<h2>${t.todo}</h2><ul class="rows">${bad.map(x => `<li><h3>${esc(x.title)}</h3><p>${esc(x.if_found)}</p></li>`).join('')}</ul>` : `<h2>${ok === L.length ? t.allOk : ok ? t.part(ok, L.length) : t.none}</h2>`}
+${na && na < L.length ? `<h2 style="margin-top:26px">${t.left}</h2><ul class="tips">${L.filter(x => st[x.id] !== 'ok' && st[x.id] !== 'bad').map(x => `<li>${esc(x.title)}</li>`).join('')}</ul>` : ''}
 ${savedNote()}<button class="btn" style="margin-top:18px" data-a="again">${t.back}</button><p class="small" style="margin-top:16px">${t.proto}</p></div></div>`;
 }
 VIEWS.checkup = {

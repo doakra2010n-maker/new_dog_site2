@@ -160,6 +160,17 @@
     "ru": "Беспокоит больше недели: покажите врачу в ближайшие дни.",
     "en": "It has gone on for more than a week: see a vet in the next few days."
    }
+  },
+  {
+   "id": "neonate",
+   "level": "urgent",
+   "all": [
+    "age_class=neonate"
+   ],
+   "message": {
+    "ru": "Щенок младше 3 недель: в этом возрасте состояние ухудшается за часы. К врачу сегодня, даже если признак кажется лёгким. По дороге держите щенка в тепле.",
+    "en": "A puppy under 3 weeks old can get worse within hours. See a vet today, even if the sign looks mild. Keep the puppy warm on the way."
+   }
   }
  ],
  "heads": {

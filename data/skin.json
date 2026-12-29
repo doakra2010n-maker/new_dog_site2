@@ -56,6 +56,17 @@
     "ru": "Зуд или сыпь у людей и других животных: причина может быть заразной (чесотка, лишай, клещи). Мойте руки и скажите об этом врачу.",
     "en": "Itching or rash in people and other pets: the cause may be contagious (scabies, ringworm, mites). Wash your hands and tell the vet."
    }
+  },
+  {
+   "id": "neonate",
+   "level": "urgent",
+   "all": [
+    "age_class=neonate"
+   ],
+   "message": {
+    "ru": "Щенок младше 3 недель: в этом возрасте состояние ухудшается за часы. К врачу сегодня, даже если признак кажется лёгким. По дороге держите щенка в тепле.",
+    "en": "A puppy under 3 weeks old can get worse within hours. See a vet today, even if the sign looks mild. Keep the puppy warm on the way."
+   }
   }
  ],
  "heads": {

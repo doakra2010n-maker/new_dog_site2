@@ -12,10 +12,12 @@ const TXT={
   likely:'На что это больше всего похоже',likelySub:'По вашим ответам. Это не диагноз. Нажмите на строку, чтобы открыть подробности.',
   noCause:'Ответы не указывают на конкретную причину из этого модуля.',noRankEmerg:'Сначала к врачу: опасный признак найден в самом начале, поэтому причину мы не угадываем.',
   lowConf:'Ответы подходят к нескольким причинам примерно одинаково. Отличить их может только осмотр врача.',
-  nulAnemia:'Вероятность, что анемии или кровотечения нет: ',nulOther:'Другая причина, которой нет в модуле: ',
+  means: 'Что это значит',
+  nulOther: {name: 'Другая причина, которой нет в нашем списке', text: 'Сайт знает только самые частые причины. Чем больше этот процент, тем хуже ваши ответы подходят к ним и тем важнее показать собаку врачу.', home: 'Запишите, когда всё началось и что менялось: корм, прогулки, лекарства. Снимите на видео то, что вас беспокоит. Не давайте лекарства для людей. Если станет хуже, сразу к врачу.', confirm: 'Врач осмотрит собаку и после этого решит, какие нужны анализы или снимки.'},
+  nulAnemia: {name: 'Анемии нет, или причины нет в нашем списке', text: 'Похожие признаки бывают и без анемии и кровотечения, например при усталости, жаре или другой болезни. Снаружи это точно не определить.', home: 'Проверьте дёсны при дневном свете ещё раз через несколько часов: обычно они розовые. Не давайте лекарства для людей. Если дёсны бледнеют или собака слабеет, сразу к врачу.', confirm: 'Общий анализ крови покажет, есть ли анемия.'},
   important:'Важно',result:'Результат',
   restart:'Начать заново',proto:'Учебный прототип. Не заменяет ветеринара.',clinics:'Ветклиники Ташкента',
-  clinicsNote:'Мы собираем список клиник, проверенных звонком. Пока найдите ближайшую клинику на карте:',clinicsNoteFull:'Клиники проверены звонком. Перед поездкой всё равно позвоните: часы работы могут меняться.',
+  clinicsNote:'Мы собираем список клиник, проверенных звонком. Пока найдите ближайшую клинику на карте:',clinicsNoteWeb:'Номера и часы работы взяты с сайтов клиник. Позвоните перед поездкой.',moreMap:'Другие клиники на карте',clinicsNoteFull:'Клиники проверены звонком. Перед поездкой всё равно позвоните: часы работы могут меняться.',
   call:'Позвонить',onMap:'На карте',h24:'круглосуточно',yandex:'Яндекс Карты',google:'Google Карты'},
  en:{title:"What's wrong?",intro:'Choose what you see. A few questions will follow.',
   skin:'Itching, skin, ears',anemia:'Pale gums, bleeding, bruises',gi:'Vomiting and diarrhea',limp:'Limping',lethargy:'Not eating, lethargy',eyes:'Eyes',
@@ -27,13 +29,25 @@ const TXT={
   likely:'What it most likely is',likelySub:'Based on your answers. This is not a diagnosis. Tap a row to see details.',
   noCause:"Your answers don't point to a specific cause in this module.",noRankEmerg:'Go to the vet first: a danger sign was found right at the start, so we do not guess the cause.',
   lowConf:'Your answers fit several causes about equally. Only a vet exam can tell them apart.',
-  nulAnemia:'Probability that there is no anemia or bleeding: ',nulOther:'Another cause not in this module: ',
+  means: 'What this means',
+  nulOther: {name: 'Another cause that is not on our list', text: 'The site knows only the most common causes. The higher this percentage, the less your answers fit them, and the more important it is to show the dog to a vet.', home: 'Write down when it started and what changed: food, walks, medicines. Film what worries you. Do not give human medicines. If it gets worse, go to a vet right away.', confirm: 'The vet will examine the dog and then decide which tests or scans are needed.'},
+  nulAnemia: {name: 'No anemia, or a cause that is not on our list', text: 'Similar signs can appear without anemia or bleeding, for example with tiredness, heat or another illness. This cannot be told for certain from the outside.', home: 'Check the gums again in daylight after a few hours: they are usually pink. Do not give human medicines. If the gums turn pale or the dog gets weaker, go to a vet right away.', confirm: 'A complete blood count shows whether there is anemia.'},
   important:'Important',result:'Result',
   restart:'Start over',proto:'Educational prototype. Does not replace a vet.',clinics:'Vet clinics in Tashkent',
-  clinicsNote:'We are putting together a list of clinics checked by phone. For now, find the nearest clinic on a map:',clinicsNoteFull:'Clinics checked by phone. Call before you go anyway: opening hours can change.',
+  clinicsNote:'We are putting together a list of clinics checked by phone. For now, find the nearest clinic on a map:',clinicsNoteWeb:'Phone numbers and hours come from the clinics’ own websites. Call before you go.',moreMap:'Other clinics on a map',clinicsNoteFull:'Clinics checked by phone. Call before you go anyway: opening hours can change.',
   call:'Call',onMap:'Map',h24:'24/7',yandex:'Yandex Maps',google:'Google Maps'}};
 Object.assign(TXT.ru, {answersT: 'Ваши ответы', none: 'Пока нет ответов.', q: 'Вопрос', upTo: 'из не более чем', back: 'Назад', other: 'Выбрать другой симптом', danger: 'Опасные признаки', forVet: 'Сводка для врача', loading: 'Загружаем вопросы…', causes: 'Подробнее'});
 Object.assign(TXT.en, {answersT: 'Your answers', none: 'No answers yet.', q: 'Question', upTo: 'of at most', back: 'Back', other: 'Choose another symptom', danger: 'Danger signs', forVet: 'Summary for the vet', loading: 'Loading the questions…', causes: 'Details'});
+
+Object.assign(TXT.ru, {unkHead: 'Не удалось проверить опасные признаки. Позвоните врачу.', unkP: 'Вы ответили «Не знаю» на вопросы, от которых зависит срочность:', unkHot: 'Не удалось проверить и более опасные признаки:'});
+Object.assign(TXT.en, {unkHead: 'Some danger signs could not be checked. Call a vet.', unkP: 'You answered “Don’t know” to questions that decide how urgent this is:', unkHot: 'Even more serious signs could not be checked:'});
+// Shown when every answer was "don't know": nothing is known, so the site must not say that there are no danger signs.
+Object.assign(TXT.ru, {blindHead: 'Пока не получается оценить срочность: на все вопросы ответ «Не знаю».', blindP: 'Это не значит, что всё в порядке. Если собака ведёт себя не так, как обычно, позвоните ветеринару и опишите, что видите.',
+  blindT: 'Посмотрите на собаку', blindSub: 'Это займёт пару минут. Потом пройдите опрос ещё раз.', again: 'Пройти опрос ещё раз', blindSos: 'Сразу везите к врачу, если собака тяжело дышит, не может встать, у неё судороги, сильное кровотечение, белые или синие дёсны.',
+  look: [['Дыхание', 'В покое дышит спокойно, без хрипов и усилий?'], ['Дёсны', 'Приподнимите губу. Обычно дёсны розовые, а после нажатия пальцем цвет возвращается за 2 секунды.'], ['Движение', 'Встаёт сама, ходит ровно, откликается на кличку?'], ['Еда и туалет', 'Ела и пила сегодня? Нет ли рвоты, поноса или крови?']]});
+Object.assign(TXT.en, {blindHead: 'We can’t tell how urgent it is yet: every answer was “Don’t know”.', blindP: 'This does not mean that everything is fine. If the dog is not acting like itself, call a vet and describe what you see.',
+  blindT: 'Take a look at the dog', blindSub: 'It takes a couple of minutes. Then answer the questions again.', again: 'Answer again', blindSos: 'Go to a vet right away if the dog struggles to breathe, can’t stand up, has seizures, bleeds heavily, or has white or blue gums.',
+  look: [['Breathing', 'Is it calm at rest, with no wheezing or effort?'], ['Gums', 'Lift the lip. Gums are usually pink, and after you press them the color returns within 2 seconds.'], ['Movement', 'Does it get up by itself, walk straight and respond to its name?'], ['Food and toilet', 'Has it eaten and drunk today? Any vomiting, diarrhea or blood?']]});
 
 // Symptom modules, in the order of the list. To add one: add its file name here, its name in TXT.
 const MODLIST = ['skin', 'gi', 'limp', 'lethargy', 'eyes', 'anemia'];
@@ -80,14 +94,21 @@ function step(save) {
   const m = mod(), E = m.E, a = st.answers, post = E.replay(a), fl = E.flags(a), s = m.set;
   const top = Math.max(...Object.entries(post).filter(x => x[0] !== m.nul).map(x => x[1]));
   const early = s.stop_when_top_cause_reaches != null && st.order.length >= s.min_answers_before_stop && top >= s.stop_when_top_cause_reaches;
-  const stop = fl.some(r => r.level === 'emergency') || st.order.length >= s.max_questions || early;
-  if (!stop) { const q = E.nextQ(post, a); if (q.id) return question(q.id, E.M.features[q.id], q.reason === 'screening'); }
+  if (!fl.some(r => r.level === 'emergency')) {
+    const q = E.nextQ(post, a), must = q.reason === 'screening' || q.reason === 'danger';   // danger signs are always asked to the end
+    if (q.id && (must || !(st.order.length >= s.max_questions || early))) return question(q.id, E.M.features[q.id], must);
+  }
   let u;
   if (s.urgency === 'assess') u = E.assess(a, post).urgency;
   else { const lv = new Set(fl.map(r => r.level)); u = lv.has('emergency') ? 'emergency' : lv.has('urgent') ? 'urgent' : lv.has('check') ? 'check' : (s.default_urgency || 'check'); }
   let rk = ranking(post);
   if (u === 'emergency' && s.urgency !== 'assess' && st.order.length < s.min_answers_before_stop) rk = {list: [], nul: rk.nul, early: true};
-  last = {u, head: E.M.heads[u], fl, rk};
+  const blind = st.order.length > 0 && st.order.every(f => a[f] === 'skip'), quiet = blind && u !== 'emergency' && u !== 'urgent';   // an urgent rule (for example, a newborn puppy) still wins
+  if (blind) rk = {list: [], nul: rk.nul}; if (quiet) u = 'check';
+  // a danger sign answered "don't know": the site must not sound calm
+  const unk = u === 'emergency' || blind ? [] : E.unchecked(a).map(f => E.M.features[f].text), unsure = unk.length > 0 && u !== 'urgent';
+  if (unsure) u = 'check';
+  last = {u, head: quiet ? t.blindHead : unsure ? t.unkHead : E.M.heads[u], fl, rk, blind, quiet, unk};
   if (save) saveResult('symptoms', {module: t[st.mod], urgency: u, headline: last.head, top: rk.list.map(x => ({name: x.name, pct: Math.round(100 * x.w)})), flags: fl.map(f => f.message), answers: answerList().map(([q, o]) => `${q} — ${o}`)});
   result();
 }
@@ -122,7 +143,7 @@ function question(id, f, screening) {
   const max = mod().set.max_questions, n = st.order.length + 1, at = v => `data-a="ans" data-id="${id}" data-v="${v}"`;
   const b = f.kind === 'binary' ? `<div class="opts two">${opt(at('yes'), t.yes)}${opt(at('no'), t.no)}</div>`
     : `<div class="opts">${Object.entries(f.options).map(([k, x]) => opt(at(k), esc(x))).join('')}</div>`;
-  frame(n, max, `${t[st.mod]}. ${t.q} ${n} ${t.upTo} ${max}`, f.text, b, `<button class="link" ${at('skip')}>${t.dk}</button>`, (screening ? t.screening : '') + t.notDx);
+  frame(n, Math.max(n, max), `${t[st.mod]}. ${t.q} ${n} ${t.upTo} ${max}`, f.text, b, `<button class="link" ${at('skip')}>${t.dk}</button>`, (screening ? t.screening : '') + t.notDx);
 }
 
 function srcInfo(id) {
@@ -137,21 +158,23 @@ function srcInfo(id) {
   return `<p class="small"><b>${t.srcT}</b> ${lit}${rf.size ? ` ${t.readMore} ${[...rf].map(link).join(', ')}.` : ''}</p>`;
 }
 function cause(x, i) {
-  const m = mod(), inf = m.info[x.id] || m.def || {confirm: '', home: ''}, w = why(x.id), pct = Math.round(100 * x.w);
-  return `<details class="cause"${i ? '' : ' open'}><summary><span>${esc(x.name)}</span><span>${pct}%</span><span class="bar"><i style="width:${pct}%"></i></span></summary>
-<div class="det">${w.length ? `<h3>${t.why}</h3><ul>${w.map(s => `<li>${esc(s)}</li>`).join('')}</ul>` : ''}
-<h3>${t.doNow.replace(/:$/, '')}</h3><p>${esc(inf.home)}</p><h3>${t.vetChecks.replace(/:$/, '')}</h3><p>${esc(inf.confirm)}</p>${srcInfo(x.id)}</div></details>`;
+  const m = mod(), inf = x.other || m.info[x.id] || m.def || {confirm: '', home: ''}, w = x.other ? [] : why(x.id), pct = Math.round(100 * x.w);
+  return `<details class="cause"${i ? '' : ' open'}><summary><span>${esc(x.other ? x.other.name : x.name)}</span><span>${pct}%</span><span class="bar"><i style="width:${pct}%"></i></span></summary>
+<div class="det">${x.other ? `<h3>${t.means}</h3><p>${esc(x.other.text)}</p>` : ''}${w.length ? `<h3>${t.why}</h3><ul>${w.map(s => `<li>${esc(s)}</li>`).join('')}</ul>` : ''}
+<h3>${t.doNow.replace(/:$/, '')}</h3><p>${esc(inf.home)}</p><h3>${t.vetChecks.replace(/:$/, '')}</h3><p>${esc(inf.confirm)}</p>${x.other ? '' : srcInfo(x.id)}</div></details>`;
 }
 // The urgency always comes first, whatever the ranking says.
 function result() {
-  const {u, head, fl, rk} = last, m = mod(), hot = u === 'emergency' || u === 'urgent';
+  const {u, head, fl, rk, blind, quiet, unk} = last, m = mod(), hot = u === 'emergency' || u === 'urgent';
+  // "another cause" is a row like the others, in its place by percentage
+  const rows = rk.early || rk.nul < 0.03 ? rk.list : [...rk.list, {id: m.nul, w: rk.nul, other: m.set.urgency === 'assess' ? t.nulAnemia : t.nulOther}].sort((x, y) => y.w - x.w);
   V.innerHTML = `<div class="wrap pad"><div class="verdict u-${u}"><div class="qtop"><button class="link" data-a="back">${t.back}</button><span>${t[st.mod]}</span></div>
-<h1 tabindex="-1">${esc(head)}</h1>${fl.map(f => `<p>${esc(f.message)}</p>`).join('')}
-${hot ? `<button class="btn" data-go="clinics">${t.findClinicNow}</button>` : ''}</div>
-<div class="cols"><section class="card"><h2>${t.likely}</h2><p class="small" style="margin-top:6px">${rk.list.length ? t.likelySub : rk.early ? t.noRankEmerg : t.noCause}</p>
+<h1 tabindex="-1">${esc(head)}</h1>${quiet ? `<p>${t.blindP}</p>` : ''}${fl.map(f => `<p>${esc(f.message)}</p>`).join('')}${unk.length ? `<p>${u === 'urgent' ? t.unkHot : t.unkP}</p><ul class="tips">${unk.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+${hot || unk.length ? `<button class="btn" data-go="clinics">${t.findClinicNow}</button>` : ''}</div>
+<div class="cols"><section class="card">${blind ? `<h2>${t.blindT}</h2><p class="small" style="margin-top:6px">${t.blindSub}</p><ul class="rows">${t.look.map(([h, x]) => `<li><h3>${h}</h3><p>${x}</p></li>`).join('')}</ul><p class="note">${t.blindSos}</p><button class="btn" style="margin-top:20px" data-a="again">${t.again}</button>` : `<h2>${t.likely}</h2><p class="small" style="margin-top:6px">${rk.list.length ? t.likelySub : rk.early ? t.noRankEmerg : t.noCause}</p>
 ${rk.list.length && rk.list[0].w < 0.5 ? `<p class="note">${t.lowConf}</p>` : ''}
-${rk.list.map(cause).join('')}
-${rk.early ? '' : `<p class="small" style="margin-top:14px">${m.set.urgency === 'assess' ? t.nulAnemia : t.nulOther}${Math.round(100 * rk.nul)}%</p>`}</section>
+${rows.map(cause).join('')}
+`}</section>
 <aside class="card side">${hot ? '' : `<button class="btn" data-go="clinics">${t.findClinic}</button>`}<button class="btn line" data-a="home">${t.restart}</button>${savedNote()}<h2>${t.answersT}</h2>${answersHTML()}<p class="small">${t.proto}</p></aside></div></div>`;
 }
 
@@ -159,9 +182,10 @@ async function clinics() {
   try { CLIN = await loadData('clinics'); } catch (e) { CLIN = null; }
   if (VIEWS.now !== 'clinics') return;
   const C = (CLIN && CLIN.clinics) || [], q = encodeURIComponent((CLIN && CLIN.map_search) || 'veterinary clinic Tashkent');
-  V.innerHTML = `<div class="wrap pad"><div class="card solo"><h1>${t.clinics}</h1><p>${C.length ? t.clinicsNoteFull : t.clinicsNote}</p>
-<div class="maps"><a class="btn" target="_blank" rel="noopener" href="https://yandex.uz/maps/?text=${q}">${t.yandex}</a><a class="btn line" target="_blank" rel="noopener" href="https://www.google.com/maps/search/${q}">${t.google}</a></div>
-<ul class="rows">${C.map(c => `<li><h3>${esc(c.name)}${c['24h'] ? ` <span class="small">${t.h24}</span>` : ''}</h3><p>${esc(c.address || '')}</p><p class="small">${esc(c.hours || '')}</p><p>${c.phone ? `<a href="tel:${esc(c.phone.replace(/[^+0-9]/g, ''))}">${t.call} ${esc(c.phone)}</a> ` : ''}${c.map ? `<a href="${esc(c.map)}" target="_blank" rel="noopener">${t.onMap}</a>` : ''}</p></li>`).join('')}</ul></div></div>`;
+  const maps = `<div class="maps"><a class="btn${C.length ? ' line' : ''}" target="_blank" rel="noopener" href="https://yandex.uz/maps/?text=${q}">${t.yandex}</a><a class="btn line" target="_blank" rel="noopener" href="https://www.google.com/maps/search/${q}">${t.google}</a></div>`;
+  const tel = p => `<a class="btn" href="tel:${esc(p.replace(/[^+0-9]/g, ''))}">${esc(p)}</a>`;
+  V.innerHTML = `<div class="wrap pad"><div class="card solo"><h1>${t.clinics}</h1><p>${!C.length ? t.clinicsNote : C.every(c => c.checked) ? t.clinicsNoteFull : t.clinicsNoteWeb}</p>
+${C.length ? `<ul class="rows">${C.map(c => `<li><h3>${esc(c.name)}${c['24h'] ? `, ${t.h24}` : ''}</h3><p>${esc(c.address || '')}</p>${c['24h'] ? '' : `<p class="small">${esc(c.hours || '')}</p>`}<div class="maps">${(c.phones || [c.phone]).filter(Boolean).map(tel).join('')}${c.map ? `<a class="btn line" href="${esc(c.map)}" target="_blank" rel="noopener">${t.onMap}</a>` : ''}</div></li>`).join('')}</ul><h2>${t.moreMap}</h2>` : ''}${maps}</div></div>`;
 }
 
 const top = () => { scrollTo(0, 0); const h = V.querySelector('h1[tabindex]'); if (h) h.focus({preventScroll: true}); };
@@ -176,6 +200,7 @@ VIEWS.symptoms = {
   async click(el, a) {
     if (a === 'home') { st = null; home(); }
     else if (a === 'start') { st = {mod: st.mod, answers: {age_class: el.dataset.v}, order: []}; await ready(); step(true); }
+    else if (a === 'again') { st = {mod: st.mod, answers: {age_class: st.answers.age_class}, order: []}; step(true); }
     else if (a === 'ans') { st.answers[el.dataset.id] = el.dataset.v; st.order.push(el.dataset.id); step(true); }
     else if (a === 'back') {
       if (!st.answers) { st = null; home(); }

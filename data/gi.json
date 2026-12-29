@@ -250,8 +250,8 @@
   },
   "vaccinated": {
    "text": {
-    "ru": "Щенок получил все прививки (минимум 2–3 укола)?",
-    "en": "Has the puppy had all its vaccines (at least 2–3 shots)?"
+    "ru": "Щенок получил все прививки, и последняя была в 16 недель или позже?",
+    "en": "Has the puppy had all its vaccines, with the last one at 16 weeks or older?"
    },
    "short": {
     "ru": "привит",

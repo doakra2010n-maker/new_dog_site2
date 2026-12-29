@@ -16,7 +16,23 @@ function makeEngine(M){
   const H=v=>-v.reduce((s,p)=>p>0?s+p*Math.log(p):s,0);
   function gain(post,fid){const h0=H(Object.values(post));let ex=0;for(const o of M.outcomes[fid]){let po=0;for(const d in post)po+=post[d]*M.lik[d][fid][o];
     if(po<=0)continue;const raw=Object.keys(post).map(d=>post[d]*M.lik_eff[d][fid][o]);const t=raw.reduce((a,b)=>a+b,0);ex+=po*H(raw.map(x=>x/t))}return Math.max(0,h0-ex)}
+  // ---- danger signs that are still open ----
+  // state of one condition ("question" or "question=answer") of a red-flag rule: yes, no, skip ("don't know") or open (not asked yet)
+  const LEVEL={emergency:2,urgent:1};
+  function state(ans,t){const [q,o]=t.split('='),f=M.features[q];if(q in ans)return ans[q]==='skip'?{s:'skip',q}:{s:ans[q]===(o||'yes')?'yes':'no',q};
+    if(f.mode==='auto'||f.mode==='clinical')return {s:'no',q};
+    for(const [k,ok] of [...(f.parent?[[f.parent,['yes']]]:[]),...Object.entries(f.ask_if)]){if(!(k in ans))return {s:'open',q:k};if(ans[k]==='skip')return {s:'skip',q:k};if(!ok.includes(ans[k]))return {s:'no',q}}
+    return {s:'open',q}}
+  // urgent and emergency rules that could still raise the urgency
+  function live(ans){const now=Math.max(0,...flags(ans).map(r=>LEVEL[r.level]||0)),out=[];
+    for(const r of M.red_flags){const lv=LEVEL[r.level]||0;if(lv<=now)continue;const all=(r.all||[]).map(t=>state(ans,t)),any=(r.any||[]).map(t=>state(ans,t));
+      if(all.some(x=>x.s==='no')||(any.length&&any.every(x=>x.s==='no')))continue;out.push([lv,[...all,...(any.some(x=>x.s==='yes')?[]:any)]])}
+    return out.sort((a,b)=>b[0]-a[0]).map(x=>x[1])}
+  function dangerQ(ans){for(const r of live(ans)){const x=r.find(c=>c.s==='open');if(x)return x.q}return null}
+  // questions about danger signs answered "don't know" that leave an urgent rule undecided
+  const unchecked=ans=>[...new Set(live(ans).flatMap(r=>r.filter(c=>c.s==='skip').map(c=>c.q)))];
   function nextQ(post,ans){for(const f of M.screening)if(eligible(f,ans))return {id:f,reason:'screening'};
+    const dq=dangerQ(ans);if(dq)return {id:dq,reason:'danger'};
     const c=Object.keys(M.features).filter(f=>eligible(f,ans));if(!c.length)return {id:null,reason:'no_questions'};
     const sc=c.map(f=>[gain(post,f),f]).sort((a,b)=>b[0]-a[0]||(a[1]<b[1]?1:a[1]>b[1]?-1:0));
     if(sc[0][0]<M.min_gain)return {id:null,reason:'low_gain'};return {id:sc[0][1],reason:'information_gain'}}
@@ -37,7 +53,7 @@ function makeEngine(M){
       level=pn>=c.low_concern_p?'low_concern':top<c.unclear_top_p?'unclear':'possible'}
     const show=level==='emergency'||level==='possible'||(level==='low_concern'&&markers);
     return Object.assign({level,message:msgs[level],show_ranking:show},urgency(ans,level))}
-  return {replay,nextQ,flags,assess,clusterRanking,M};
+  return {replay,nextQ,flags,unchecked,assess,clusterRanking,M};
 }
 
 function expandModel(c){const M=Object.assign({},c);M.lik={};M.lik_eff={};M.outcomes={};

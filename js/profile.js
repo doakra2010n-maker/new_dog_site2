@@ -8,10 +8,10 @@ const TXT={
   name:'Кличка',age:'Возраст',kg:'Вес, кг',breed:'Тип породы',local:'Данные хранятся только на этом устройстве.',kgErr:'Вес должен быть от 0,5 до 100 кг.',
   date:'Дата',dog:'Собака',noKg:'вес не указан',kgU:' кг',worryL:'Что беспокоит',medsL:'Лекарства и корм',
   symH:'Симптомы',result:'Итог',likely:'На что похоже',important:'Важно',answers:'Ответы владельца',
-  toxH:'Съела',checkH:'Просто проверить',findings:'Находки',noFindings:'ничего тревожного',notChecked:'не проверено',
+  toxH:'Съела',checkH:'Чек-ап',findings:'Находки',noFindings:'ничего тревожного',notChecked:'не проверено',
   vetTitle:'Сводка для врача',vetIntro:'Одна страница, которую можно показать в клинике или отправить врачу в Telegram. Результаты модулей добавляются сюда сами.',worry:'Что беспокоит и с какого дня',meds:'Лекарства, корм, что ели необычного',
   summary:'Сводка',copy:'Скопировать текст',copied:'Скопировано.',copyFail:'Не удалось скопировать: выделите текст вручную.',copyManual:'Выделите текст вручную.',
-  clear:'Очистить результаты модулей',noRes:'Пока нет результатов. Пройдите «Симптомы», «Съел что-то?» или «Проверить» — итог появится здесь.'},
+  clear:'Очистить результаты модулей',noRes:'Пока нет результатов. Пройдите «Симптомы», «Съел что-то?» или «Чек-ап» — итог появится здесь.'},
  en:{tabs:['Profile','For the vet'],months:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
   setDate:'enter a date',overdue:'overdue',thisMonth:'this month',until:'until ',reminders:'Reminders',remNote:'Intervals are approximate: the exact schedule is set by the vet and depends on the product.',tips:'Tips',
   profTitle:'Dog profile',profIntro:'Fill in once. The app will remind you about vaccinations and treatments and adapt tips to the breed.',
@@ -22,8 +22,8 @@ const TXT={
   vetTitle:'Summary for the vet',vetIntro:'One page you can show at the clinic or send to the vet on Telegram. Results from the modules are added here automatically.',worry:'What worries you and since when',meds:'Medicines, food, anything unusual eaten',
   summary:'Summary',copy:'Copy text',copied:'Copied.',copyFail:'Could not copy: select the text manually.',copyManual:'Select the text manually.',
   clear:'Clear module results',noRes:'No results yet. Use Symptoms, Ate something? or Check, and the summary will appear here.'}};
-Object.assign(TXT.ru, {next: 'Ближайшие обработки', edit: 'Изменить', ready: 'Готово', none: 'не указано', nothing: 'Нет записей', full: 'Весь текст сводки', send: 'Скопировать для Telegram', okN: 'норма'});
-Object.assign(TXT.en, {next: 'Next treatments', edit: 'Edit', ready: 'Done', none: 'not given', nothing: 'Nothing recorded', full: 'Full text of the summary', send: 'Copy for Telegram', okN: 'normal'});
+Object.assign(TXT.ru, {next: 'Ближайшие обработки', edit: 'Изменить', ready: 'Готово', none: 'не указано', nothing: 'Нет записей', full: 'Весь текст сводки', send: 'Скопировать для Telegram', okN: 'норма', noCheck: 'ничего не проверено', partOk: 'среди проверенного ничего тревожного'});
+Object.assign(TXT.en, {next: 'Next treatments', edit: 'Edit', ready: 'Done', none: 'not given', nothing: 'Nothing recorded', full: 'Full text of the summary', send: 'Copy for Telegram', okN: 'normal', noCheck: 'nothing was checked', partOk: 'nothing worrying among the items checked'});
 let t, MN, V, P = null, S = {}, editing = null;
 const loadS = () => { S = Object.assign({name: '', age: 'adult', kg: '', breed: 'mid', vac: '', worm: '', tick: '', worry: '', meds: ''}, readStore(PROF_KEY)); };
 const save = () => writeStore(PROF_KEY, S);
@@ -40,13 +40,13 @@ const fmt = iso => { const d = new Date(iso); return `${d.getDate()} ${MN[d.getM
 // Builds the plain-text summary: dog, reminders, then the latest result of each module.
 function summary(){const r=rems();const H=loadHist();const L=[];L.push(`${t.date}: ${fmt(new Date().toISOString())}`);
  L.push(`${t.dog}: ${S.name||'—'}, ${byId(P.ages,S.age).name.toLowerCase()}, ${S.kg?S.kg+t.kgU:t.noKg}`);L.push(`${t.breed}: ${byId(P.breeds,S.breed).name}`);
- L.push('');r.forEach(x=>L.push(`${x.t}: ${x.s}`));
+ L.push('');r.forEach(x=>L.push(`${x.t}: ${x.c==='unset'?t.none:x.s}`));
  if(H.symptoms){const s=H.symptoms;L.push('');L.push(`${t.symH} — ${s.module} (${fmt(s.date)})`);L.push(`${t.result}: ${s.headline}`);
   if(s.top&&s.top.length)L.push(`${t.likely}: ${s.top.map(x=>x.name+' '+x.pct+'%').join('; ')}`);
   if(s.flags&&s.flags.length)L.push(`${t.important}: ${s.flags.join(' ')}`);
   if(s.answers&&s.answers.length){L.push(t.answers+':');s.answers.forEach(a=>L.push('  • '+a))}}
  if(H.tox){const x=H.tox;L.push('');L.push(`${t.toxH} (${fmt(x.date)}): ${x.food}${x.amt?', '+x.amt:''}${x.dose?' ('+x.dose+')':''}`);L.push(`  ${x.head}`)}
- if(H.check){const c=H.check;L.push('');L.push(`${t.checkH} (${fmt(c.date)}): ${t.findings}: ${c.findings.length?c.findings.join('; '):t.noFindings}${c.notChecked?`; ${t.notChecked}: ${c.notChecked}`:''}`)}
+ if(H.check){const c=H.check;L.push('');L.push(`${t.checkH} (${fmt(c.date)}): ${t.findings}: ${c.findings.length?c.findings.join('; '):!c.ok?t.noCheck:c.notChecked?t.partOk:t.noFindings}${c.notChecked?`; ${t.notChecked}: ${c.notChecked}`:''}`)}
  if(S.worry){L.push('');L.push(t.worryL+': '+S.worry)}if(S.meds){L.push(t.medsL+': '+S.meds)}return L.join('\n')}
 
 function remHTML() {
@@ -67,7 +67,7 @@ function sheet() {
   return `<dl class="sheet">${row(t.symH + on(y), y ? `<b>${esc(y.module)}</b>. ${esc(y.headline)}` : t.nothing)}
 ${y && y.top && y.top.length ? row(t.likely, esc(y.top.map(k => `${k.name} ${k.pct}%`).join(', '))) : ''}${y && y.flags && y.flags.length ? row(t.important, esc(y.flags.join(' '))) : ''}
 ${row(t.toxH + on(x), x ? `<b>${esc(x.food)}</b>${x.amt ? ', ' + esc(x.amt) : ''}. ${esc(x.head)}` : t.nothing)}
-${row(t.checkH + on(c), c ? `${t.findings}: ${c.findings.length ? `<b>${esc(c.findings.join(', '))}</b>` : t.noFindings}. ${c.ok} ${t.okN}${c.notChecked ? `, ${t.notChecked}: ${c.notChecked}` : ''}` : t.nothing)}</dl>`;
+${row(t.checkH + on(c), c ? `${t.findings}: ${c.findings.length ? `<b>${esc(c.findings.join(', '))}</b>` : !c.ok ? t.noCheck : c.notChecked ? t.partOk : t.noFindings}. ${c.ok} ${t.okN}${c.notChecked ? `, ${t.notChecked}: ${c.notChecked}` : ''}` : t.nothing)}</dl>`;
 }
 function draw() {
   const H = loadHist(), has = H.symptoms || H.tox || H.check;

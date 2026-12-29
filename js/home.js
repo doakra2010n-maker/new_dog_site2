@@ -1,12 +1,12 @@
 // Home page and "About the project". Texts for both languages are in TXT and ABOUT.
 (() => {
 const TXT = {
- ru: {title: 'Главная', h1: 'Что беспокоит собаку?', lead: 'Ответьте на несколько вопросов о том, что вы видите, и узнайте, как скоро нужно к врачу.', tag: 'Проверить<br>симптомы',
+ ru: {title: 'Главная', h1: 'Что беспокоит собаку?', lead: 'Пройдите короткий опрос о состоянии питомца и оцените срочность визита к врачу.', tag: 'Проверить<br>симптомы',
   sos: 'Тяжело дышит, упала или сильно кровоточит? Сразу везите к врачу.', sosBtn: 'Найти клинику',
   toxH: 'Собака что-то съела?', toxB: 'Проверить дозу', by: {grams: 'по весу', pieces: 'по ягодам', tablets: 'по таблеткам'}, foods: {choc_dark: 'Шоколад', grapes: 'Виноград', onion: 'Лук', ibu: 'Ибупрофен'},
-  months: ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'], chkH: m => 'Осмотр за ' + m.toLowerCase(), days: 'ПВСЧПСВ', chkP: '10 минут дома, раз в месяц.', chkB: 'Начать осмотр',
+  months: ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'], chkH: m => 'Чек-ап за ' + m.toLowerCase(), days: 'ПВСЧПСВ', chkP: '10 минут дома, раз в месяц.', chkB: 'Начать чек-ап',
   profH: 'Для врача', name: 'Кличка', kg: 'Вес', kgU: ' кг', last: 'Жалоба', none: 'не указано', profB: 'Открыть паспорт'},
- en: {title: 'Home', h1: 'What’s wrong with your dog?', lead: 'Answer a few questions about what you see and find out how soon to see a vet.', tag: 'Check<br>symptoms',
+ en: {title: 'Home', h1: 'What’s wrong with your dog?', lead: 'Take a short quiz about how your pet is doing and find out how urgent a vet visit is.', tag: 'Check<br>symptoms',
   sos: 'Struggling to breathe, collapsed or bleeding heavily? Go to a vet right away.', sosBtn: 'Find a clinic',
   toxH: 'Did it eat something?', toxB: 'Check the dose', by: {grams: 'by weight', pieces: 'per berry', tablets: 'per tablet'}, foods: {choc_dark: 'Chocolate', grapes: 'Grapes', onion: 'Onion', ibu: 'Ibuprofen'},
   months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], chkH: m => m + ' check-up', days: 'MTWTFSS', chkP: 'Ten minutes at home, once a month.', chkB: 'Start the check-up',
@@ -17,14 +17,14 @@ const ABOUT = {
  <p>Ежедневный помощник для владельца собаки. Он помогает понять, на какую причину больше всего похожи признаки, которые видит владелец, и что делать дальше. Предупреждения об опасных признаках всегда показываются первыми.</p>
  <section><h2>Что внутри</h2><ul>
  <li><b>Симптомы:</b> владелец выбирает, что беспокоит. Программа задаёт несколько вопросов и показывает самые вероятные причины, почему она так думает, что проверит врач и что можно сделать дома.</li>
- <li><b>Проверить:</b> домашний осмотр раз в месяц плюс сезонные пункты (клещи, блохи, жара, холод).</li>
+ <li><b>Чек-ап:</b> домашняя проверка раз в месяц плюс сезонные пункты (клещи, блохи, жара, холод).</li>
  <li><b>Съел что-то?:</b> оценка опасности съеденного с расчётом дозы на вес собаки.</li><li><b>Профиль:</b> напоминания о прививках и обработках и сводка для врача, куда сами попадают результаты всех модулей.</li></ul></section>
  <section><h2>Как это работает</h2><p>Байесовская модель: у каждой причины есть начальная вероятность, и каждый ответ её пересчитывает. Следующим идёт вопрос, который лучше всего разделяет оставшиеся причины. Опасные признаки проверяются отдельными правилами, и они важнее подсчёта.</p></section>
  <section><h2>Честно об ограничениях</h2><ul>
  <li>Это любительский проект, основанный на ветеринарной литературе. Он не ставит диагноз и не заменяет ветеринара. Если вам кажется, что собаке плохо, лучше сходить к ветеринару, чем не сходить.</li>
  <li>Модуль «Бледные дёсны, кровь» основан на опубликованных исследованиях и экспертных оценках. Его ещё нужно проверить на реальных случаях из клиник.</li>
  <li>Модули «Зуд, кожа, уши», «Рвота и понос», «Хромота», «Не ест, вялость» и «Глаза», сезоны и пороги доз — предварительные оценки. Ветеринар их ещё не проверил.</li>
- <li>Список проверенных клиник ещё собирается; пока есть поиск клиник на карте.</li></ul></section>`,
+ <li>Телефоны и часы работы клиник взяты с их сайтов. Они могут измениться.</li></ul></section>`,
  en: `<h1>About the project</h1>
  <p>A daily helper for dog owners. It works out which likely cause best matches the signs an owner can see, and what to do next. Danger signs always come first.</p>
  <section><h2>What's inside</h2><ul>
@@ -36,7 +36,7 @@ const ABOUT = {
  <li>This is an amateur project based on veterinary literature. It does not diagnose and does not replace a vet. If you think your dog is unwell, it is better to see a vet than not to.</li>
  <li>The pale gums and bleeding module is built from published studies and expert estimates. It has not yet been validated on real clinic cases.</li>
  <li>The skin and ears, vomiting and diarrhea, limping, not eating and lethargy, and eyes modules, the seasons and the dose thresholds are preliminary estimates. A vet has not reviewed them yet.</li>
- <li>The list of checked clinics is still being collected; for now there is a map search.</li></ul></section>`
+ <li>The clinics’ phone numbers and hours come from their websites. They can change.</li></ul></section>`
 };
 // The four foods on the card: ids from data/toxins.json and how the amount is entered.
 const FOODS = [['choc_dark', 'grams'], ['grapes', 'pieces'], ['onion', 'grams'], ['ibu', 'tablets']];

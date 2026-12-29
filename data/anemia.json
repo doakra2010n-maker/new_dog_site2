@@ -216,6 +216,17 @@
     "ru": "Рвота, понос и обезвоживание вместе — нужен осмотр врача в ближайшее время.",
     "en": "Vomiting, diarrhea and dehydration together: see a vet soon."
    }
+  },
+  {
+   "id": "neonate",
+   "level": "urgent",
+   "all": [
+    "age_class=neonate"
+   ],
+   "message": {
+    "ru": "Щенок младше 3 недель: в этом возрасте состояние ухудшается за часы. К врачу сегодня, даже если признак кажется лёгким. По дороге держите щенка в тепле.",
+    "en": "A puppy under 3 weeks old can get worse within hours. See a vet today, even if the sign looks mild. Keep the puppy warm on the way."
+   }
   }
  ],
  "heads": {
