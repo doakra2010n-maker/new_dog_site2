@@ -23,7 +23,7 @@ Many dog owners in Uzbekistan can't easily reach a vet, and many illnesses are o
 - **Adaptive questions.** The next question is the one with the highest expected information gain, so the cause list narrows fast.
 - **Robustness.** Likelihoods are softened and clamped, and there is always an "other cause" option. No cause ever reaches 0% or 100%.
 - **Evidence tracking.** Every value in the model is labeled as coming from the literature (45 values from about 12 papers) or as an expert estimate.
-- **120 automated tests** for the Python engine (about 4,100 lines). The web demo uses a JavaScript port of the engine, checked against the Python version.
+
 
 ## Safety
 
