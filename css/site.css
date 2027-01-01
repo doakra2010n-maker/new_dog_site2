@@ -153,3 +153,6 @@ form .btn{justify-self:start}
 .src { margin-top: 14px; overflow-wrap: anywhere; }
 .lang .mode { display: grid; place-items: center; color: var(--ink); }
 .lang .mode:hover { background: color-mix(in srgb, var(--paper) 55%, transparent); }
+/* phone: the name, three languages and the theme button fit in one line */
+@media (max-width: 420px) { .brand { font-size: 22px; } .lang { margin-left: 0; } .lang button { min-width: 40px; font-size: 16px; } }
+@media (max-width: 350px) { .brand { font-size: 19px; } .lang button { min-width: 36px; } }

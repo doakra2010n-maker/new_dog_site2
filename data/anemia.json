@@ -33,7 +33,8 @@
    ],
    "message": {
     "ru": "Коллапс / не может встать — это экстренное состояние.",
-    "en": "Collapse / can't stand up: this is an emergency."
+    "en": "Collapse / can't stand up: this is an emergency.",
+    "uz": "Yiqilib qolgan, o‘rnidan tura olmayapti: bu o‘ta shoshilinch holat."
    }
   },
   {
@@ -44,7 +45,8 @@
    ],
    "message": {
     "ru": "Затруднённое дыхание — экстренное состояние.",
-    "en": "Difficult breathing: this is an emergency."
+    "en": "Difficult breathing: this is an emergency.",
+    "uz": "Nafas olishi qiyin: bu o‘ta shoshilinch holat."
    }
   },
   {
@@ -56,7 +58,8 @@
    ],
    "message": {
     "ru": "Бледные дёсны вместе со слабостью — возможна тяжёлая анемия.",
-    "en": "Pale gums together with weakness: severe anemia is possible."
+    "en": "Pale gums together with weakness: severe anemia is possible.",
+    "uz": "Milklari oqargan va it holsiz: og‘ir anemiya (kamqonlik) bo‘lishi mumkin."
    }
   },
   {
@@ -68,7 +71,8 @@
    ],
    "message": {
     "ru": "Кровотечение/синяки при бледных дёснах — возможна значительная кровопотеря.",
-    "en": "Bleeding/bruising with pale gums: significant blood loss is possible."
+    "en": "Bleeding/bruising with pale gums: significant blood loss is possible.",
+    "uz": "Qon ketishi yoki ko‘karishlar bor va milklar oqargan: it ko‘p qon yo‘qotgan bo‘lishi mumkin."
    }
   },
   {
@@ -80,7 +84,8 @@
    ],
    "message": {
     "ru": "Возможное отравление и кровоточивость — нужен срочный осмотр. Если есть подозрение на крысиный яд, возьмите с собой упаковку и не давайте собаке лекарств без назначения врача.",
-    "en": "Possible poisoning and bleeding: urgent exam needed. If rat poison is suspected, bring the package and don't give the dog any medicine without a vet."
+    "en": "Possible poisoning and bleeding: urgent exam needed. If rat poison is suspected, bring the package and don't give the dog any medicine without a vet.",
+    "uz": "Zaharlanish va qon ketishi ehtimoli bor: shoshilinch ko‘rik kerak. Kalamush zahari deb gumon qilsangiz, uning qutisini olib boring va veterinarsiz itga hech qanday dori bermang."
    }
   },
   {
@@ -92,7 +97,8 @@
    ],
    "message": {
     "ru": "Чёрный стул и бледные дёсны — возможное кровотечение в кишечнике.",
-    "en": "Black stool and pale gums: possible intestinal bleeding."
+    "en": "Black stool and pale gums: possible intestinal bleeding.",
+    "uz": "Najas qora, milklar oqargan: ichakdan qon ketayotgan bo‘lishi mumkin."
    }
   },
   {
@@ -109,7 +115,8 @@
    ],
    "message": {
     "ru": "Больной новорождённый щенок — счёт идёт на часы.",
-    "en": "A sick newborn puppy: every hour counts."
+    "en": "A sick newborn puppy: every hour counts.",
+    "uz": "Yangi tug‘ilgan kuchukcha kasal: har bir soat muhim."
    }
   },
   {
@@ -120,7 +127,8 @@
    ],
    "message": {
     "ru": "Бледные дёсны — осмотр ветеринара сегодня.",
-    "en": "Pale gums: vet exam today."
+    "en": "Pale gums: vet exam today.",
+    "uz": "Milklar oqargan: bugun veterinar ko‘rigi kerak."
    }
   },
   {
@@ -131,7 +139,8 @@
    ],
    "message": {
     "ru": "Желтуха — осмотр ветеринара сегодня.",
-    "en": "Jaundice: vet exam today."
+    "en": "Jaundice: vet exam today.",
+    "uz": "Sarg‘ayish bor: bugun veterinar ko‘rigi kerak."
    }
   },
   {
@@ -142,7 +151,8 @@
    ],
    "message": {
     "ru": "Красная/коричневая моча — осмотр ветеринара сегодня.",
-    "en": "Red/brown urine: vet exam today."
+    "en": "Red/brown urine: vet exam today.",
+    "uz": "Siydik qizil yoki jigarrang: bugun veterinar ko‘rigi kerak."
    }
   },
   {
@@ -153,7 +163,8 @@
    ],
    "message": {
     "ru": "Необъяснимые кровотечения/синяки — осмотр ветеринара сегодня.",
-    "en": "Unexplained bleeding/bruising: vet exam today."
+    "en": "Unexplained bleeding/bruising: vet exam today.",
+    "uz": "Sababsiz qon ketishi yoki ko‘karishlar bor: bugun veterinar ko‘rigi kerak."
    }
   },
   {
@@ -164,7 +175,8 @@
    ],
    "message": {
     "ru": "Возможный контакт с ядом — позвоните ветеринару сейчас, не ждите симптомов (при крысином яде кровотечение появляется не сразу).",
-    "en": "Possible poison contact: call a vet now, don't wait for symptoms (with rat poison, bleeding doesn't start right away)."
+    "en": "Possible poison contact: call a vet now, don't wait for symptoms (with rat poison, bleeding doesn't start right away).",
+    "uz": "It zaharga tekkan bo‘lishi mumkin: belgilarni kutmang, hozir veterinarga qo‘ng‘iroq qiling (kalamush zaharida qon ketishi darhol boshlanmaydi)."
    }
   },
   {
@@ -176,7 +188,8 @@
    ],
    "message": {
     "ru": "Клещи и жар — возможна клещевая инфекция, осмотр сегодня.",
-    "en": "Ticks and fever: possible tick-borne infection, exam today."
+    "en": "Ticks and fever: possible tick-borne infection, exam today.",
+    "uz": "Kana va isitma: kana orqali yuqadigan kasallik bo‘lishi mumkin, bugun ko‘rikdan o‘tkazing."
    }
   },
   {
@@ -189,7 +202,8 @@
    ],
    "message": {
     "ru": "У щенка рвота и понос быстро приводят к обезвоживанию — нужен осмотр врача в тот же день.",
-    "en": "In a puppy, vomiting and diarrhea quickly cause dehydration: a vet exam is needed the same day."
+    "en": "In a puppy, vomiting and diarrhea quickly cause dehydration: a vet exam is needed the same day.",
+    "uz": "Kuchukchada qusish va ich ketishi tez suvsizlanishga olib keladi: shu kunning o‘zida veterinar ko‘rigi kerak."
    }
   },
   {
@@ -201,7 +215,8 @@
    ],
    "message": {
     "ru": "Кровавый понос у щенка — тяжёлое состояние (в том числе вирусные инфекции); нужен врач сегодня.",
-    "en": "Bloody diarrhea in a puppy is serious (including viral infections); see a vet today."
+    "en": "Bloody diarrhea in a puppy is serious (including viral infections); see a vet today.",
+    "uz": "Kuchukchada qonli ich ketishi jiddiy belgi (virusli kasallik ham bo‘lishi mumkin): bugun veterinarga ko‘rsating."
    }
   },
   {
@@ -214,7 +229,8 @@
    ],
    "message": {
     "ru": "Рвота, понос и обезвоживание вместе — нужен осмотр врача в ближайшее время.",
-    "en": "Vomiting, diarrhea and dehydration together: see a vet soon."
+    "en": "Vomiting, diarrhea and dehydration together: see a vet soon.",
+    "uz": "Qusish, ich ketishi va suvsizlanish birga kelgan: tez orada veterinarga ko‘rsating."
    }
   },
   {
@@ -225,26 +241,31 @@
    ],
    "message": {
     "ru": "Щенок младше 3 недель: в этом возрасте состояние ухудшается за часы. К врачу сегодня, даже если признак кажется лёгким. По дороге держите щенка в тепле.",
-    "en": "A puppy under 3 weeks old can get worse within hours. See a vet today, even if the sign looks mild. Keep the puppy warm on the way."
+    "en": "A puppy under 3 weeks old can get worse within hours. See a vet today, even if the sign looks mild. Keep the puppy warm on the way.",
+    "uz": "3 haftaga to‘lmagan kuchukchaning ahvoli bir necha soatda yomonlashishi mumkin. Belgi yengil ko‘rinsa ham, bugun veterinarga ko‘rsating. Yo‘lda kuchukchani issiq tuting."
    }
   }
  ],
  "heads": {
   "emergency": {
    "ru": "ЭКСТРЕННО: поезжайте к ветеринару сейчас.",
-   "en": "EMERGENCY: go to a vet now."
+   "en": "EMERGENCY: go to a vet now.",
+   "uz": "O‘TA SHOSHILINCH: hozir veterinarga olib boring."
   },
   "urgent": {
    "ru": "СРОЧНО: нужен осмотр ветеринара сегодня.",
-   "en": "URGENT: the dog needs a vet exam today."
+   "en": "URGENT: the dog needs a vet exam today.",
+   "uz": "SHOSHILINCH: itni bugun veterinar ko‘rishi kerak."
   },
   "check": {
    "ru": "Покажите собаку ветеринару в ближайшие дни.",
-   "en": "Take the dog to a vet in the next few days."
+   "en": "Take the dog to a vet in the next few days.",
+   "uz": "Itni yaqin kunlarda veterinarga ko‘rsating."
   },
   "watch": {
    "ru": "Срочных признаков не найдено. Наблюдайте; при ухудшении обратитесь к врачу.",
-   "en": "No urgent signs found. Keep watching; if it gets worse, see a vet."
+   "en": "No urgent signs found. Keep watching; if it gets worse, see a vet.",
+   "uz": "Shoshilinch belgilar topilmadi. Kuzatib turing, yomonlashsa veterinarga ko‘rsating."
   }
  },
  "assess": {
@@ -281,7 +302,8 @@
   "internal_bleeding": {
    "name": {
     "ru": "Кровотечение в брюшную полость (гемангиосаркома или другая причина)",
-    "en": "Bleeding into the abdomen (hemangiosarcoma or another cause)"
+    "en": "Bleeding into the abdomen (hemangiosarcoma or another cause)",
+    "uz": "Qorin bo‘shlig‘iga qon ketishi (gemangiosarkoma yoki boshqa sabab)"
    },
    "members": [
     "hemangiosarcoma",
@@ -291,7 +313,8 @@
   "gi_bleeding": {
    "name": {
     "ru": "Кровопотеря из желудочно-кишечного тракта (язва или другая причина)",
-    "en": "Blood loss from the GI tract (ulcer or another cause)"
+    "en": "Blood loss from the GI tract (ulcer or another cause)",
+    "uz": "Oshqozon-ichakdan qon yo‘qotish (yara yoki boshqa sabab)"
    },
    "members": [
     "gi_ulcer",
@@ -302,18 +325,21 @@
  "default_info": {
   "confirm": {
    "ru": "Эти причины снаружи выглядят похоже. Отличить их можно только по анализу крови (общий анализ, мазок, тесты на клещевые инфекции), иногда нужно УЗИ.",
-   "en": "These causes look alike from the outside. Only blood tests can tell them apart (complete blood count, blood smear, tick-borne infection tests), sometimes an ultrasound is needed."
+   "en": "These causes look alike from the outside. Only blood tests can tell them apart (complete blood count, blood smear, tick-borne infection tests), sometimes an ultrasound is needed.",
+   "uz": "Bu sabablar tashqaridan bir-biriga o‘xshaydi. Ularni faqat qon tahlili ajrata oladi (umumiy tahlil, qon surtmasi, kana kasalliklariga testlar), ba’zan UTT (UZI) ham kerak bo‘ladi."
   },
   "home": {
    "ru": "Не давайте лекарства для людей, особенно обезболивающие. Осмотрите собаку на клещей. Запишите, когда заметили бледность или кровь.",
-   "en": "Do not give human medicines, especially painkillers. Check the dog for ticks. Write down when you noticed the paleness or blood."
+   "en": "Do not give human medicines, especially painkillers. Check the dog for ticks. Write down when you noticed the paleness or blood.",
+   "uz": "Odamlar uchun dorilarni, ayniqsa og‘riq qoldiruvchilarni bermang. Itda kana bor-yo‘qligini tekshiring. Oqarish yoki qonni qachon payqaganingizni yozib qo‘ying."
   }
  },
  "questions": {
   "pale_gums": {
    "text": {
     "ru": "Дёсны и язык бледные, белёсые или серые (вместо розовых)",
-    "en": "Gums and tongue are pale, whitish or grey (instead of pink)"
+    "en": "Gums and tongue are pale, whitish or grey (instead of pink)",
+    "uz": "Milk va til oqargan, oqish yoki kulrang (pushti emas)"
    },
    "mode": "visual",
    "kind": "binary"
@@ -321,7 +347,8 @@
   "shock": {
    "text": {
     "ru": "Коллапс: собака падает, не может встать или плохо реагирует на окружающее (не пытайтесь самостоятельно ставить диагноз «шок»).",
-    "en": "Collapse: the dog falls, can't stand up or responds poorly to its surroundings (don't try to diagnose “shock” yourself)."
+    "en": "Collapse: the dog falls, can't stand up or responds poorly to its surroundings (don't try to diagnose “shock” yourself).",
+    "uz": "Yiqilish: it yiqiladi, o‘rnidan tura olmaydi yoki atrofga deyarli e’tibor bermaydi (o‘zingiz “shok” deb tashxis qo‘ymang)."
    },
    "mode": "visual",
    "kind": "binary"
@@ -329,7 +356,8 @@
   "jaundice": {
    "text": {
     "ru": "Белки глаз, дёсны или кожа на животе пожелтели",
-    "en": "The whites of the eyes, gums or belly skin have turned yellow"
+    "en": "The whites of the eyes, gums or belly skin have turned yellow",
+    "uz": "Ko‘z oqi, milk yoki qorin terisi sarg‘aygan"
    },
    "mode": "visual",
    "kind": "binary"
@@ -337,7 +365,8 @@
   "weakness": {
    "text": {
     "ru": "Собака малоподвижна, быстро устаёт, не хочет идти на прогулку",
-    "en": "The dog is inactive, tires quickly, doesn't want to go for walks"
+    "en": "The dog is inactive, tires quickly, doesn't want to go for walks",
+    "uz": "It kam harakat, tez charchaydi, sayrga chiqqisi kelmaydi"
    },
    "mode": "visual",
    "kind": "binary"
@@ -345,7 +374,8 @@
   "loss_of_appetite": {
    "text": {
     "ru": "Собака отказывается от еды — частично или полностью",
-    "en": "The dog refuses food, partly or completely"
+    "en": "The dog refuses food, partly or completely",
+    "uz": "It ovqatdan qisman yoki butunlay bosh tortyapti"
    },
    "mode": "visual",
    "kind": "binary"
@@ -353,7 +383,8 @@
   "fever": {
    "text": {
     "ru": "Температура тела, измеренная термометром, выше 39,5 °C (если температуру не измеряли, пропустите; нос и уши не позволяют надёжно определить жар).",
-    "en": "Body temperature measured with a thermometer is above 39.5 °C (skip if not measured; nose and ears can't reliably show fever)."
+    "en": "Body temperature measured with a thermometer is above 39.5 °C (skip if not measured; nose and ears can't reliably show fever).",
+    "uz": "Termometr bilan o‘lchangan tana harorati 39,5 °C dan yuqori (o‘lchamagan bo‘lsangiz, o‘tkazib yuboring; burun va quloqqa qarab isitmani aniqlab bo‘lmaydi)."
    },
    "mode": "visual",
    "kind": "binary"
@@ -361,7 +392,8 @@
   "bruising_bleeding": {
    "text": {
     "ru": "Есть необъяснимые синяки, кровь из носа, кровоточат дёсны, стул чёрный или на коже/дёснах красные точки (любое кровотечение)",
-    "en": "Unexplained bruises, nosebleeds, bleeding gums, black stool or red dots on skin/gums (any bleeding)"
+    "en": "Unexplained bruises, nosebleeds, bleeding gums, black stool or red dots on skin/gums (any bleeding)",
+    "uz": "Sababsiz ko‘karishlar, burun yoki milkdan qon ketishi, qora najas yoki teri va milkda qizil nuqtalar (har qanday qon ketishi)"
    },
    "mode": "visual",
    "kind": "binary"
@@ -369,7 +401,8 @@
   "exercise_triggered": {
    "text": {
     "ru": "Симптомы (слабость, одышка, моча тёмного цвета) появляются или резко усиливаются после бега, игры или сильного возбуждения",
-    "en": "Symptoms (weakness, shortness of breath, dark urine) appear or get much worse after running, play or strong excitement"
+    "en": "Symptoms (weakness, shortness of breath, dark urine) appear or get much worse after running, play or strong excitement",
+    "uz": "Belgilar (holsizlik, hansirash, to‘q siydik) yugurish, o‘yin yoki kuchli hayajondan keyin paydo bo‘ladi yoki ancha kuchayadi"
    },
    "mode": "visual",
    "kind": "binary"
@@ -377,7 +410,8 @@
   "toxin_exposure": {
    "text": {
     "ru": "Собака могла съесть яд для грызунов, лук, виноград, таблетки, медь, свинец или другие токсичные вещества",
-    "en": "The dog may have eaten rodent poison, onion, grapes, pills, copper, lead or other toxic substances"
+    "en": "The dog may have eaten rodent poison, onion, grapes, pills, copper, lead or other toxic substances",
+    "uz": "It kemiruvchilar zahari, piyoz, uzum, tabletka, mis, qo‘rg‘oshin yoki boshqa zaharli narsa yegan bo‘lishi mumkin"
    },
    "mode": "visual",
    "kind": "binary"
@@ -385,7 +419,8 @@
   "red_urine": {
    "text": {
     "ru": "Моча розовая, красная или коричневая (в том числе с видимой кровью)",
-    "en": "Urine is pink, red or brown (including visible blood)"
+    "en": "Urine is pink, red or brown (including visible blood)",
+    "uz": "Siydik pushti, qizil yoki jigarrang (qon ko‘rinishi ham kiradi)"
    },
    "mode": "visual",
    "kind": "binary"
@@ -393,7 +428,8 @@
   "weight_loss": {
    "text": {
     "ru": "Заметно похудела за короткое время",
-    "en": "Noticeable weight loss over a short time"
+    "en": "Noticeable weight loss over a short time",
+    "uz": "Qisqa vaqtda sezilarli ozish"
    },
    "mode": "visual",
    "kind": "binary"
@@ -401,7 +437,8 @@
   "lymphadenopathy": {
    "text": {
     "ru": "Прощупываются увеличенные лимфоузлы (под челюстью, в паху, подмышками)",
-    "en": "Enlarged lymph nodes can be felt (under the jaw, in the groin, armpits)"
+    "en": "Enlarged lymph nodes can be felt (under the jaw, in the groin, armpits)",
+    "uz": "Kattalashgan limfa tugunlari qo‘lga seziladi (jag‘ ostida, chovda, qo‘ltiqda)"
    },
    "mode": "visual",
    "kind": "binary"
@@ -409,7 +446,8 @@
   "eye_discharge": {
    "text": {
     "ru": "Из глаз текут выделения — слизь, гной или водянистая жидкость",
-    "en": "Eye discharge: mucus, pus or watery fluid"
+    "en": "Eye discharge: mucus, pus or watery fluid",
+    "uz": "Ko‘zdan ajralma: shilimshiq, yiring yoki suv"
    },
    "mode": "visual",
    "kind": "binary"
@@ -417,7 +455,8 @@
   "bloody_diarrhea": {
    "text": {
     "ru": "В кале есть кровь, или стул жидкий с тёмно-красным оттенком",
-    "en": "Blood in the stool, or loose stool with a dark red tint"
+    "en": "Blood in the stool, or loose stool with a dark red tint",
+    "uz": "Najasda qon bor yoki suyuq najas to‘q qizil tusda"
    },
    "mode": "visual",
    "kind": "binary"
@@ -425,7 +464,8 @@
   "spinal_pain": {
    "text": {
     "ru": "Больно трогать спину, сгорблена или не хочет двигаться",
-    "en": "Back is painful to touch, hunched or reluctant to move"
+    "en": "Back is painful to touch, hunched or reluctant to move",
+    "uz": "Belini ushlasa og‘riydi, bukchayib turadi yoki harakat qilgisi kelmaydi"
    },
    "mode": "visual",
    "kind": "binary"
@@ -433,7 +473,8 @@
   "stiffness": {
    "text": {
     "ru": "Двигается скованно, неохотно встаёт",
-    "en": "Moves stiffly, reluctant to get up"
+    "en": "Moves stiffly, reluctant to get up",
+    "uz": "Harakati qotib qolgandek, o‘rnidan turgisi kelmaydi"
    },
    "mode": "visual",
    "kind": "binary"
@@ -441,7 +482,8 @@
   "muscle_loss": {
    "text": {
     "ru": "Мышцы заметно уменьшились, особенно на лапах и спине",
-    "en": "Muscles have visibly shrunk, especially on the legs and back"
+    "en": "Muscles have visibly shrunk, especially on the legs and back",
+    "uz": "Mushaklari ko‘zga tashlanadigan darajada kichraygan, ayniqsa oyoq va belda"
    },
    "mode": "visual",
    "kind": "binary"
@@ -449,7 +491,8 @@
   "vomiting": {
    "text": {
     "ru": "Собаку рвёт — один раз или повторно",
-    "en": "The dog is vomiting, once or repeatedly"
+    "en": "The dog is vomiting, once or repeatedly",
+    "uz": "It bir marta yoki qayta-qayta qusyapti"
    },
    "mode": "visual",
    "kind": "binary"
@@ -457,7 +500,8 @@
   "diarrhea": {
    "text": {
     "ru": "Жидкий стул, диарея",
-    "en": "Loose stool, diarrhea"
+    "en": "Loose stool, diarrhea",
+    "uz": "Suyuq najas, ich ketishi"
    },
    "mode": "visual",
    "kind": "binary"
@@ -465,7 +509,8 @@
   "dyspnea": {
    "text": {
     "ru": "Затруднённое дыхание или одышка в покое",
-    "en": "Difficult breathing or shortness of breath at rest"
+    "en": "Difficult breathing or shortness of breath at rest",
+    "uz": "Tinch turganda nafas olishi qiyin yoki hansiraydi"
    },
    "mode": "visual",
    "kind": "binary"
@@ -473,7 +518,8 @@
   "polyuria_polydipsia": {
    "text": {
     "ru": "Пьёт гораздо больше обычного и очень часто мочится",
-    "en": "Drinks much more than usual and urinates very often"
+    "en": "Drinks much more than usual and urinates very often",
+    "uz": "Odatdagidan ancha ko‘p suv ichadi va juda tez-tez siyadi"
    },
    "mode": "visual",
    "kind": "binary"
@@ -481,7 +527,8 @@
   "dehydration": {
    "text": {
     "ru": "Кожа теряет упругость, дёсны сухие и липкие",
-    "en": "Skin loses elasticity, gums are dry and sticky"
+    "en": "Skin loses elasticity, gums are dry and sticky",
+    "uz": "Teri tarangligini yo‘qotgan, milklar quruq va yopishqoq"
    },
    "mode": "visual",
    "kind": "binary"
@@ -489,7 +536,8 @@
   "nosebleed": {
    "text": {
     "ru": "Спонтанное кровотечение из носа без травмы",
-    "en": "Spontaneous nosebleed without injury"
+    "en": "Spontaneous nosebleed without injury",
+    "uz": "Jarohatsiz, o‘z-o‘zidan burundan qon ketishi"
    },
    "mode": "visual",
    "kind": "binary",
@@ -498,7 +546,8 @@
   "petechiae": {
    "text": {
     "ru": "Мелкие красно-фиолетовые точки или пятна на дёснах или коже (петехии)",
-    "en": "Small red-purple dots or spots on the gums or skin (petechiae)"
+    "en": "Small red-purple dots or spots on the gums or skin (petechiae)",
+    "uz": "Milk yoki terida mayda qizil-binafsha nuqta yoki dog‘lar (petexiyalar)"
    },
    "mode": "visual",
    "kind": "binary",
@@ -507,7 +556,8 @@
   "deep_bruising": {
    "text": {
     "ru": "Обширные синяки или гематомы, в том числе глубокие под кожей",
-    "en": "Large bruises or hematomas, including deep under the skin"
+    "en": "Large bruises or hematomas, including deep under the skin",
+    "uz": "Katta ko‘karish yoki gematomalar, teri ostida chuqurda ham"
    },
    "mode": "visual",
    "kind": "binary",
@@ -516,7 +566,8 @@
   "prolonged_bleed": {
    "text": {
     "ru": "Кровотечение после укола или операции не останавливается долго",
-    "en": "Bleeding after an injection or surgery takes a long time to stop"
+    "en": "Bleeding after an injection or surgery takes a long time to stop",
+    "uz": "Ukol yoki operatsiyadan keyin qon uzoq vaqt to‘xtamaydi"
    },
    "mode": "visual",
    "kind": "binary",
@@ -525,7 +576,8 @@
   "black_stools": {
    "text": {
     "ru": "Стул чёрного цвета (кровь в кишечнике)",
-    "en": "Black stool (blood in the intestine)"
+    "en": "Black stool (blood in the intestine)",
+    "uz": "Qora najas (ichakda qon)"
    },
    "mode": "visual",
    "kind": "binary",
@@ -534,7 +586,8 @@
   "umbilical_bleed": {
    "text": {
     "ru": "Долгое кровотечение из пупка сразу после рождения (у щенка)",
-    "en": "Prolonged bleeding from the navel right after birth (in a puppy)"
+    "en": "Prolonged bleeding from the navel right after birth (in a puppy)",
+    "uz": "Tug‘ilgandan keyin kindikdan uzoq qon ketishi (kuchukchada)"
    },
    "mode": "visual",
    "kind": "binary",
@@ -548,7 +601,8 @@
   "gum_bleeding": {
    "text": {
     "ru": "Дёсны кровоточат сами по себе или при прорезывании зубов",
-    "en": "Gums bleed on their own or during teething"
+    "en": "Gums bleed on their own or during teething",
+    "uz": "Milk o‘z-o‘zidan yoki tish chiqayotganda qonaydi"
    },
    "mode": "visual",
    "kind": "binary",
@@ -557,7 +611,8 @@
   "tick_exposure": {
    "text": {
     "ru": "За последние 1–2 месяца на собаке находили клещей или она бывала там, где много клещей (трава, кусты, природа)",
-    "en": "In the last 1–2 months ticks were found on the dog, or it has been where ticks are common (grass, bushes, countryside)"
+    "en": "In the last 1–2 months ticks were found on the dog, or it has been where ticks are common (grass, bushes, countryside)",
+    "uz": "So‘nggi 1–2 oyda itdan kana topilgan yoki it kana ko‘p joyda bo‘lgan (o‘t, buta, shahar tashqarisi)"
    },
    "mode": "visual",
    "kind": "binary"
@@ -565,33 +620,39 @@
   "age_class": {
    "text": {
     "ru": "Возраст собаки (берётся из профиля)",
-    "en": "Dog's age (taken from the profile)"
+    "en": "Dog's age (taken from the profile)",
+    "uz": "Itning yoshi (profildan olinadi)"
    },
    "mode": "auto",
    "kind": "categorical",
    "options": {
     "neonate": {
      "ru": "новорождённый (до 2–3 недель)",
-     "en": "newborn (up to 2–3 weeks)"
+     "en": "newborn (up to 2–3 weeks)",
+     "uz": "yangi tug‘ilgan (2–3 haftagacha)"
     },
     "puppy": {
      "ru": "щенок / подросток (до 1 года)",
-     "en": "puppy / adolescent (under 1 year)"
+     "en": "puppy / adolescent (under 1 year)",
+     "uz": "kuchukcha / o‘smir (1 yoshgacha)"
     },
     "adult": {
      "ru": "взрослая (1–7 лет)",
-     "en": "adult (1–7 years)"
+     "en": "adult (1–7 years)",
+     "uz": "katta it (1–7 yosh)"
     },
     "senior": {
      "ru": "пожилая (старше 7 лет)",
-     "en": "senior (over 7 years)"
+     "en": "senior (over 7 years)",
+     "uz": "keksa it (7 yoshdan katta)"
     }
    }
   },
   "skin_lesions": {
    "text": {
     "ru": "На коже есть шелушение, облысение, язвы или корки, которые долго не проходят (в том числе длинные закрученные когти)",
-    "en": "Flaking skin, hair loss, sores or crusts that don't heal (including long curled nails)"
+    "en": "Flaking skin, hair loss, sores or crusts that don't heal (including long curled nails)",
+    "uz": "Terisi po‘st tashlaydi, juni to‘kiladi, bitmaydigan yara yoki qaloqlar bor (uzun, bukilgan tirnoqlar ham)"
    },
    "mode": "visual",
    "kind": "binary"
@@ -599,7 +660,8 @@
   "sandfly_exposure": {
    "text": {
     "ru": "Собака живёт или недавно бывала в местности, где встречается лейшманиоз (много москитов, особенно летом и осенью)",
-    "en": "The dog lives in or recently visited an area where leishmaniasis occurs (many sand flies, especially in summer and autumn)"
+    "en": "The dog lives in or recently visited an area where leishmaniasis occurs (many sand flies, especially in summer and autumn)",
+    "uz": "It leyshmanioz uchraydigan hududda yashaydi yoki yaqinda u yerda bo‘lgan (iskabtopar chivinlar ko‘p, ayniqsa yoz va kuzda)"
    },
    "mode": "visual",
    "kind": "binary"
@@ -610,7 +672,8 @@
    "id": "no_anemia",
    "name": {
     "ru": "Нет анемии / причина вне базы",
-    "en": "No anemia / cause outside the database"
+    "en": "No anemia / cause outside the database",
+    "uz": "Anemiya yo‘q / sabab bazada yo‘q"
    },
    "prior": 0.5686,
    "p": {
@@ -696,7 +759,8 @@
    "id": "babesiosis",
    "name": {
     "ru": "Бабезиоз (пироплазмоз)",
-    "en": "Babesiosis (piroplasmosis)"
+    "en": "Babesiosis (piroplasmosis)",
+    "uz": "Babezioz (piroplazmoz)"
    },
    "prior": 0.0228,
    "p": {
@@ -799,7 +863,8 @@
    "id": "ehrlichiosis",
    "name": {
     "ru": "Эрлихиоз / анаплазмоз (клещевая инфекция)",
-    "en": "Ehrlichiosis / anaplasmosis (tick-borne infection)"
+    "en": "Ehrlichiosis / anaplasmosis (tick-borne infection)",
+    "uz": "Erlixioz / anaplazmoz (kana orqali yuqadi)"
    },
    "prior": 0.0171,
    "p": {
@@ -905,7 +970,8 @@
    "id": "imha",
    "name": {
     "ru": "Иммуноопосредованная гемолитическая анемия (IMHA)",
-    "en": "Immune-mediated hemolytic anemia (IMHA)"
+    "en": "Immune-mediated hemolytic anemia (IMHA)",
+    "uz": "Immun gemolitik anemiya (IMHA)"
    },
    "prior": 0.0341,
    "p": {
@@ -1005,7 +1071,8 @@
    "id": "immune_thrombocytopenia",
    "name": {
     "ru": "Иммуноопосредованная тромбоцитопения",
-    "en": "Immune-mediated thrombocytopenia"
+    "en": "Immune-mediated thrombocytopenia",
+    "uz": "Immun trombotsitopeniya"
    },
    "prior": 0.0114,
    "p": {
@@ -1099,7 +1166,8 @@
    "id": "rat_poison",
    "name": {
     "ru": "Отравление крысиным ядом (антикоагулянтные родентициды)",
-    "en": "Rat poison (anticoagulant rodenticide) poisoning"
+    "en": "Rat poison (anticoagulant rodenticide) poisoning",
+    "uz": "Kalamush zahari (antikoagulyant) bilan zaharlanish"
    },
    "prior": 0.0228,
    "p": {
@@ -1197,7 +1265,8 @@
    "id": "blood_loss_acute",
    "name": {
     "ru": "Острая постгеморрагическая анемия",
-    "en": "Acute blood-loss anemia"
+    "en": "Acute blood-loss anemia",
+    "uz": "O‘tkir qon yo‘qotish anemiyasi"
    },
    "prior": 0.0569,
    "p": {
@@ -1283,7 +1352,8 @@
    "id": "blood_loss_chronic",
    "name": {
     "ru": "Хроническая железодефицитная анемия",
-    "en": "Chronic iron-deficiency anemia"
+    "en": "Chronic iron-deficiency anemia",
+    "uz": "Surunkali temir tanqisligi anemiyasi"
    },
    "prior": 0.0341,
    "p": {
@@ -1369,7 +1439,8 @@
    "id": "gi_ulcer",
    "name": {
     "ru": "Язва желудка / ЖКТ (кровотечение)",
-    "en": "Stomach / GI ulcer (bleeding)"
+    "en": "Stomach / GI ulcer (bleeding)",
+    "uz": "Oshqozon-ichak yarasi (qon ketishi bilan)"
    },
    "prior": 0.0228,
    "p": {
@@ -1459,7 +1530,8 @@
    "id": "hemangiosarcoma",
    "name": {
     "ru": "Гемангиосаркома селезёнки (кровотечение в брюшную полость)",
-    "en": "Splenic hemangiosarcoma (bleeding into the abdomen)"
+    "en": "Splenic hemangiosarcoma (bleeding into the abdomen)",
+    "uz": "Taloq gemangiosarkomasi (qorin bo‘shlig‘iga qon ketishi)"
    },
    "prior": 0.0228,
    "p": {
@@ -1545,7 +1617,8 @@
    "id": "lymphoma",
    "name": {
     "ru": "Лимфома (лимфосаркома)",
-    "en": "Lymphoma (lymphosarcoma)"
+    "en": "Lymphoma (lymphosarcoma)",
+    "uz": "Limfoma (limfosarkoma)"
    },
    "prior": 0.0171,
    "p": {
@@ -1639,7 +1712,8 @@
    "id": "kidney_disease",
    "name": {
     "ru": "Анемия при болезни почек",
-    "en": "Anemia of kidney disease"
+    "en": "Anemia of kidney disease",
+    "uz": "Buyrak kasalligidagi anemiya"
    },
    "prior": 0.0341,
    "p": {
@@ -1727,7 +1801,8 @@
    "id": "chronic_disease_anemia",
    "name": {
     "ru": "Анемия хронического заболевания",
-    "en": "Anemia of chronic disease"
+    "en": "Anemia of chronic disease",
+    "uz": "Surunkali kasallikdagi anemiya"
    },
    "prior": 0.0569,
    "p": {
@@ -1813,7 +1888,8 @@
    "id": "leishmaniosis",
    "name": {
     "ru": "Лейшманиоз (висцеральный)",
-    "en": "Leishmaniasis (visceral)"
+    "en": "Leishmaniasis (visceral)",
+    "uz": "Leyshmanioz (visseral)"
    },
    "prior": 0.0114,
    "p": {
@@ -1905,7 +1981,8 @@
    "id": "other_rare",
    "name": {
     "ru": "Другая редкая причина (редкие болезни крови и свёртывания)",
-    "en": "Another rare cause (rare blood and clotting disorders)"
+    "en": "Another rare cause (rare blood and clotting disorders)",
+    "uz": "Boshqa kam uchraydigan sabab (qon va qon ivishining nodir kasalliklari)"
    },
    "prior": 0.0671,
    "p": {

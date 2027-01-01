@@ -15,6 +15,14 @@ Object.assign(TXT.ru, {errMg: 'Укажите, сколько миллиграм
 Object.assign(TXT.en, {errMg: 'Enter the milligrams in one tablet: a number above 0.', wait: 'The result appears here after you press Check.', clinic: 'Find a clinic now'});
 Object.assign(TXT.ru, {src: 'Откуда эти данные:', noKg: 'Вес здесь не нужен: ответ одинаковый для любой собаки.', add: 'Добавить в сводку для врача'});
 Object.assign(TXT.en, {src: 'Where this comes from:', noKg: 'Weight is not needed here: the answer is the same for any dog.', add: 'Add to the summary for the vet'});
+// Uzbek (Latin letters)
+TXT.uz = {toxTitle: "It nimadir yedimi?", toxIntro: "Nima va qancha yeganini kiriting. Sayt shu vazndagi it uchun doza xavfli yoki xavfli emasligini baholaydi.", what: "Nima yegan", dogKg: "Itning vazni, kg",
+  grams: "Necha gramm", pieces: "Necha dona uzum", tablets: "Nechta tabletka", mgTab: "Bitta tabletkada necha milligramm", bar: "Bir plitka shokolad odatda 90–100 g bo‘ladi.", check: "Baholash",
+  toxDisc: "Chegaralar taxminiy, veterinariya qo‘llanmalaridan olingan va hali veterinar tomonidan tekshirilmagan. Veterinar aytmasa, itni o‘zingiz qustirmang. Shubha bo‘lsa, veterinarga qo‘ng‘iroq qiling.",
+  levels: {emergency: "O‘TA SHOSHILINCH: hozir veterinarga olib boring", urgent: "SHOSHILINCH: hoziroq veterinarga qo‘ng‘iroq qiling", call: "Maslahat uchun veterinarga qo‘ng‘iroq qiling", low: "Katta ehtimol bilan xavfli emas"},
+  err: "Itning vazni va miqdorni kiriting.", errKg: "Itning vazni 0,5 dan 100 kg gacha bo‘lishi kerak.", units: {grams: " g", pieces: " dona", tablets: " tabl."},
+  errMg: "Bitta tabletkada necha milligramm borligini kiriting: 0 dan katta son.", wait: "“Baholash” tugmasini bosganingizdan keyin natija shu yerda chiqadi.", clinic: "Hozir klinika topish",
+  src: "Bu ma’lumotlar qayerdan:", noKg: "Bu yerda vazn kerak emas: javob har qanday it uchun bir xil.", add: "Veterinar uchun xulosaga qo‘shish"};
 let t, V, SRC = {}, TOX = null, tf = {food: 'choc_dark', amt: '', mg: null}, shown = false, saved = false;
 // Poisons, bones, xylitol and grapes have one answer whatever the dose, so it is shown right after the choice.
 const instant = () => byId(TOX, tf.food).dose === 'none';

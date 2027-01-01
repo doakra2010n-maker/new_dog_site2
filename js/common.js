@@ -1,16 +1,17 @@
 // Shared helpers for every view.
 
 // ---- Language ----
+const LANGS = ['en', 'ru', 'uz'];
 let LANG = 'en';
-try { const q = new URLSearchParams(location.search).get('lang'), l = q || localStorage.getItem('ct_lang'); if (l === 'ru' || l === 'en') LANG = l; } catch (e) {}
+try { const q = new URLSearchParams(location.search).get('lang'), l = q || localStorage.getItem('ct_lang'); if (LANGS.includes(l)) LANG = l; } catch (e) {}
 
-// Data files keep both languages as {"ru": "...", "en": "..."}.
-// localize() replaces every such pair with the text in the current language.
+// Data files keep every text in all languages: {"ru": "...", "en": "...", "uz": "..."}.
+// localize() replaces every such group with the text in the current language (English if a translation is missing).
 function localize(x) {
   if (Array.isArray(x)) return x.map(localize);
   if (x && typeof x === 'object') {
     const k = Object.keys(x);
-    if (k.length === 2 && 'ru' in x && 'en' in x) return x[LANG];
+    if ('ru' in x && 'en' in x) return x[LANG] ?? x.en;
     const o = {};
     for (const key of k) o[key] = localize(x[key]);
     return o;
@@ -57,7 +58,8 @@ function clearHist() { try { localStorage.removeItem(HIST_KEY); } catch (e) {} }
 
 const SAVED_TXT = {
   ru: {saved: 'Результат добавлен в сводку для врача.', open: 'Открыть сводку'},
-  en: {saved: 'Added to the summary for the vet.', open: 'Open the summary'}};
+  en: {saved: 'Added to the summary for the vet.', open: 'Open the summary'},
+  uz: {saved: "Natija veterinar uchun xulosaga qo‘shildi.", open: "Xulosani ochish"}};
 const savedNote = () => `<p class="saved">${SAVED_TXT[LANG].saved} <a href="#vet">${SAVED_TXT[LANG].open}</a></p>`;
 
 // Every view registers itself here: VIEWS.name = {title(), show(el), click(el, action), input(el), change(el)}

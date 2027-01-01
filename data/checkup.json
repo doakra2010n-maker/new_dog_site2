@@ -9,7 +9,8 @@
    "icon": "🕷",
    "title": {
     "ru": "Клещи после прогулки",
-    "en": "Ticks after walks"
+    "en": "Ticks after walks",
+    "uz": "Sayrdan keyin kana"
    },
    "months": [
     3,
@@ -24,11 +25,13 @@
    ],
    "how_to_check": {
     "ru": "Прощупайте голову, уши, шею, подмышки, пах и между пальцами. Клещ похож на твёрдую бородавку.",
-    "en": "Feel the head, ears, neck, armpits, groin and between the toes. A tick feels like a hard wart."
+    "en": "Feel the head, ears, neck, armpits, groin and between the toes. A tick feels like a hard wart.",
+    "uz": "Boshi, quloqlari, bo‘yni, qo‘ltig‘i, chovi va barmoqlari orasini paypaslang. Kana qo‘lga qattiq so‘galdek seziladi."
    },
    "if_found": {
     "ru": "Удалите клеща клещедёром или пинцетом, выкручивая; не мажьте маслом. Клещи переносят пироплазмоз, поэтому 3 недели каждый день смотрите дёсны и цвет мочи. Вялость, жар, тёмная моча или бледные дёсны — к врачу в тот же день.",
-    "en": "Remove the tick with a tick twister or tweezers by twisting; don't cover it with oil. Ticks carry babesiosis, so check the gums and urine color every day for 3 weeks. Lethargy, fever, dark urine or pale gums: see a vet the same day."
+    "en": "Remove the tick with a tick twister or tweezers by twisting; don't cover it with oil. Ticks carry babesiosis, so check the gums and urine color every day for 3 weeks. Lethargy, fever, dark urine or pale gums: see a vet the same day.",
+    "uz": "Kanani maxsus ilgak yoki pinset bilan burab oling, yog‘ surtmang. Kana babezioz yuqtiradi, shuning uchun 3 hafta davomida har kuni milk va siydik rangini tekshiring. Lanjlik, isitma, to‘q siydik yoki oqargan milk: shu kunning o‘zida veterinarga ko‘rsating."
    }
   },
   {
@@ -36,7 +39,8 @@
    "icon": "🐜",
    "title": {
     "ru": "Блохи",
-    "en": "Fleas"
+    "en": "Fleas",
+    "uz": "Burga"
    },
    "months": [
     4,
@@ -49,11 +53,13 @@
    ],
    "how_to_check": {
     "ru": "Расчешите шерсть у хвоста над белой салфеткой. Чёрные крупинки на мокрой бумаге краснеют.",
-    "en": "Comb the fur near the tail over a white tissue. Black specks turn red on wet paper."
+    "en": "Comb the fur near the tail over a white tissue. Black specks turn red on wet paper.",
+    "uz": "Dum yonidagi junni oq salfetka ustida tarang. Qora donachalar nam qog‘ozda qizaradi."
    },
    "if_found": {
     "ru": "Обработайте всех животных в доме средством, которое подобрал врач, и постирайте лежанку. Если сильный зуд, откройте модуль «Зуд, кожа, уши».",
-    "en": "Treat all pets at home with a product your vet chose and wash the bedding. If itching is strong, open the “Itching, skin, ears” module."
+    "en": "Treat all pets at home with a product your vet chose and wash the bedding. If itching is strong, open the “Itching, skin, ears” module.",
+    "uz": "Uydagi barcha hayvonlarga veterinar tanlagan vositani ishlating va to‘shaklarini yuving. Qichishish kuchli bo‘lsa, “Qichishish, teri, quloq” modulini oching."
    }
   },
   {
@@ -61,7 +67,8 @@
    "icon": "🌾",
    "title": {
     "ru": "Ости травы",
-    "en": "Grass seeds"
+    "en": "Grass seeds",
+    "uz": "O‘t boshoqlari"
    },
    "months": [
     5,
@@ -71,11 +78,13 @@
    ],
    "how_to_check": {
     "ru": "После прогулки по траве проверьте между пальцами, уши и нос.",
-    "en": "After walks in grass, check between the toes, the ears and the nose."
+    "en": "After walks in grass, check between the toes, the ears and the nose.",
+    "uz": "O‘tda sayr qilgandan keyin barmoqlari orasini, quloqlari va burnini tekshiring."
    },
    "if_found": {
     "ru": "Ость, которую видно целиком, можно аккуратно убрать. Если она ушла в кожу или собака трясёт головой или чихает после травы, не трогайте сами — к врачу сегодня или завтра.",
-    "en": "A grass seed you can see completely can be gently removed. If it has gone into the skin, or the dog shakes its head or sneezes after grass, don't touch it: see a vet today or tomorrow."
+    "en": "A grass seed you can see completely can be gently removed. If it has gone into the skin, or the dog shakes its head or sneezes after grass, don't touch it: see a vet today or tomorrow.",
+    "uz": "To‘liq ko‘rinib turgan boshoqni ohista olish mumkin. Teriga kirib ketgan bo‘lsa yoki it o‘tdan keyin boshini silkitsa, aksa ursa, tegmang: bugun yoki ertaga veterinarga ko‘rsating."
    }
   },
   {
@@ -83,7 +92,8 @@
    "icon": "☀️",
    "title": {
     "ru": "Жара",
-    "en": "Heat"
+    "en": "Heat",
+    "uz": "Issiq"
    },
    "months": [
     6,
@@ -92,11 +102,13 @@
    ],
    "how_to_check": {
     "ru": "Приложите ладонь к асфальту на 7 секунд: если руке горячо, лапам тоже. Гуляйте рано утром и вечером, берите воду.",
-    "en": "Put your palm on the asphalt for 7 seconds: if it's too hot for your hand, it's too hot for paws. Walk early in the morning and in the evening, and take water."
+    "en": "Put your palm on the asphalt for 7 seconds: if it's too hot for your hand, it's too hot for paws. Walk early in the morning and in the evening, and take water.",
+    "uz": "Kaftingizni asfaltga 7 soniya qo‘ying: qo‘lingizga issiq bo‘lsa, panjasiga ham issiq. Erta tongda va kechqurun sayr qiling, suv oling."
    },
    "if_found": {
     "ru": "Тяжёлое дыхание, шатается, ярко-красные дёсны после жары — экстренно. Охлаждайте прохладной (не ледяной) водой и сразу везите к врачу.",
-    "en": "Heavy breathing, wobbling, bright red gums after heat: emergency. Cool with cool (not ice-cold) water and drive to a vet immediately."
+    "en": "Heavy breathing, wobbling, bright red gums after heat: emergency. Cool with cool (not ice-cold) water and drive to a vet immediately.",
+    "uz": "Issiqdan keyin og‘ir nafas, gandiraklash, yorqin qizil milk: o‘ta shoshilinch holat. Salqin (muzdek emas) suv bilan soviting va darhol veterinarga olib boring."
    }
   },
   {
@@ -104,7 +116,8 @@
    "icon": "🦟",
    "title": {
     "ru": "Комары",
-    "en": "Mosquitoes"
+    "en": "Mosquitoes",
+    "uz": "Chivinlar"
    },
    "months": [
     5,
@@ -116,11 +129,13 @@
    ],
    "how_to_check": {
     "ru": "Комары переносят дирофиляриоз (сердечного червя). Узнайте у врача, нужна ли профилактика.",
-    "en": "Mosquitoes carry heartworm (dirofilariasis). Ask your vet whether prevention is needed."
+    "en": "Mosquitoes carry heartworm (dirofilariasis). Ask your vet whether prevention is needed.",
+    "uz": "Chivinlar yurak gijjasini (dirofilyarioz) yuqtiradi. Oldini olish kerakmi, veterinardan so‘rang."
    },
    "if_found": {
     "ru": "Если профилактики нет, обсудите её с врачом на ближайшем визите.",
-    "en": "If there is no prevention, discuss it with the vet at the next visit."
+    "en": "If there is no prevention, discuss it with the vet at the next visit.",
+    "uz": "Himoya vositasi ishlatilmayotgan bo‘lsa, keyingi ko‘rikda veterinar bilan gaplashing."
    }
   },
   {
@@ -128,7 +143,8 @@
    "icon": "❄️",
    "title": {
     "ru": "Холод и лапы",
-    "en": "Cold and paws"
+    "en": "Cold and paws",
+    "uz": "Sovuq va panjalar"
    },
    "months": [
     12,
@@ -137,11 +153,13 @@
    ],
    "how_to_check": {
     "ru": "После прогулки вытрите лапы: соль и реагенты раздражают подушечки. Проверьте трещины.",
-    "en": "Wipe the paws after walks: salt and de-icing chemicals irritate the pads. Check for cracks."
+    "en": "Wipe the paws after walks: salt and de-icing chemicals irritate the pads. Check for cracks.",
+    "uz": "Sayrdan keyin panjalarini arting: tuz va muzga qarshi vositalar yostiqchalarni achishtiradi. Yoriqlar bor-yo‘qligini ko‘ring."
    },
    "if_found": {
     "ru": "Промойте трещины тёплой водой и высушите. Если кровоточат или не заживают неделю — покажите врачу.",
-    "en": "Rinse cracks with warm water and dry them. If they bleed or don't heal within a week, show the vet."
+    "en": "Rinse cracks with warm water and dry them. If they bleed or don't heal within a week, show the vet.",
+    "uz": "Yoriqlarni iliq suv bilan yuvib, quriting. Qonasa yoki bir haftada bitmasa, veterinarga ko‘rsating."
    }
   },
   {
@@ -149,7 +167,8 @@
    "icon": "🍫",
    "title": {
     "ru": "Праздничный стол",
-    "en": "Holiday table"
+    "en": "Holiday table",
+    "uz": "Bayram dasturxoni"
    },
    "months": [
     12,
@@ -158,11 +177,13 @@
    ],
    "how_to_check": {
     "ru": "Убедитесь, что собака не достаёт шоколад, виноград, изюм, кости и жвачку с ксилитом.",
-    "en": "Make sure the dog can't reach chocolate, grapes, raisins, bones or xylitol gum."
+    "en": "Make sure the dog can't reach chocolate, grapes, raisins, bones or xylitol gum.",
+    "uz": "It shokolad, uzum, mayiz, suyak yoki ksilitli saqichga yeta olmasligiga ishonch hosil qiling."
    },
    "if_found": {
     "ru": "Если собака съела шоколад, виноград, изюм или ксилит, звоните врачу сразу, даже если она выглядит нормально.",
-    "en": "If the dog ate chocolate, grapes, raisins or xylitol, call a vet right away, even if it looks fine."
+    "en": "If the dog ate chocolate, grapes, raisins or xylitol, call a vet right away, even if it looks fine.",
+    "uz": "It shokolad, uzum, mayiz yoki ksilit yegan bo‘lsa, ahvoli yaxshi ko‘rinsa ham, darhol veterinarga qo‘ng‘iroq qiling."
    }
   },
   {
@@ -170,16 +191,19 @@
    "icon": "👄",
    "title": {
     "ru": "Дёсны",
-    "en": "Gums"
+    "en": "Gums",
+    "uz": "Milklar"
    },
    "months": null,
    "how_to_check": {
     "ru": "Приподнимите губу: норма — розовые и влажные. Нажмите пальцем: цвет возвращается за 2 секунды. Сфотографируйте, чтобы знать «норму» своей собаки.",
-    "en": "Lift the lip: normal gums are pink and moist. Press with a finger: the color returns within 2 seconds. Take a photo so you know your dog's “normal”."
+    "en": "Lift the lip: normal gums are pink and moist. Press with a finger: the color returns within 2 seconds. Take a photo so you know your dog's “normal”.",
+    "uz": "Labini ko‘taring: sog‘lom milk pushti va nam. Barmoq bilan bosing: rangi 2 soniyada qaytadi. Itingizning “me’yori”ni bilish uchun suratga oling."
    },
    "if_found": {
     "ru": "Бледные, жёлтые, синеватые или ярко-красные дёсны — откройте модуль «Бледные дёсны, кровь» или звоните врачу сегодня.",
-    "en": "Pale, yellow, bluish or bright red gums: open the “Pale gums, bleeding” module or call a vet today."
+    "en": "Pale, yellow, bluish or bright red gums: open the “Pale gums, bleeding” module or call a vet today.",
+    "uz": "Milk oqargan, sariq, ko‘kimtir yoki yorqin qizil: “Oqargan milk, qon ketishi” modulini oching yoki bugun veterinarga qo‘ng‘iroq qiling."
    }
   },
   {
@@ -187,16 +211,19 @@
    "icon": "👂",
    "title": {
     "ru": "Уши",
-    "en": "Ears"
+    "en": "Ears",
+    "uz": "Quloqlar"
    },
    "months": null,
    "how_to_check": {
     "ru": "Загляните и понюхайте: норма — светло-розовые, без запаха и грязи.",
-    "en": "Look and smell: normal ears are light pink, with no smell or dirt."
+    "en": "Look and smell: normal ears are light pink, with no smell or dirt.",
+    "uz": "Ko‘ring va hidlang: sog‘lom quloq och pushti, hidsiz va toza."
    },
    "if_found": {
     "ru": "Запах, тёмные крошки или выделения — откройте модуль «Зуд, кожа, уши». Ничего не капайте до осмотра.",
-    "en": "Smell, dark crumbs or discharge: open the “Itching, skin, ears” module. Don't put any drops in before the exam."
+    "en": "Smell, dark crumbs or discharge: open the “Itching, skin, ears” module. Don't put any drops in before the exam.",
+    "uz": "Hid, qora ushoq yoki ajralma bor: “Qichishish, teri, quloq” modulini oching. Ko‘rikdan oldin hech narsa tomizmang."
    }
   },
   {
@@ -204,16 +231,19 @@
    "icon": "✋",
    "title": {
     "ru": "Кожа и шишки",
-    "en": "Skin and lumps"
+    "en": "Skin and lumps",
+    "uz": "Teri va shishlar"
    },
    "months": null,
    "how_to_check": {
     "ru": "Проведите руками по всему телу. Ищите новые шишки, ранки, лысые пятна, корочки.",
-    "en": "Run your hands over the whole body. Look for new lumps, wounds, bald patches, crusts."
+    "en": "Run your hands over the whole body. Look for new lumps, wounds, bald patches, crusts.",
+    "uz": "Butun tanasini qo‘lingiz bilan silab chiqing. Yangi shish, yara, junsiz joy va qaloqlarni qidiring."
    },
    "if_found": {
     "ru": "Новую шишку измерьте и сфотографируйте. Покажите врачу, если она больше горошины, растёт или держится больше месяца.",
-    "en": "Measure and photograph any new lump. Show a vet if it is bigger than a pea, growing, or lasts more than a month."
+    "en": "Measure and photograph any new lump. Show a vet if it is bigger than a pea, growing, or lasts more than a month.",
+    "uz": "Yangi shishni o‘lchang va suratga oling. No‘xatdan katta bo‘lsa, kattalashsa yoki bir oydan ko‘p tursa, veterinarga ko‘rsating."
    }
   },
   {
@@ -221,16 +251,19 @@
    "icon": "👁",
    "title": {
     "ru": "Глаза",
-    "en": "Eyes"
+    "en": "Eyes",
+    "uz": "Ko‘zlar"
    },
    "months": null,
    "how_to_check": {
     "ru": "Норма — чистые и блестящие, без красноты и гноя.",
-    "en": "Normal: clean and shiny, no redness or pus."
+    "en": "Normal: clean and shiny, no redness or pus.",
+    "uz": "Me’yor: toza, yaltiroq, qizarish va yiring yo‘q."
    },
    "if_found": {
     "ru": "Покраснение или гной — к врачу в ближайшие дни. Если глаз внезапно помутнел, болит или собака его не открывает — сегодня.",
-    "en": "Redness or pus: see a vet in the next few days. If an eye suddenly turns cloudy, hurts or the dog won't open it: today."
+    "en": "Redness or pus: see a vet in the next few days. If an eye suddenly turns cloudy, hurts or the dog won't open it: today.",
+    "uz": "Qizarish yoki yiring: yaqin kunlarda veterinarga ko‘rsating. Ko‘z birdan xiralashsa, og‘risa yoki it uni ochmasa: bugun."
    }
   },
   {
@@ -238,16 +271,19 @@
    "icon": "🦷",
    "title": {
     "ru": "Зубы и запах изо рта",
-    "en": "Teeth and breath"
+    "en": "Teeth and breath",
+    "uz": "Tishlar va hid"
    },
    "months": null,
    "how_to_check": {
     "ru": "Посмотрите на задние зубы: есть ли жёлтый или коричневый налёт, сильный запах?",
-    "en": "Look at the back teeth: is there yellow or brown tartar, a strong smell?"
+    "en": "Look at the back teeth: is there yellow or brown tartar, a strong smell?",
+    "uz": "Orqa tishlariga qarang: sariq yoki jigarrang tish toshi, kuchli hid bormi?"
    },
    "if_found": {
     "ru": "Налёт и запах — признак болезни дёсен. Обсудите чистку зубов с врачом на плановом визите.",
-    "en": "Tartar and smell are signs of gum disease. Discuss tooth cleaning with the vet at a routine visit."
+    "en": "Tartar and smell are signs of gum disease. Discuss tooth cleaning with the vet at a routine visit.",
+    "uz": "Tish toshi va hid milk kasalligi belgisi. Navbatdagi ko‘rikda tish tozalashni veterinar bilan gaplashing."
    }
   },
   {
@@ -255,16 +291,19 @@
    "icon": "⚖️",
    "title": {
     "ru": "Вес",
-    "en": "Weight"
+    "en": "Weight",
+    "uz": "Vazn"
    },
    "months": null,
    "how_to_check": {
     "ru": "Рёбра должны легко прощупываться, но не торчать. Сверху видна «талия».",
-    "en": "Ribs should be easy to feel but not stick out. From above you can see a “waist”."
+    "en": "Ribs should be easy to feel but not stick out. From above you can see a “waist”.",
+    "uz": "Qovurg‘alar oson sezilishi, lekin bo‘rtib turmasligi kerak. Tepadan qaraganda “bel” ko‘rinadi."
    },
    "if_found": {
     "ru": "Если рёбра не прощупываются или торчат, обсудите корм с врачом. Быстрое похудение без причины — к врачу.",
-    "en": "If you can't feel the ribs or they stick out, discuss food with the vet. Rapid weight loss for no reason: see a vet."
+    "en": "If you can't feel the ribs or they stick out, discuss food with the vet. Rapid weight loss for no reason: see a vet.",
+    "uz": "Qovurg‘alar sezilmasa yoki bo‘rtib tursa, yemni veterinar bilan gaplashing. Sababsiz tez ozsa, veterinarga ko‘rsating."
    }
   },
   {
@@ -272,16 +311,19 @@
    "icon": "🐾",
    "title": {
     "ru": "Лапы и когти",
-    "en": "Paws and nails"
+    "en": "Paws and nails",
+    "uz": "Panja va tirnoqlar"
    },
    "months": null,
    "how_to_check": {
     "ru": "Когти не стучат по полу, подушечки без трещин, собака не хромает.",
-    "en": "Nails don't click on the floor, pads have no cracks, the dog doesn't limp."
+    "en": "Nails don't click on the floor, pads have no cracks, the dog doesn't limp.",
+    "uz": "Tirnoqlar polda taqillamaydi, yostiqchalarda yoriq yo‘q, it oqsamaydi."
    },
    "if_found": {
     "ru": "Длинные когти подстригите или попросите врача. Хромота дольше 2 дней — к врачу.",
-    "en": "Trim long nails or ask the vet. Limping for more than 2 days: see a vet."
+    "en": "Trim long nails or ask the vet. Limping for more than 2 days: see a vet.",
+    "uz": "Uzun tirnoqlarni oling yoki veterinardan so‘rang. 2 kundan ko‘p oqsasa, veterinarga ko‘rsating."
    }
   },
   {
@@ -289,16 +331,19 @@
    "icon": "🐺",
    "title": {
     "ru": "Укусы и бешенство",
-    "en": "Bites and rabies"
+    "en": "Bites and rabies",
+    "uz": "Tishlash va quturish"
    },
    "months": null,
    "how_to_check": {
     "ru": "Вспомните последний месяц: не кусало ли собаку бродячее или дикое животное (собака, кошка, лиса, шакал, летучая мышь)? Не изменилось ли резко поведение? Проверьте в Профиле, что прививка от бешенства сделана в этом году.",
-    "en": "Think back over the last month: was the dog bitten by a stray or wild animal (dog, cat, fox, jackal, bat)? Has its behaviour changed suddenly? Check in the Profile that the rabies vaccine was given this year."
+    "en": "Think back over the last month: was the dog bitten by a stray or wild animal (dog, cat, fox, jackal, bat)? Has its behaviour changed suddenly? Check in the Profile that the rabies vaccine was given this year.",
+    "uz": "So‘nggi oyni eslang: itni daydi yoki yovvoyi hayvon (it, mushuk, tulki, chiyabo‘ri, ko‘rshapalak) tishlaganmi? Xulqi birdan o‘zgarganmi? Bu yil quturishga qarshi emlanganini Profilda tekshiring."
    },
    "if_found": {
     "ru": "Укус незнакомого животного: промойте рану водой с мылом 15 минут и покажите собаку врачу в тот же день, даже если она привита: врач решит, нужна ли повторная прививка. Если после укуса резко изменилось поведение, течёт слюна или трудно глотать — к врачу сейчас, не трогайте слюну голыми руками. Если собака укусила или поцарапала человека — человеку срочно к врачу.",
-    "en": "Bitten by an unknown animal: wash the wound with soap and water for 15 minutes and take the dog to a vet the same day, even if vaccinated: the vet will decide whether a booster is needed. If after a bite the behaviour changes suddenly, or there is drooling or trouble swallowing, go to a vet now and don't touch the saliva with bare hands. If the dog bit or scratched a person, that person must see a doctor urgently."
+    "en": "Bitten by an unknown animal: wash the wound with soap and water for 15 minutes and take the dog to a vet the same day, even if vaccinated: the vet will decide whether a booster is needed. If after a bite the behaviour changes suddenly, or there is drooling or trouble swallowing, go to a vet now and don't touch the saliva with bare hands. If the dog bit or scratched a person, that person must see a doctor urgently.",
+    "uz": "Notanish hayvon tishlagan bo‘lsa: yarani 15 daqiqa sovun bilan yuving va it emlangan bo‘lsa ham, shu kunning o‘zida veterinarga olib boring: qayta emlash kerakligini veterinar hal qiladi. Tishlangandan keyin xulqi birdan o‘zgarsa, so‘lagi oqsa yoki yutishi qiyinlashsa, hozir veterinarga boring va so‘lagiga yalang‘och qo‘l bilan tegmang. It odamni tishlagan yoki tirnagan bo‘lsa, o‘sha odam zudlik bilan shifokorga borishi kerak."
    }
   }
  ]

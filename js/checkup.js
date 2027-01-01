@@ -13,6 +13,13 @@ const TXT={
   sum:'Check-up summary',nOk:'normal',nBad:'findings',nNa:'not checked',todo:'What to do',allOk:'Nothing worrying found. Next full check in a month.',
   diary:'📒 Diary',diaryTxt:'Coming soon: a history of all check-ups with dates, so after a few months you can see what changed (weight, lumps, gum color).',
   part:(a,b)=>`${a} of ${b} checked. Nothing worrying among them, but it is too early to say all is well.`,left:'Still to check',none:'Nothing has been checked yet. Come back to the list when the dog is with you. If something worries you, use Symptoms.',back:'Back to the list',proto:'Educational prototype. Does not replace a vet.'}};
+// Uzbek (Latin letters)
+TXT.uz = {months: ["Yan", "Fev", "Mar", "Apr", "May", "Iyn", "Iyl", "Avg", "Sen", "Okt", "Noy", "Dek"], ok: "Me’yorda", bad: "Nimadir topdim", na: "Tekshira olmadim",
+  title: "Chek-ap", intro: "Uyda 5–10 daqiqalik qisqa tekshiruv. Kasallikni u itning xulqini o‘zgartirishidan oldin payqashga yordam beradi. Oyiga bir marta, mavsumiy bandlarni esa sayrdan keyin bajaring.",
+  of: "/", season: "Hozir mavsumi", monthly: "Har oy", done: "Tayyor", disc: "Mavsumlar dastlabki ma’lumot, ularni Toshkent veterinarlari bilan aniqlashtirish kerak. Bu tashxis emas.",
+  sum: "Chek-ap natijasi", nOk: "me’yorda", nBad: "topilma", nNa: "tekshirilmagan", todo: "Nima qilish kerak", allOk: "Xavotirli narsa topilmadi. Keyingi to‘liq tekshiruv bir oydan keyin.",
+  diary: "📒 Kundalik", diaryTxt: "Tez orada bu yerda barcha tekshiruvlar tarixi sanalari bilan bo‘ladi: bir necha oydan keyin nima o‘zgargani ko‘rinadi (vazn, shishlar, milk rangi).",
+  part: (a, b) => `${b} tadan ${a} tasi tekshirildi. Ular orasida xavotirli narsa yo‘q, lekin xulosa qilishga hali erta.`, left: "Tekshirish qoldi", none: "Hozircha hech narsa tekshirilmagan. It yoningizda bo‘lganda ro‘yxatga qayting. Sizni biror narsa xavotirga solsa, “Belgilar” bo‘limidan o‘ting.", back: "Ro‘yxatga qaytish", proto: "O‘quv prototipi. Veterinar o‘rnini bosmaydi."};
 let t, V, ITEMS = [], month = new Date().getMonth() + 1, st = {}, summary = false;
 const list = () => ITEMS.filter(x => !x.months || x.months.includes(month));
 function item(x) {

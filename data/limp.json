@@ -30,7 +30,8 @@
    ],
    "message": {
     "ru": "Не может встать, волочит лапы, перелом, сильное кровотечение, после удара машиной или падения: к врачу сейчас. Двигайте собаку как можно меньше, переносите на твёрдой доске или одеяле. Если собака от боли может укусить, аккуратно обмотайте морду бинтом (только если она нормально дышит).",
-    "en": "Can't stand, drags its legs, a broken bone, heavy bleeding, after a car accident or a fall: go to a vet now. Move the dog as little as possible and carry it on a board or blanket. If it may bite from pain, gently wrap a bandage around the muzzle (only if it breathes normally)."
+    "en": "Can't stand, drags its legs, a broken bone, heavy bleeding, after a car accident or a fall: go to a vet now. Move the dog as little as possible and carry it on a board or blanket. If it may bite from pain, gently wrap a bandage around the muzzle (only if it breathes normally).",
+    "uz": "Tura olmaydi, oyoqlarini sudraydi, suyagi singan, qattiq qon ketyapti, mashina urgan yoki yiqilgan: hozir veterinarga boring. Itni iloji boricha kam qimirlating, taxta yoki adyolda ko‘taring. Og‘riqdan tishlashi mumkin bo‘lsa, tumshug‘ini bint bilan ohista o‘rang (faqat normal nafas olayotgan bo‘lsa)."
    }
   },
   {
@@ -41,7 +42,8 @@
    ],
    "message": {
     "ru": "Задние лапы заплетаются: возможна проблема со спиной (грыжа диска). К врачу сегодня. Не давайте прыгать и бегать, носите на руках, поддерживая спину.",
-    "en": "The back legs wobble: this may be a back problem (slipped disc). See a vet today. No jumping or running; carry the dog supporting its back."
+    "en": "The back legs wobble: this may be a back problem (slipped disc). See a vet today. No jumping or running; carry the dog supporting its back.",
+    "uz": "Orqa oyoqlari gandiraklaydi: bu bel muammosi (disk churrasi) bo‘lishi mumkin. Bugun veterinarga ko‘rsating. Sakramasin, yugurmasin; itni belidan tutib ko‘taring."
    }
   },
   {
@@ -52,7 +54,8 @@
    ],
    "message": {
     "ru": "Совсем не наступает на лапу: возможен перелом, вывих или разрыв связки. К врачу сегодня.",
-    "en": "Not putting any weight on the leg: possible fracture, dislocation or torn ligament. See a vet today."
+    "en": "Not putting any weight on the leg: possible fracture, dislocation or torn ligament. See a vet today.",
+    "uz": "Oyog‘ini umuman bosmayapti: sinish, chiqish yoki bog‘lam uzilishi bo‘lishi mumkin. Bugun veterinarga ko‘rsating."
    }
   },
   {
@@ -63,7 +66,8 @@
    ],
    "message": {
     "ru": "Боль в спине или шее: к врачу сегодня или завтра, до этого строгий покой. Если лапы начнут заплетаться — сразу.",
-    "en": "Back or neck pain: see a vet today or tomorrow, with strict rest until then. If the legs start to wobble, go right away."
+    "en": "Back or neck pain: see a vet today or tomorrow, with strict rest until then. If the legs start to wobble, go right away.",
+    "uz": "Bel yoki bo‘yin og‘rig‘i: bugun yoki ertaga veterinarga ko‘rsating, ungacha qat’iy tinchlik. Oyoqlari gandiraklay boshlasa, darhol boring."
    }
   },
   {
@@ -75,7 +79,8 @@
    ],
    "message": {
     "ru": "Хромота, вялость и недавние клещи: возможна инфекция от клеща. К врачу сегодня.",
-    "en": "Limping, lethargy and recent ticks: possibly a tick-borne infection. See a vet today."
+    "en": "Limping, lethargy and recent ticks: possibly a tick-borne infection. See a vet today.",
+    "uz": "Oqsash, lanjlik va yaqinda kana: kana orqali yuqadigan kasallik bo‘lishi mumkin. Bugun veterinarga ko‘rsating."
    }
   },
   {
@@ -86,7 +91,8 @@
    ],
    "message": {
     "ru": "Хромают обе задние лапы: это может быть проблема со спиной. К врачу сегодня, до этого строгий покой.",
-    "en": "Both back legs are affected: this may be a back problem. See a vet today, with strict rest until then."
+    "en": "Both back legs are affected: this may be a back problem. See a vet today, with strict rest until then.",
+    "uz": "Ikkala orqa oyoq oqsayapti: bu bel muammosi bo‘lishi mumkin. Bugun veterinarga ko‘rsating, ungacha qat’iy tinchlik."
    }
   },
   {
@@ -98,7 +104,8 @@
    ],
    "message": {
     "ru": "После травмы лапа опухла: возможна трещина или сильный ушиб. Покажите врачу в ближайшие 1–2 дня, а если опухоль растёт или собака перестала наступать — сегодня.",
-    "en": "The leg is swollen after an injury: there may be a crack or a bad bruise. See a vet in the next 1–2 days, or today if the swelling grows or the dog stops putting weight on it."
+    "en": "The leg is swollen after an injury: there may be a crack or a bad bruise. See a vet in the next 1–2 days, or today if the swelling grows or the dog stops putting weight on it.",
+    "uz": "Jarohatdan keyin oyoq shishgan: suyak darz ketgan yoki qattiq lat yegan bo‘lishi mumkin. 1–2 kun ichida, shish kattalashsa yoki it oyog‘ini bosmay qo‘ysa, bugun veterinarga ko‘rsating."
    }
   },
   {
@@ -109,7 +116,8 @@
    ],
    "message": {
     "ru": "Хромота переходит с лапы на лапу: покажите врачу в ближайшие дни (это бывает при инфекциях после клещей и «болях роста»).",
-    "en": "The limp moves from leg to leg: see a vet in the next few days (this happens with tick-borne infections and “growing pains”)."
+    "en": "The limp moves from leg to leg: see a vet in the next few days (this happens with tick-borne infections and “growing pains”).",
+    "uz": "Oqsash bir oyoqdan boshqasiga o‘tyapti: yaqin kunlarda veterinarga ko‘rsating (kana kasalliklarida va “o‘sish og‘rig‘i”da shunday bo‘ladi)."
    }
   },
   {
@@ -120,7 +128,8 @@
    ],
    "message": {
     "ru": "Собака ещё и вялая или плохо ест: это больше, чем просто растяжение. Покажите врачу в ближайшие дни.",
-    "en": "The dog is also lethargic or eating poorly: this is more than a simple sprain. See a vet in the next few days."
+    "en": "The dog is also lethargic or eating poorly: this is more than a simple sprain. See a vet in the next few days.",
+    "uz": "It lanj yoki yomon yeyapti: bu oddiy cho‘zilishdan jiddiyroq. Yaqin kunlarda veterinarga ko‘rsating."
    }
   },
   {
@@ -131,7 +140,8 @@
    ],
    "message": {
     "ru": "Твёрдая растущая опухоль на кости: покажите врачу в ближайшие дни, нужен рентген. Не ждите, пока пройдёт.",
-    "en": "A hard, growing swelling on the bone: see a vet in the next few days for an X-ray. Don't wait for it to pass."
+    "en": "A hard, growing swelling on the bone: see a vet in the next few days for an X-ray. Don't wait for it to pass.",
+    "uz": "Suyakda qattiq, kattalashayotgan shish: rentgen uchun yaqin kunlarda veterinarga ko‘rsating. O‘zi o‘tishini kutmang."
    }
   },
   {
@@ -140,7 +150,8 @@
    "all": [],
    "message": {
     "ru": "Хромает больше недели или хромота повторяется: покажите врачу в ближайшие дни.",
-    "en": "Limping for more than a week, or it keeps coming back: see a vet in the next few days."
+    "en": "Limping for more than a week, or it keeps coming back: see a vet in the next few days.",
+    "uz": "Bir haftadan ko‘p oqsayapti yoki oqsash takrorlanyapti: yaqin kunlarda veterinarga ko‘rsating."
    },
    "any": [
     "duration=weeks",
@@ -156,7 +167,8 @@
    ],
    "message": {
     "ru": "Хромота у щенка крупной породы: покажите врачу в ближайшие дни, чтобы исключить проблемы роста суставов.",
-    "en": "A limping large-breed puppy: see a vet in the next few days to rule out joint growth problems."
+    "en": "A limping large-breed puppy: see a vet in the next few days to rule out joint growth problems.",
+    "uz": "Yirik zotli kuchukcha oqsayapti: bo‘g‘imlar o‘sishidagi muammo emasligini bilish uchun yaqin kunlarda veterinarga ko‘rsating."
    }
   },
   {
@@ -167,7 +179,8 @@
    ],
    "message": {
     "ru": "Неглубокую колючку можно вынуть пинцетом и промыть водой. Колосок травы не тяните: он может уйти глубже — лучше к врачу.",
-    "en": "A shallow thorn can be removed with tweezers and rinsed with water. Don't pull out a grass seed: it can go deeper; better see a vet."
+    "en": "A shallow thorn can be removed with tweezers and rinsed with water. Don't pull out a grass seed: it can go deeper; better see a vet.",
+    "uz": "Yuza kirgan tikanni pinset bilan olib, suv bilan yuvish mumkin. O‘t boshog‘ini tortmang: u chuqurroq kirib ketishi mumkin, yaxshisi veterinarga ko‘rsating."
    }
   },
   {
@@ -178,7 +191,8 @@
    ],
    "message": {
     "ru": "Сломанный коготь: прижмите чистой салфеткой на 5 минут. Если кровь не останавливается за 10 минут или коготь висит — к врачу сегодня.",
-    "en": "Broken nail: press a clean cloth on it for 5 minutes. If it keeps bleeding after 10 minutes or the nail is hanging, see a vet today."
+    "en": "Broken nail: press a clean cloth on it for 5 minutes. If it keeps bleeding after 10 minutes or the nail is hanging, see a vet today.",
+    "uz": "Tirnoq singan: toza matoni 5 daqiqa bosib turing. 10 daqiqadan keyin ham qon to‘xtamasa yoki tirnoq osilib qolgan bo‘lsa, bugun veterinarga ko‘rsating."
    }
   },
   {
@@ -189,26 +203,31 @@
    ],
    "message": {
     "ru": "Щенок младше 3 недель: в этом возрасте состояние ухудшается за часы. К врачу сегодня, даже если признак кажется лёгким. По дороге держите щенка в тепле.",
-    "en": "A puppy under 3 weeks old can get worse within hours. See a vet today, even if the sign looks mild. Keep the puppy warm on the way."
+    "en": "A puppy under 3 weeks old can get worse within hours. See a vet today, even if the sign looks mild. Keep the puppy warm on the way.",
+    "uz": "3 haftaga to‘lmagan kuchukchaning ahvoli bir necha soatda yomonlashishi mumkin. Belgi yengil ko‘rinsa ham, bugun veterinarga ko‘rsating. Yo‘lda kuchukchani issiq tuting."
    }
   }
  ],
  "heads": {
   "emergency": {
    "ru": "ЭКСТРЕННО: поезжайте к ветеринару сейчас.",
-   "en": "EMERGENCY: go to a vet now."
+   "en": "EMERGENCY: go to a vet now.",
+   "uz": "O‘TA SHOSHILINCH: hozir veterinarga olib boring."
   },
   "urgent": {
    "ru": "СРОЧНО: нужен осмотр ветеринара сегодня.",
-   "en": "URGENT: the dog needs a vet exam today."
+   "en": "URGENT: the dog needs a vet exam today.",
+   "uz": "SHOSHILINCH: itni bugun veterinar ko‘rishi kerak."
   },
   "check": {
    "ru": "Не экстренно. Покажите собаку врачу в ближайшие дни.",
-   "en": "Not an emergency. Take the dog to a vet in the next few days."
+   "en": "Not an emergency. Take the dog to a vet in the next few days.",
+   "uz": "Shoshilinch emas. Itni yaqin kunlarda veterinarga ko‘rsating."
   },
   "watch": {
    "ru": "Опасных признаков не найдено. 1–2 дня покоя: короткие прогулки на поводке, без прыжков и бега. Если не лучше за 2 дня или стало хуже — к врачу.",
-   "en": "No danger signs found. 1–2 days of rest: short walks on a lead, no jumping or running. If not better in 2 days, or it gets worse, see a vet."
+   "en": "No danger signs found. 1–2 days of rest: short walks on a lead, no jumping or running. If not better in 2 days, or it gets worse, see a vet.",
+   "uz": "Xavfli belgilar topilmadi. 1–2 kun tinchlik: tasmada qisqa sayrlar, sakrash va yugurishsiz. 2 kunda yaxshilanmasa yoki yomonlashsa, veterinarga ko‘rsating."
   }
  },
  "clusters": {},
@@ -216,7 +235,8 @@
   "age_class": {
    "text": {
     "ru": "Возраст",
-    "en": "Age"
+    "en": "Age",
+    "uz": "Yoshi"
    },
    "mode": "auto",
    "kind": "categorical",
@@ -230,294 +250,350 @@
   "danger": {
    "text": {
     "ru": "Есть ли что-то из этого: собака не может встать или волочит задние лапы; лапа вывернута под странным углом или видна кость; сильное кровотечение; собаку сбила машина или она упала с высоты?",
-    "en": "Do you see any of these: the dog can't stand or drags its back legs; a leg is at an odd angle or bone is visible; heavy bleeding; the dog was hit by a car or fell from a height?"
+    "en": "Do you see any of these: the dog can't stand or drags its back legs; a leg is at an odd angle or bone is visible; heavy bleeding; the dog was hit by a car or fell from a height?",
+    "uz": "Quyidagilardan biri bormi: it tura olmaydi yoki orqa oyoqlarini sudraydi; oyoq g‘ayritabiiy burchakda yoki suyak ko‘rinib turibdi; qattiq qon ketyapti; itni mashina urgan yoki u balanddan yiqilgan?"
    },
    "short": {
     "ru": "опасные признаки",
-    "en": "danger signs"
+    "en": "danger signs",
+    "uz": "xavfli belgilar"
    },
    "kind": "binary"
   },
   "size": {
    "text": {
     "ru": "Какого размера собака?",
-    "en": "How big is the dog?"
+    "en": "How big is the dog?",
+    "uz": "Itning kattaligi qanday?"
    },
    "short": {
     "ru": "размер",
-    "en": "size"
+    "en": "size",
+    "uz": "kattaligi"
    },
    "kind": "categorical",
    "options": {
     "small": {
      "ru": "Маленькая (до 10 кг)",
-     "en": "Small (under 10 kg)"
+     "en": "Small (under 10 kg)",
+     "uz": "Kichik (10 kg gacha)"
     },
     "medium": {
      "ru": "Средняя (10–25 кг)",
-     "en": "Medium (10–25 kg)"
+     "en": "Medium (10–25 kg)",
+     "uz": "O‘rtacha (10–25 kg)"
     },
     "large": {
      "ru": "Крупная (больше 25 кг)",
-     "en": "Large (over 25 kg)"
+     "en": "Large (over 25 kg)",
+     "uz": "Yirik (25 kg dan ortiq)"
     }
    }
   },
   "onset": {
    "text": {
     "ru": "Как началась хромота?",
-    "en": "How did the limping start?"
+    "en": "How did the limping start?",
+    "uz": "Oqsash qanday boshlandi?"
    },
    "short": {
     "ru": "начало",
-    "en": "onset"
+    "en": "onset",
+    "uz": "boshlanishi"
    },
    "kind": "categorical",
    "options": {
     "sudden": {
      "ru": "Внезапно, сегодня или вчера",
-     "en": "Suddenly, today or yesterday"
+     "en": "Suddenly, today or yesterday",
+     "uz": "Birdan, bugun yoki kecha"
     },
     "gradual": {
      "ru": "Постепенно, за недели",
-     "en": "Gradually, over weeks"
+     "en": "Gradually, over weeks",
+     "uz": "Asta-sekin, bir necha haftada"
     },
     "comes_goes": {
      "ru": "То появляется, то проходит",
-     "en": "It comes and goes"
+     "en": "It comes and goes",
+     "uz": "Goh paydo bo‘ladi, goh yo‘qoladi"
     }
    }
   },
   "trauma": {
    "text": {
     "ru": "Перед этим был ушиб, неудачный прыжок, падение или бурная игра?",
-    "en": "Was there a knock, a bad jump, a fall or rough play just before?"
+    "en": "Was there a knock, a bad jump, a fall or rough play just before?",
+    "uz": "Bundan oldin zarba, noto‘g‘ri sakrash, yiqilish yoki qo‘pol o‘yin bo‘ldimi?"
    },
    "short": {
     "ru": "травма",
-    "en": "injury"
+    "en": "injury",
+    "uz": "jarohat"
    },
    "kind": "binary"
   },
   "weight": {
    "text": {
     "ru": "Наступает ли собака на больную лапу?",
-    "en": "Does the dog put weight on the sore leg?"
+    "en": "Does the dog put weight on the sore leg?",
+    "uz": "It og‘rigan oyog‘ini bosadimi?"
    },
    "short": {
     "ru": "наступает",
-    "en": "weight-bearing"
+    "en": "weight-bearing",
+    "uz": "oyog‘ini bosishi"
    },
    "kind": "categorical",
    "options": {
     "normal": {
      "ru": "Почти нормально, чуть прихрамывает",
-     "en": "Almost normally, a slight limp"
+     "en": "Almost normally, a slight limp",
+     "uz": "Deyarli normal, biroz oqsaydi"
     },
     "partial": {
      "ru": "Наступает осторожно",
-     "en": "Puts weight on it carefully"
+     "en": "Puts weight on it carefully",
+     "uz": "Ehtiyotkorlik bilan bosadi"
     },
     "none": {
      "ru": "Совсем не наступает, держит на весу",
-     "en": "Not at all, holds it up"
+     "en": "Not at all, holds it up",
+     "uz": "Umuman bosmaydi, ko‘tarib yuradi"
     }
    }
   },
   "leg": {
    "text": {
     "ru": "Какая лапа?",
-    "en": "Which leg?"
+    "en": "Which leg?",
+    "uz": "Qaysi oyoq?"
    },
    "short": {
     "ru": "лапа",
-    "en": "leg"
+    "en": "leg",
+    "uz": "oyoq"
    },
    "kind": "categorical",
    "options": {
     "front": {
      "ru": "Передняя",
-     "en": "A front leg"
+     "en": "A front leg",
+     "uz": "Bitta oldingi oyoq"
     },
     "back": {
      "ru": "Одна задняя",
-     "en": "One back leg"
+     "en": "One back leg",
+     "uz": "Bitta orqa oyoq"
     },
     "changes": {
      "ru": "Разные лапы в разные дни",
-     "en": "Different legs on different days"
+     "en": "Different legs on different days",
+     "uz": "Har kuni har xil oyoq"
     },
     "both_back": {
      "ru": "Обе задние",
-     "en": "Both back legs"
+     "en": "Both back legs",
+     "uz": "Ikkala orqa oyoq"
     }
    }
   },
   "licks_paw": {
    "text": {
     "ru": "Часто лижет или грызёт лапу, или не даёт трогать подушечки?",
-    "en": "Does it often lick or chew the paw, or not let you touch the pads?"
+    "en": "Does it often lick or chew the paw, or not let you touch the pads?",
+    "uz": "Panjasini tez-tez yalaydimi, tishlaydimi yoki yostiqchalarini ushlatmaydimi?"
    },
    "short": {
     "ru": "лижет лапу",
-    "en": "licks the paw"
+    "en": "licks the paw",
+    "uz": "panjasini yalaydi"
    },
    "kind": "binary"
   },
   "paw_seen": {
    "text": {
     "ru": "Видна ранка, заноза, колючка или колосок травы на подушечке или между пальцами?",
-    "en": "Can you see a cut, splinter, thorn or grass seed on the pad or between the toes?"
+    "en": "Can you see a cut, splinter, thorn or grass seed on the pad or between the toes?",
+    "uz": "Panja yostiqchasida yoki barmoqlar orasida kesik, zirapcha, tikan yoki o‘t boshog‘i ko‘rinadimi?"
    },
    "short": {
     "ru": "ранка в лапе",
-    "en": "something in the paw"
+    "en": "something in the paw",
+    "uz": "panjada biror narsa bor"
    },
    "kind": "binary"
   },
   "nail_seen": {
    "text": {
     "ru": "Видно сломанный, надорванный или кровоточащий коготь?",
-    "en": "Can you see a broken, torn or bleeding nail?"
+    "en": "Can you see a broken, torn or bleeding nail?",
+    "uz": "Singan, yirtilgan yoki qonayotgan tirnoq bormi?"
    },
    "short": {
     "ru": "сломан коготь",
-    "en": "broken nail"
+    "en": "broken nail",
+    "uz": "singan tirnoq"
    },
    "kind": "binary"
   },
   "swelling": {
    "text": {
     "ru": "Лапа или сустав опухли: толще, чем на другой стороне?",
-    "en": "Is the leg or a joint swollen: thicker than on the other side?"
+    "en": "Is the leg or a joint swollen: thicker than on the other side?",
+    "uz": "Oyoq yoki bo‘g‘im shishganmi: boshqa tomondagidan yo‘g‘onroqmi?"
    },
    "short": {
     "ru": "опухоль",
-    "en": "swelling"
+    "en": "swelling",
+    "uz": "shish"
    },
    "kind": "binary"
   },
   "hard_lump": {
    "text": {
     "ru": "На кости есть твёрдая опухоль, которая растёт и болит?",
-    "en": "Is there a hard swelling on the bone that is growing and painful?"
+    "en": "Is there a hard swelling on the bone that is growing and painful?",
+    "uz": "Suyakda kattalashayotgan va og‘riydigan qattiq shish bormi?"
    },
    "short": {
     "ru": "твёрдая опухоль на кости",
-    "en": "hard lump on the bone"
+    "en": "hard lump on the bone",
+    "uz": "suyakda qattiq shish"
    },
    "kind": "binary"
   },
   "morning_stiff": {
    "text": {
     "ru": "Хромает сильнее после сна или отдыха, а на прогулке «расхаживается»?",
-    "en": "Is the limp worse after sleep or rest, and better once walking?"
+    "en": "Is the limp worse after sleep or rest, and better once walking?",
+    "uz": "Uyqu yoki damdan keyin oqsash kuchayib, yurgach kamayadimi?"
    },
    "short": {
     "ru": "хуже после отдыха",
-    "en": "worse after rest"
+    "en": "worse after rest",
+    "uz": "damdan keyin yomonroq"
    },
    "kind": "binary"
   },
   "skip": {
    "text": {
     "ru": "Иногда на несколько шагов поджимает заднюю лапу, а потом идёт нормально?",
-    "en": "Does it sometimes hold up a back leg for a few steps, then walk normally?"
+    "en": "Does it sometimes hold up a back leg for a few steps, then walk normally?",
+    "uz": "Ba’zan orqa oyog‘ini bir necha qadam ko‘tarib, keyin normal yuradimi?"
    },
    "short": {
     "ru": "подпрыгивает",
-    "en": "skips steps"
+    "en": "skips steps",
+    "uz": "bir necha qadam sakraydi"
    },
    "kind": "binary"
   },
   "sit_out": {
    "text": {
     "ru": "Сидит, отставив одну заднюю лапу в сторону?",
-    "en": "Does it sit with one back leg stuck out to the side?"
+    "en": "Does it sit with one back leg stuck out to the side?",
+    "uz": "O‘tirganda bitta orqa oyog‘ini yon tomonga chiqaradimi?"
    },
    "short": {
     "ru": "лапа в сторону",
-    "en": "leg out to the side"
+    "en": "leg out to the side",
+    "uz": "oyog‘i yon tomonga"
    },
    "kind": "binary"
   },
   "back_pain": {
    "text": {
     "ru": "Горбится, вскрикивает, когда берут на руки или поворачивает голову, не хочет прыгать и подниматься по лестнице?",
-    "en": "Does it hunch, yelp when picked up or turning its head, refuse to jump or climb stairs?"
+    "en": "Does it hunch, yelp when picked up or turning its head, refuse to jump or climb stairs?",
+    "uz": "Bukchayadimi, ko‘targanda yoki boshini burganda chinqiradimi, sakrash yoki zinaga chiqishdan bosh tortadimi?"
    },
    "short": {
     "ru": "боль в спине",
-    "en": "back pain"
+    "en": "back pain",
+    "uz": "bel og‘rig‘i"
    },
    "kind": "binary"
   },
   "wobbly": {
    "text": {
     "ru": "Задние лапы заплетаются или подворачиваются, собака шатается?",
-    "en": "Do the back legs wobble, cross or knuckle over, is the dog unsteady?"
+    "en": "Do the back legs wobble, cross or knuckle over, is the dog unsteady?",
+    "uz": "Orqa oyoqlari gandiraklaydimi, chalishadimi yoki panjasi ostiga bukiladimi, it muvozanatini yo‘qotadimi?"
    },
    "short": {
     "ru": "лапы заплетаются",
-    "en": "wobbly legs"
+    "en": "wobbly legs",
+    "uz": "oyoqlari gandiraklaydi"
    },
    "kind": "binary"
   },
   "fever_tired": {
    "text": {
     "ru": "Собака вялая, плохо ест, кажется горячей?",
-    "en": "Is the dog lethargic, eating poorly, feeling hot?"
+    "en": "Is the dog lethargic, eating poorly, feeling hot?",
+    "uz": "It lanjmi, yomon yeyaptimi, tanasi issiqmi?"
    },
    "short": {
     "ru": "вялость",
-    "en": "lethargy"
+    "en": "lethargy",
+    "uz": "lanjlik"
    },
    "kind": "binary"
   },
   "ticks": {
    "text": {
     "ru": "Снимали с собаки клещей за последний месяц?",
-    "en": "Have you removed ticks from the dog in the last month?"
+    "en": "Have you removed ticks from the dog in the last month?",
+    "uz": "So‘nggi oyda itdan kana olganmisiz?"
    },
    "short": {
     "ru": "клещи",
-    "en": "ticks"
+    "en": "ticks",
+    "uz": "kana"
    },
    "kind": "binary"
   },
   "overweight": {
    "text": {
     "ru": "Собака полная: рёбра трудно прощупать?",
-    "en": "Is the dog overweight: hard to feel the ribs?"
+    "en": "Is the dog overweight: hard to feel the ribs?",
+    "uz": "Itning ortiqcha vazni bormi: qovurg‘asini sezish qiyinmi?"
    },
    "short": {
     "ru": "полная",
-    "en": "overweight"
+    "en": "overweight",
+    "uz": "ortiqcha vazn"
    },
    "kind": "binary"
   },
   "duration": {
    "text": {
     "ru": "Как долго хромает?",
-    "en": "How long has it been limping?"
+    "en": "How long has it been limping?",
+    "uz": "Qancha vaqtdan beri oqsayapti?"
    },
    "short": {
     "ru": "сколько длится",
-    "en": "duration"
+    "en": "duration",
+    "uz": "davomiyligi"
    },
    "kind": "categorical",
    "options": {
     "hours": {
      "ru": "Меньше суток",
-     "en": "Less than a day"
+     "en": "Less than a day",
+     "uz": "Bir kundan kam"
     },
     "days": {
      "ru": "1–7 дней",
-     "en": "1–7 days"
+     "en": "1–7 days",
+     "uz": "1–7 kun"
     },
     "weeks": {
      "ru": "Больше недели",
-     "en": "More than a week"
+     "en": "More than a week",
+     "uz": "Bir haftadan ko‘p"
     }
    }
   }
@@ -527,16 +603,19 @@
    "id": "paw",
    "name": {
     "ru": "Ранка, заноза или колючка в лапе",
-    "en": "Cut, splinter or thorn in the paw"
+    "en": "Cut, splinter or thorn in the paw",
+    "uz": "Panjada kesik, zirapcha yoki tikan"
    },
    "prior": 0.17,
    "confirm": {
     "ru": "Осмотр лапы, удаление занозы или ости, обработка ранки.",
-    "en": "Exam of the paw, removal of the splinter or grass seed, wound cleaning."
+    "en": "Exam of the paw, removal of the splinter or grass seed, wound cleaning.",
+    "uz": "Panjani ko‘rish, zirapcha yoki o‘t boshog‘ini olish, yarani tozalash."
    },
    "home": {
     "ru": "Осмотрите подушечки и кожу между пальцами при хорошем свете. Неглубокую колючку можно вынуть пинцетом, потом промыть водой. Ость (колосок травы) не тяните: она может уйти глубже. Если лапа опухла, горячая или есть гной — к врачу. Не давайте обезболивающие для людей (ибупрофен, парацетамол, аспирин): они ядовиты для собак.",
-    "en": "Check the pads and the skin between the toes in good light. A shallow thorn can be removed with tweezers, then rinse with water. Don't pull out a grass seed: it can go deeper. If the paw is swollen, hot or has pus, see a vet. Don't give human painkillers (ibuprofen, paracetamol, aspirin): they are poisonous to dogs."
+    "en": "Check the pads and the skin between the toes in good light. A shallow thorn can be removed with tweezers, then rinse with water. Don't pull out a grass seed: it can go deeper. If the paw is swollen, hot or has pus, see a vet. Don't give human painkillers (ibuprofen, paracetamol, aspirin): they are poisonous to dogs.",
+    "uz": "Yaxshi yorug‘likda yostiqchalar va barmoqlar orasini ko‘ring. Yuza kirgan tikanni pinset bilan olib, suv bilan yuvish mumkin. O‘t boshog‘ini tortmang: u chuqurroq kirib ketishi mumkin. Panja shishgan, issiq yoki yiringli bo‘lsa, veterinarga ko‘rsating. Odamlar uchun og‘riq qoldiruvchi dorilarni (ibuprofen, paratsetamol, aspirin) bermang: ular it uchun zaharli."
    },
    "p": {
     "age_class": {
@@ -618,16 +697,19 @@
    "id": "nail",
    "name": {
     "ru": "Сломанный или надорванный коготь",
-    "en": "Broken or torn nail"
+    "en": "Broken or torn nail",
+    "uz": "Singan yoki yirtilgan tirnoq"
    },
    "prior": 0.08,
    "confirm": {
     "ru": "Осмотр, укорачивание или удаление сломанной части когтя.",
-    "en": "Exam, trimming or removing the broken part of the nail."
+    "en": "Exam, trimming or removing the broken part of the nail.",
+    "uz": "Ko‘rik, tirnoqning singan qismini kesish yoki olib tashlash."
    },
    "home": {
     "ru": "Если кровит, прижмите чистой салфеткой на 5 минут, можно присыпать крахмалом. Если кровь не останавливается за 10 минут или коготь висит — к врачу сегодня. Не давайте обезболивающие для людей (ибупрофен, парацетамол, аспирин): они ядовиты для собак.",
-    "en": "If it bleeds, press a clean cloth on it for 5 minutes; cornstarch can help. If it keeps bleeding after 10 minutes or the nail is hanging, see a vet today. Don't give human painkillers (ibuprofen, paracetamol, aspirin): they are poisonous to dogs."
+    "en": "If it bleeds, press a clean cloth on it for 5 minutes; cornstarch can help. If it keeps bleeding after 10 minutes or the nail is hanging, see a vet today. Don't give human painkillers (ibuprofen, paracetamol, aspirin): they are poisonous to dogs.",
+    "uz": "Qonasa, toza matoni 5 daqiqa bosib turing, makkajo‘xori kraxmali ham yordam beradi. 10 daqiqadan keyin ham qon to‘xtamasa yoki tirnoq osilib qolgan bo‘lsa, bugun veterinarga ko‘rsating. Odamlar uchun og‘riq qoldiruvchi dorilarni (ibuprofen, paratsetamol, aspirin) bermang: ular it uchun zaharli."
    },
    "p": {
     "age_class": {
@@ -709,16 +791,19 @@
    "id": "sprain",
    "name": {
     "ru": "Растяжение или ушиб",
-    "en": "Sprain, strain or bruise"
+    "en": "Sprain, strain or bruise",
+    "uz": "Cho‘zilish yoki lat yeyish"
    },
    "prior": 0.2,
    "confirm": {
     "ru": "Осмотр и прощупывание лапы; если не проходит, рентген.",
-    "en": "Exam and feeling the leg; an X-ray if it doesn't pass."
+    "en": "Exam and feeling the leg; an X-ray if it doesn't pass.",
+    "uz": "Ko‘rik va oyoqni paypaslash; o‘tmasa, rentgen."
    },
    "home": {
     "ru": "1–2 дня покоя: только короткие прогулки на поводке, без прыжков, лестниц и бега. Если не лучше за 2 дня или собака совсем перестала наступать на лапу — к врачу. Не давайте обезболивающие для людей (ибупрофен, парацетамол, аспирин): они ядовиты для собак.",
-    "en": "1–2 days of rest: only short walks on a lead, no jumping, stairs or running. If not better in 2 days, or the dog stops putting weight on the leg, see a vet. Don't give human painkillers (ibuprofen, paracetamol, aspirin): they are poisonous to dogs."
+    "en": "1–2 days of rest: only short walks on a lead, no jumping, stairs or running. If not better in 2 days, or the dog stops putting weight on the leg, see a vet. Don't give human painkillers (ibuprofen, paracetamol, aspirin): they are poisonous to dogs.",
+    "uz": "1–2 kun tinchlik: faqat tasmada qisqa sayrlar, sakrash, zina va yugurishsiz. 2 kunda yaxshilanmasa yoki it oyog‘ini bosmay qo‘ysa, veterinarga ko‘rsating. Odamlar uchun og‘riq qoldiruvchi dorilarni (ibuprofen, paratsetamol, aspirin) bermang: ular it uchun zaharli."
    },
    "p": {
     "age_class": {
@@ -800,16 +885,19 @@
    "id": "fracture",
    "name": {
     "ru": "Перелом или вывих",
-    "en": "Fracture or dislocation"
+    "en": "Fracture or dislocation",
+    "uz": "Sinish yoki chiqish"
    },
    "prior": 0.04,
    "confirm": {
     "ru": "Рентген; лечение зависит от перелома (шина, операция).",
-    "en": "X-ray; treatment depends on the break (splint, surgery)."
+    "en": "X-ray; treatment depends on the break (splint, surgery).",
+    "uz": "Rentgen; davolash sinish turiga bog‘liq (shina, operatsiya)."
    },
    "home": {
     "ru": "Двигайте собаку как можно меньше. Не пытайтесь вправить лапу. Переносите на твёрдой доске или одеяле и сразу везите к врачу. Не давайте обезболивающие для людей (ибупрофен, парацетамол, аспирин): они ядовиты для собак.",
-    "en": "Move the dog as little as possible. Don't try to straighten the leg. Carry it on a board or blanket and go to a vet right away. Don't give human painkillers (ibuprofen, paracetamol, aspirin): they are poisonous to dogs."
+    "en": "Move the dog as little as possible. Don't try to straighten the leg. Carry it on a board or blanket and go to a vet right away. Don't give human painkillers (ibuprofen, paracetamol, aspirin): they are poisonous to dogs.",
+    "uz": "Itni iloji boricha kam qimirlating. Oyog‘ini to‘g‘rilashga urinmang. Taxta yoki adyolda ko‘tarib, darhol veterinarga boring. Odamlar uchun og‘riq qoldiruvchi dorilarni (ibuprofen, paratsetamol, aspirin) bermang: ular it uchun zaharli."
    },
    "p": {
     "age_class": {
@@ -892,16 +980,19 @@
    "id": "ccl",
    "name": {
     "ru": "Разрыв связки колена (крестообразной)",
-    "en": "Torn knee ligament (cruciate)"
+    "en": "Torn knee ligament (cruciate)",
+    "uz": "Tizza xochsimon bog‘lamining uzilishi"
    },
    "prior": 0.09,
    "confirm": {
     "ru": "Специальная проба колена («выдвижной ящик»), рентген.",
-    "en": "A special knee test (the “drawer test”), X-ray."
+    "en": "A special knee test (the “drawer test”), X-ray.",
+    "uz": "Tizzaning maxsus tekshiruvi (“tortma testi”), rentgen."
    },
    "home": {
     "ru": "Строгий покой и прогулки только на поводке до визита к врачу. Если собака полная, снижение веса сильно помогает суставам. Не давайте обезболивающие для людей (ибупрофен, парацетамол, аспирин): они ядовиты для собак.",
-    "en": "Strict rest and lead-only walks until the vet visit. If the dog is overweight, losing weight helps the joints a lot. Don't give human painkillers (ibuprofen, paracetamol, aspirin): they are poisonous to dogs."
+    "en": "Strict rest and lead-only walks until the vet visit. If the dog is overweight, losing weight helps the joints a lot. Don't give human painkillers (ibuprofen, paracetamol, aspirin): they are poisonous to dogs.",
+    "uz": "Veterinar ko‘rguncha qat’iy tinchlik, faqat tasmada sayr. Ortiqcha vazni bo‘lsa, ozish bo‘g‘imlarga katta yordam beradi. Odamlar uchun og‘riq qoldiruvchi dorilarni (ibuprofen, paratsetamol, aspirin) bermang: ular it uchun zaharli."
    },
    "p": {
     "age_class": {
@@ -983,16 +1074,19 @@
    "id": "patella",
    "name": {
     "ru": "Вывих коленной чашечки (пателла)",
-    "en": "Slipping kneecap (patellar luxation)"
+    "en": "Slipping kneecap (patellar luxation)",
+    "uz": "Tizza qopqog‘ining chiqishi (patella)"
    },
    "prior": 0.07,
    "confirm": {
     "ru": "Прощупывание колена: врач проверит, выскакивает ли чашечка.",
-    "en": "Feeling the knee: the vet checks whether the kneecap slips out."
+    "en": "Feeling the knee: the vet checks whether the kneecap slips out.",
+    "uz": "Tizzani paypaslash: veterinar tizza qopqog‘i siljishini tekshiradi."
    },
    "home": {
     "ru": "Если собака подпрыгивает несколько шагов и потом идёт нормально, это не срочно, но покажите врачу в ближайшие недели. Поддерживайте нормальный вес, избегайте прыжков с дивана. Не давайте обезболивающие для людей (ибупрофен, парацетамол, аспирин): они ядовиты для собак.",
-    "en": "If the dog hops for a few steps and then walks normally, it is not urgent, but see a vet in the next few weeks. Keep a healthy weight and avoid jumping off the sofa. Don't give human painkillers (ibuprofen, paracetamol, aspirin): they are poisonous to dogs."
+    "en": "If the dog hops for a few steps and then walks normally, it is not urgent, but see a vet in the next few weeks. Keep a healthy weight and avoid jumping off the sofa. Don't give human painkillers (ibuprofen, paracetamol, aspirin): they are poisonous to dogs.",
+    "uz": "It bir necha qadam sakrab, keyin normal yursa, bu shoshilinch emas, lekin yaqin haftalarda veterinarga ko‘rsating. Vaznini me’yorda saqlang, divandan sakratmang. Odamlar uchun og‘riq qoldiruvchi dorilarni (ibuprofen, paratsetamol, aspirin) bermang: ular it uchun zaharli."
    },
    "p": {
     "age_class": {
@@ -1074,16 +1168,19 @@
    "id": "dysplasia",
    "name": {
     "ru": "Дисплазия тазобедренного или локтевого сустава",
-    "en": "Hip or elbow dysplasia"
+    "en": "Hip or elbow dysplasia",
+    "uz": "Chanoq-son yoki tirsak bo‘g‘imi displaziyasi"
    },
    "prior": 0.05,
    "confirm": {
     "ru": "Осмотр суставов и рентген.",
-    "en": "Joint exam and X-rays."
+    "en": "Joint exam and X-rays.",
+    "uz": "Bo‘g‘imlarni ko‘rish va rentgen."
    },
    "home": {
     "ru": "Умеренные прогулки по мягкой земле, плавание полезно, нормальный вес. Не заставляйте долго бегать. Покажите врачу в ближайшие недели. Не давайте обезболивающие для людей (ибупрофен, парацетамол, аспирин): они ядовиты для собак.",
-    "en": "Moderate walks on soft ground, swimming helps, keep a healthy weight. Don't force long runs. See a vet in the next few weeks. Don't give human painkillers (ibuprofen, paracetamol, aspirin): they are poisonous to dogs."
+    "en": "Moderate walks on soft ground, swimming helps, keep a healthy weight. Don't force long runs. See a vet in the next few weeks. Don't give human painkillers (ibuprofen, paracetamol, aspirin): they are poisonous to dogs.",
+    "uz": "Yumshoq yerda me’yoriy sayr, suzish foydali, vaznini me’yorda saqlang. Uzoq yugurtirmang. Yaqin haftalarda veterinarga ko‘rsating. Odamlar uchun og‘riq qoldiruvchi dorilarni (ibuprofen, paratsetamol, aspirin) bermang: ular it uchun zaharli."
    },
    "p": {
     "age_class": {
@@ -1165,16 +1262,19 @@
    "id": "arthritis",
    "name": {
     "ru": "Артроз (износ суставов)",
-    "en": "Arthritis (joint wear)"
+    "en": "Arthritis (joint wear)",
+    "uz": "Artroz (bo‘g‘imlarning yeyilishi)"
    },
    "prior": 0.12,
    "confirm": {
     "ru": "Осмотр суставов, иногда рентген; врач подберёт обезболивающее для собак.",
-    "en": "Joint exam, sometimes X-rays; the vet chooses a dog-safe painkiller."
+    "en": "Joint exam, sometimes X-rays; the vet chooses a dog-safe painkiller.",
+    "uz": "Bo‘g‘imlarni ko‘rish, ba’zan rentgen; it uchun xavfsiz og‘riq qoldiruvchini veterinar tanlaydi."
    },
    "home": {
     "ru": "Короткие, но частые прогулки, мягкая лежанка в тёплом месте, коврики на скользком полу, нормальный вес. Не давайте обезболивающие для людей (ибупрофен, парацетамол, аспирин): они ядовиты для собак.",
-    "en": "Short but frequent walks, a soft bed in a warm place, rugs on slippery floors, a healthy weight. Don't give human painkillers (ibuprofen, paracetamol, aspirin): they are poisonous to dogs."
+    "en": "Short but frequent walks, a soft bed in a warm place, rugs on slippery floors, a healthy weight. Don't give human painkillers (ibuprofen, paracetamol, aspirin): they are poisonous to dogs.",
+    "uz": "Qisqa, lekin tez-tez sayr, issiq joyda yumshoq to‘shak, sirpanchiq polga gilamcha, me’yoriy vazn. Odamlar uchun og‘riq qoldiruvchi dorilarni (ibuprofen, paratsetamol, aspirin) bermang: ular it uchun zaharli."
    },
    "p": {
     "age_class": {
@@ -1256,16 +1356,19 @@
    "id": "pano",
    "name": {
     "ru": "«Боли роста» у крупных щенков (паностит)",
-    "en": "“Growing pains” in large puppies (panosteitis)"
+    "en": "“Growing pains” in large puppies (panosteitis)",
+    "uz": "Yirik kuchukchalardagi “o‘sish og‘rig‘i” (panosteit)"
    },
    "prior": 0.02,
    "confirm": {
     "ru": "Осмотр (болят кости при надавливании), рентген.",
-    "en": "Exam (bones hurt when pressed), X-ray."
+    "en": "Exam (bones hurt when pressed), X-ray.",
+    "uz": "Ko‘rik (bosganda suyaklar og‘riydi), rentgen."
    },
    "home": {
     "ru": "Обычно проходит с возрастом, но врач должен исключить другие причины. Меньше бега и прыжков, пока болит. Не давайте обезболивающие для людей (ибупрофен, парацетамол, аспирин): они ядовиты для собак.",
-    "en": "It usually passes with age, but a vet should rule out other causes. Less running and jumping while it hurts. Don't give human painkillers (ibuprofen, paracetamol, aspirin): they are poisonous to dogs."
+    "en": "It usually passes with age, but a vet should rule out other causes. Less running and jumping while it hurts. Don't give human painkillers (ibuprofen, paracetamol, aspirin): they are poisonous to dogs.",
+    "uz": "Odatda yosh o‘tishi bilan ketadi, lekin veterinar boshqa sabablar yo‘qligini tekshirishi kerak. Og‘rib turganda kamroq yugursin va sakrasin. Odamlar uchun og‘riq qoldiruvchi dorilarni (ibuprofen, paratsetamol, aspirin) bermang: ular it uchun zaharli."
    },
    "p": {
     "age_class": {
@@ -1347,16 +1450,19 @@
    "id": "bone_tumor",
    "name": {
     "ru": "Опухоль кости",
-    "en": "Bone tumor"
+    "en": "Bone tumor",
+    "uz": "Suyak o‘smasi"
    },
    "prior": 0.015,
    "confirm": {
     "ru": "Рентген, иногда биопсия.",
-    "en": "X-ray, sometimes a biopsy."
+    "en": "X-ray, sometimes a biopsy.",
+    "uz": "Rentgen, ba’zan biopsiya."
    },
    "home": {
     "ru": "Покажите врачу в ближайшие дни, не ждите, пока «пройдёт». Берегите лапу от нагрузок. Не давайте обезболивающие для людей (ибупрофен, парацетамол, аспирин): они ядовиты для собак.",
-    "en": "See a vet in the next few days; don't wait for it to pass. Protect the leg from strain. Don't give human painkillers (ibuprofen, paracetamol, aspirin): they are poisonous to dogs."
+    "en": "See a vet in the next few days; don't wait for it to pass. Protect the leg from strain. Don't give human painkillers (ibuprofen, paracetamol, aspirin): they are poisonous to dogs.",
+    "uz": "Yaqin kunlarda veterinarga ko‘rsating, o‘zi o‘tishini kutmang. Oyoqni zo‘riqishdan asrang. Odamlar uchun og‘riq qoldiruvchi dorilarni (ibuprofen, paratsetamol, aspirin) bermang: ular it uchun zaharli."
    },
    "p": {
     "age_class": {
@@ -1438,16 +1544,19 @@
    "id": "spine",
    "name": {
     "ru": "Проблема со спиной или шеей (грыжа диска)",
-    "en": "Back or neck problem (slipped disc)"
+    "en": "Back or neck problem (slipped disc)",
+    "uz": "Bel yoki bo‘yin muammosi (disk churrasi)"
    },
    "prior": 0.05,
    "confirm": {
     "ru": "Неврологический осмотр, рентген или МРТ.",
-    "en": "Neurological exam, X-ray or MRI."
+    "en": "Neurological exam, X-ray or MRI.",
+    "uz": "Nevrologik ko‘rik, rentgen yoki MRT."
    },
    "home": {
     "ru": "Строгий покой, никаких прыжков и лестниц, носите на руках, поддерживая спину и попу. Если лапы начнут заплетаться или собака перестанет вставать — к врачу сразу. Не давайте обезболивающие для людей (ибупрофен, парацетамол, аспирин): они ядовиты для собак.",
-    "en": "Strict rest, no jumping or stairs, carry the dog supporting the back and rear. If the legs start to wobble or the dog can't stand, go to a vet right away. Don't give human painkillers (ibuprofen, paracetamol, aspirin): they are poisonous to dogs."
+    "en": "Strict rest, no jumping or stairs, carry the dog supporting the back and rear. If the legs start to wobble or the dog can't stand, go to a vet right away. Don't give human painkillers (ibuprofen, paracetamol, aspirin): they are poisonous to dogs.",
+    "uz": "Qat’iy tinchlik, sakrash va zinasiz, itni beli va orqasidan tutib ko‘taring. Oyoqlari gandiraklay boshlasa yoki it tura olmasa, darhol veterinarga boring. Odamlar uchun og‘riq qoldiruvchi dorilarni (ibuprofen, paratsetamol, aspirin) bermang: ular it uchun zaharli."
    },
    "p": {
     "age_class": {
@@ -1529,16 +1638,19 @@
    "id": "tick_inf",
    "name": {
     "ru": "Инфекция после клеща (боль в суставах)",
-    "en": "Infection after a tick bite (joint pain)"
+    "en": "Infection after a tick bite (joint pain)",
+    "uz": "Kana chaqqandan keyingi infeksiya (bo‘g‘im og‘rig‘i)"
    },
    "prior": 0.025,
    "confirm": {
     "ru": "Анализ крови на инфекции, переносимые клещами.",
-    "en": "Blood test for tick-borne infections."
+    "en": "Blood test for tick-borne infections.",
+    "uz": "Kana orqali yuqadigan kasalliklarga qon tahlili."
    },
    "home": {
     "ru": "Покажите врачу сегодня или завтра. Осмотрите собаку на клещей; регулярно обрабатывайте от клещей. Не давайте обезболивающие для людей (ибупрофен, парацетамол, аспирин): они ядовиты для собак.",
-    "en": "See a vet today or tomorrow. Check the dog for ticks; use tick protection regularly. Don't give human painkillers (ibuprofen, paracetamol, aspirin): they are poisonous to dogs."
+    "en": "See a vet today or tomorrow. Check the dog for ticks; use tick protection regularly. Don't give human painkillers (ibuprofen, paracetamol, aspirin): they are poisonous to dogs.",
+    "uz": "Bugun yoki ertaga veterinarga ko‘rsating. Itda kana bor-yo‘qligini tekshiring, kanaga qarshi vositani muntazam ishlating. Odamlar uchun og‘riq qoldiruvchi dorilarni (ibuprofen, paratsetamol, aspirin) bermang: ular it uchun zaharli."
    },
    "p": {
     "age_class": {
@@ -1620,7 +1732,8 @@
    "id": "other",
    "name": {
     "ru": "Другая причина (нет в этом модуле)",
-    "en": "Another cause (not in this module)"
+    "en": "Another cause (not in this module)",
+    "uz": "Boshqa sabab (bu modulda yo‘q)"
    },
    "prior": 0.07,
    "p": {

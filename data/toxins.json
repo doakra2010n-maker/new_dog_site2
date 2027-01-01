@@ -8,14 +8,16 @@
    "id": "choc_milk",
    "name": {
     "ru": "Молочный шоколад",
-    "en": "Milk chocolate"
+    "en": "Milk chocolate",
+    "uz": "Sutli shokolad"
    },
    "amount": "grams",
    "dose": "mg_per_kg",
    "mg_per_unit": 2.4,
    "dose_label": {
     "ru": "мг/кг метилксантинов (теобромин и кофеин)",
-    "en": "mg/kg of methylxanthines (theobromine and caffeine)"
+    "en": "mg/kg of methylxanthines (theobromine and caffeine)",
+    "uz": "mg/kg metilksantinlar (teobromin va kofein)"
    },
    "levels": [
     {
@@ -23,7 +25,8 @@
      "level": "call",
      "message": {
       "ru": "Обычно без серьёзных симптомов, но может быть рвота или понос. Следите 24 часа: беспокойство, частое дыхание, дрожь — звоните врачу.",
-      "en": "Usually no serious symptoms, but vomiting or diarrhea may occur. Watch for 24 hours: restlessness, fast breathing, trembling: call a vet."
+      "en": "Usually no serious symptoms, but vomiting or diarrhea may occur. Watch for 24 hours: restlessness, fast breathing, trembling: call a vet.",
+      "uz": "Odatda jiddiy belgilar bo‘lmaydi, lekin qusish yoki ich ketishi mumkin. 24 soat kuzating: bezovtalik, tez nafas, titroq bo‘lsa, veterinarga qo‘ng‘iroq qiling."
      }
     },
     {
@@ -31,7 +34,8 @@
      "level": "urgent",
      "message": {
       "ru": "Вероятны рвота, понос, жажда, возбуждение. Врач может вызвать рвоту, если прошло меньше 2 часов.",
-      "en": "Vomiting, diarrhea, thirst and excitement are likely. A vet may induce vomiting if less than 2 hours have passed."
+      "en": "Vomiting, diarrhea, thirst and excitement are likely. A vet may induce vomiting if less than 2 hours have passed.",
+      "uz": "Qusish, ich ketishi, chanqash va bezovtalik bo‘lishi mumkin. 2 soatdan kam o‘tgan bo‘lsa, veterinar itni qustirishi mumkin."
      }
     },
     {
@@ -39,7 +43,8 @@
      "level": "emergency",
      "message": {
       "ru": "Доза может влиять на сердце: учащённый пульс, нарушения ритма.",
-      "en": "This dose can affect the heart: fast pulse, irregular rhythm."
+      "en": "This dose can affect the heart: fast pulse, irregular rhythm.",
+      "uz": "Bu doza yurakka ta’sir qilishi mumkin: tez puls, notekis ritm."
      }
     },
     {
@@ -47,7 +52,8 @@
      "level": "emergency",
      "message": {
       "ru": "Опасная доза: возможны судороги. Не ждите симптомов.",
-      "en": "Dangerous dose: seizures are possible. Do not wait for symptoms."
+      "en": "Dangerous dose: seizures are possible. Do not wait for symptoms.",
+      "uz": "Xavfli doza: tirishish boshlanishi mumkin. Belgilarni kutmang."
      }
     }
    ],
@@ -56,21 +62,24 @@
    ],
    "basis": {
     "ru": "Пороги 20, 40 и 60 мг/кг и содержание теобромина и кофеина взяты из справочника. Срок наблюдения 24 часа взят с запасом.",
-    "en": "The 20, 40 and 60 mg/kg thresholds and the theobromine and caffeine content come from the manual. Watching for 24 hours is our safety margin."
+    "en": "The 20, 40 and 60 mg/kg thresholds and the theobromine and caffeine content come from the manual. Watching for 24 hours is our safety margin.",
+    "uz": "20, 40 va 60 mg/kg chegaralari hamda teobromin va kofein miqdori qo‘llanmadan olingan. 24 soat kuzatish bizning ehtiyot choramiz."
    }
   },
   {
    "id": "choc_dark",
    "name": {
     "ru": "Тёмный шоколад",
-    "en": "Dark chocolate"
+    "en": "Dark chocolate",
+    "uz": "Qora shokolad"
    },
    "amount": "grams",
    "dose": "mg_per_kg",
    "mg_per_unit": 5.5,
    "dose_label": {
     "ru": "мг/кг метилксантинов (теобромин и кофеин)",
-    "en": "mg/kg of methylxanthines (theobromine and caffeine)"
+    "en": "mg/kg of methylxanthines (theobromine and caffeine)",
+    "uz": "mg/kg metilksantinlar (teobromin va kofein)"
    },
    "levels": [
     {
@@ -78,7 +87,8 @@
      "level": "call",
      "message": {
       "ru": "Обычно без серьёзных симптомов, но может быть рвота или понос. Следите 24 часа: беспокойство, частое дыхание, дрожь — звоните врачу.",
-      "en": "Usually no serious symptoms, but vomiting or diarrhea may occur. Watch for 24 hours: restlessness, fast breathing, trembling: call a vet."
+      "en": "Usually no serious symptoms, but vomiting or diarrhea may occur. Watch for 24 hours: restlessness, fast breathing, trembling: call a vet.",
+      "uz": "Odatda jiddiy belgilar bo‘lmaydi, lekin qusish yoki ich ketishi mumkin. 24 soat kuzating: bezovtalik, tez nafas, titroq bo‘lsa, veterinarga qo‘ng‘iroq qiling."
      }
     },
     {
@@ -86,7 +96,8 @@
      "level": "urgent",
      "message": {
       "ru": "Вероятны рвота, понос, жажда, возбуждение. Врач может вызвать рвоту, если прошло меньше 2 часов.",
-      "en": "Vomiting, diarrhea, thirst and excitement are likely. A vet may induce vomiting if less than 2 hours have passed."
+      "en": "Vomiting, diarrhea, thirst and excitement are likely. A vet may induce vomiting if less than 2 hours have passed.",
+      "uz": "Qusish, ich ketishi, chanqash va bezovtalik bo‘lishi mumkin. 2 soatdan kam o‘tgan bo‘lsa, veterinar itni qustirishi mumkin."
      }
     },
     {
@@ -94,7 +105,8 @@
      "level": "emergency",
      "message": {
       "ru": "Доза может влиять на сердце: учащённый пульс, нарушения ритма.",
-      "en": "This dose can affect the heart: fast pulse, irregular rhythm."
+      "en": "This dose can affect the heart: fast pulse, irregular rhythm.",
+      "uz": "Bu doza yurakka ta’sir qilishi mumkin: tez puls, notekis ritm."
      }
     },
     {
@@ -102,7 +114,8 @@
      "level": "emergency",
      "message": {
       "ru": "Опасная доза: возможны судороги. Не ждите симптомов.",
-      "en": "Dangerous dose: seizures are possible. Do not wait for symptoms."
+      "en": "Dangerous dose: seizures are possible. Do not wait for symptoms.",
+      "uz": "Xavfli doza: tirishish boshlanishi mumkin. Belgilarni kutmang."
      }
     }
    ],
@@ -111,21 +124,24 @@
    ],
    "basis": {
     "ru": "Пороги 20, 40 и 60 мг/кг и содержание теобромина и кофеина взяты из справочника. Срок наблюдения 24 часа взят с запасом.",
-    "en": "The 20, 40 and 60 mg/kg thresholds and the theobromine and caffeine content come from the manual. Watching for 24 hours is our safety margin."
+    "en": "The 20, 40 and 60 mg/kg thresholds and the theobromine and caffeine content come from the manual. Watching for 24 hours is our safety margin.",
+    "uz": "20, 40 va 60 mg/kg chegaralari hamda teobromin va kofein miqdori qo‘llanmadan olingan. 24 soat kuzatish bizning ehtiyot choramiz."
    }
   },
   {
    "id": "choc_bitter",
    "name": {
     "ru": "Горький шоколад 70–85%",
-    "en": "Bitter chocolate 70–85%"
+    "en": "Bitter chocolate 70–85%",
+    "uz": "Achchiq shokolad 70–85%"
    },
    "amount": "grams",
    "dose": "mg_per_kg",
    "mg_per_unit": 11,
    "dose_label": {
     "ru": "мг/кг метилксантинов (теобромин и кофеин)",
-    "en": "mg/kg of methylxanthines (theobromine and caffeine)"
+    "en": "mg/kg of methylxanthines (theobromine and caffeine)",
+    "uz": "mg/kg metilksantinlar (teobromin va kofein)"
    },
    "levels": [
     {
@@ -133,7 +149,8 @@
      "level": "call",
      "message": {
       "ru": "Обычно без серьёзных симптомов, но может быть рвота или понос. Следите 24 часа: беспокойство, частое дыхание, дрожь — звоните врачу.",
-      "en": "Usually no serious symptoms, but vomiting or diarrhea may occur. Watch for 24 hours: restlessness, fast breathing, trembling: call a vet."
+      "en": "Usually no serious symptoms, but vomiting or diarrhea may occur. Watch for 24 hours: restlessness, fast breathing, trembling: call a vet.",
+      "uz": "Odatda jiddiy belgilar bo‘lmaydi, lekin qusish yoki ich ketishi mumkin. 24 soat kuzating: bezovtalik, tez nafas, titroq bo‘lsa, veterinarga qo‘ng‘iroq qiling."
      }
     },
     {
@@ -141,7 +158,8 @@
      "level": "urgent",
      "message": {
       "ru": "Вероятны рвота, понос, жажда, возбуждение. Врач может вызвать рвоту, если прошло меньше 2 часов.",
-      "en": "Vomiting, diarrhea, thirst and excitement are likely. A vet may induce vomiting if less than 2 hours have passed."
+      "en": "Vomiting, diarrhea, thirst and excitement are likely. A vet may induce vomiting if less than 2 hours have passed.",
+      "uz": "Qusish, ich ketishi, chanqash va bezovtalik bo‘lishi mumkin. 2 soatdan kam o‘tgan bo‘lsa, veterinar itni qustirishi mumkin."
      }
     },
     {
@@ -149,7 +167,8 @@
      "level": "emergency",
      "message": {
       "ru": "Доза может влиять на сердце: учащённый пульс, нарушения ритма.",
-      "en": "This dose can affect the heart: fast pulse, irregular rhythm."
+      "en": "This dose can affect the heart: fast pulse, irregular rhythm.",
+      "uz": "Bu doza yurakka ta’sir qilishi mumkin: tez puls, notekis ritm."
      }
     },
     {
@@ -157,7 +176,8 @@
      "level": "emergency",
      "message": {
       "ru": "Опасная доза: возможны судороги. Не ждите симптомов.",
-      "en": "Dangerous dose: seizures are possible. Do not wait for symptoms."
+      "en": "Dangerous dose: seizures are possible. Do not wait for symptoms.",
+      "uz": "Xavfli doza: tirishish boshlanishi mumkin. Belgilarni kutmang."
      }
     }
    ],
@@ -166,21 +186,24 @@
    ],
    "basis": {
     "ru": "Пороги 20, 40 и 60 мг/кг взяты из справочника. 11 мг в грамме мы посчитали: 70% от несладкого шоколада (15,5 мг/г). Срок наблюдения 24 часа взят с запасом.",
-    "en": "The 20, 40 and 60 mg/kg thresholds come from the manual. We calculated 11 mg per gram as 70% of unsweetened chocolate (15.5 mg/g). Watching for 24 hours is our safety margin."
+    "en": "The 20, 40 and 60 mg/kg thresholds come from the manual. We calculated 11 mg per gram as 70% of unsweetened chocolate (15.5 mg/g). Watching for 24 hours is our safety margin.",
+    "uz": "20, 40 va 60 mg/kg chegaralari qo‘llanmadan olingan. 1 grammda 11 mg ni shakarsiz shokoladning (15,5 mg/g) 70% i sifatida o‘zimiz hisobladik. 24 soat kuzatish bizning ehtiyot choramiz."
    }
   },
   {
    "id": "choc_baking",
    "name": {
     "ru": "Горький шоколад от 86% или несладкий для выпечки",
-    "en": "Bitter chocolate 86% and above, or unsweetened baking chocolate"
+    "en": "Bitter chocolate 86% and above, or unsweetened baking chocolate",
+    "uz": "Achchiq shokolad 86% va yuqori yoki shakarsiz pishiriq shokoladi"
    },
    "amount": "grams",
    "dose": "mg_per_kg",
    "mg_per_unit": 15.5,
    "dose_label": {
     "ru": "мг/кг метилксантинов (теобромин и кофеин)",
-    "en": "mg/kg of methylxanthines (theobromine and caffeine)"
+    "en": "mg/kg of methylxanthines (theobromine and caffeine)",
+    "uz": "mg/kg metilksantinlar (teobromin va kofein)"
    },
    "levels": [
     {
@@ -188,7 +211,8 @@
      "level": "call",
      "message": {
       "ru": "Обычно без серьёзных симптомов, но может быть рвота или понос. Следите 24 часа: беспокойство, частое дыхание, дрожь — звоните врачу.",
-      "en": "Usually no serious symptoms, but vomiting or diarrhea may occur. Watch for 24 hours: restlessness, fast breathing, trembling: call a vet."
+      "en": "Usually no serious symptoms, but vomiting or diarrhea may occur. Watch for 24 hours: restlessness, fast breathing, trembling: call a vet.",
+      "uz": "Odatda jiddiy belgilar bo‘lmaydi, lekin qusish yoki ich ketishi mumkin. 24 soat kuzating: bezovtalik, tez nafas, titroq bo‘lsa, veterinarga qo‘ng‘iroq qiling."
      }
     },
     {
@@ -196,7 +220,8 @@
      "level": "urgent",
      "message": {
       "ru": "Вероятны рвота, понос, жажда, возбуждение. Врач может вызвать рвоту, если прошло меньше 2 часов.",
-      "en": "Vomiting, diarrhea, thirst and excitement are likely. A vet may induce vomiting if less than 2 hours have passed."
+      "en": "Vomiting, diarrhea, thirst and excitement are likely. A vet may induce vomiting if less than 2 hours have passed.",
+      "uz": "Qusish, ich ketishi, chanqash va bezovtalik bo‘lishi mumkin. 2 soatdan kam o‘tgan bo‘lsa, veterinar itni qustirishi mumkin."
      }
     },
     {
@@ -204,7 +229,8 @@
      "level": "emergency",
      "message": {
       "ru": "Доза может влиять на сердце: учащённый пульс, нарушения ритма.",
-      "en": "This dose can affect the heart: fast pulse, irregular rhythm."
+      "en": "This dose can affect the heart: fast pulse, irregular rhythm.",
+      "uz": "Bu doza yurakka ta’sir qilishi mumkin: tez puls, notekis ritm."
      }
     },
     {
@@ -212,7 +238,8 @@
      "level": "emergency",
      "message": {
       "ru": "Опасная доза: возможны судороги. Не ждите симптомов.",
-      "en": "Dangerous dose: seizures are possible. Do not wait for symptoms."
+      "en": "Dangerous dose: seizures are possible. Do not wait for symptoms.",
+      "uz": "Xavfli doza: tirishish boshlanishi mumkin. Belgilarni kutmang."
      }
     }
    ],
@@ -221,21 +248,24 @@
    ],
    "basis": {
     "ru": "Пороги 20, 40 и 60 мг/кг и содержание теобромина и кофеина взяты из справочника. Срок наблюдения 24 часа взят с запасом.",
-    "en": "The 20, 40 and 60 mg/kg thresholds and the theobromine and caffeine content come from the manual. Watching for 24 hours is our safety margin."
+    "en": "The 20, 40 and 60 mg/kg thresholds and the theobromine and caffeine content come from the manual. Watching for 24 hours is our safety margin.",
+    "uz": "20, 40 va 60 mg/kg chegaralari hamda teobromin va kofein miqdori qo‘llanmadan olingan. 24 soat kuzatish bizning ehtiyot choramiz."
    }
   },
   {
    "id": "cocoa",
    "name": {
     "ru": "Какао-порошок",
-    "en": "Cocoa powder"
+    "en": "Cocoa powder",
+    "uz": "Kakao kukuni"
    },
    "amount": "grams",
    "dose": "mg_per_kg",
    "mg_per_unit": 28.5,
    "dose_label": {
     "ru": "мг/кг метилксантинов (теобромин и кофеин)",
-    "en": "mg/kg of methylxanthines (theobromine and caffeine)"
+    "en": "mg/kg of methylxanthines (theobromine and caffeine)",
+    "uz": "mg/kg metilksantinlar (teobromin va kofein)"
    },
    "levels": [
     {
@@ -243,7 +273,8 @@
      "level": "call",
      "message": {
       "ru": "Обычно без серьёзных симптомов, но может быть рвота или понос. Следите 24 часа: беспокойство, частое дыхание, дрожь — звоните врачу.",
-      "en": "Usually no serious symptoms, but vomiting or diarrhea may occur. Watch for 24 hours: restlessness, fast breathing, trembling: call a vet."
+      "en": "Usually no serious symptoms, but vomiting or diarrhea may occur. Watch for 24 hours: restlessness, fast breathing, trembling: call a vet.",
+      "uz": "Odatda jiddiy belgilar bo‘lmaydi, lekin qusish yoki ich ketishi mumkin. 24 soat kuzating: bezovtalik, tez nafas, titroq bo‘lsa, veterinarga qo‘ng‘iroq qiling."
      }
     },
     {
@@ -251,7 +282,8 @@
      "level": "urgent",
      "message": {
       "ru": "Вероятны рвота, понос, жажда, возбуждение. Врач может вызвать рвоту, если прошло меньше 2 часов.",
-      "en": "Vomiting, diarrhea, thirst and excitement are likely. A vet may induce vomiting if less than 2 hours have passed."
+      "en": "Vomiting, diarrhea, thirst and excitement are likely. A vet may induce vomiting if less than 2 hours have passed.",
+      "uz": "Qusish, ich ketishi, chanqash va bezovtalik bo‘lishi mumkin. 2 soatdan kam o‘tgan bo‘lsa, veterinar itni qustirishi mumkin."
      }
     },
     {
@@ -259,7 +291,8 @@
      "level": "emergency",
      "message": {
       "ru": "Доза может влиять на сердце: учащённый пульс, нарушения ритма.",
-      "en": "This dose can affect the heart: fast pulse, irregular rhythm."
+      "en": "This dose can affect the heart: fast pulse, irregular rhythm.",
+      "uz": "Bu doza yurakka ta’sir qilishi mumkin: tez puls, notekis ritm."
      }
     },
     {
@@ -267,7 +300,8 @@
      "level": "emergency",
      "message": {
       "ru": "Опасная доза: возможны судороги. Не ждите симптомов.",
-      "en": "Dangerous dose: seizures are possible. Do not wait for symptoms."
+      "en": "Dangerous dose: seizures are possible. Do not wait for symptoms.",
+      "uz": "Xavfli doza: tirishish boshlanishi mumkin. Belgilarni kutmang."
      }
     }
    ],
@@ -276,21 +310,24 @@
    ],
    "basis": {
     "ru": "Пороги 20, 40 и 60 мг/кг и содержание теобромина и кофеина взяты из справочника. Срок наблюдения 24 часа взят с запасом.",
-    "en": "The 20, 40 and 60 mg/kg thresholds and the theobromine and caffeine content come from the manual. Watching for 24 hours is our safety margin."
+    "en": "The 20, 40 and 60 mg/kg thresholds and the theobromine and caffeine content come from the manual. Watching for 24 hours is our safety margin.",
+    "uz": "20, 40 va 60 mg/kg chegaralari hamda teobromin va kofein miqdori qo‘llanmadan olingan. 24 soat kuzatish bizning ehtiyot choramiz."
    }
   },
   {
    "id": "choc_white",
    "name": {
     "ru": "Белый шоколад",
-    "en": "White chocolate"
+    "en": "White chocolate",
+    "uz": "Oq shokolad"
    },
    "amount": "grams",
    "dose": "mg_per_kg",
    "mg_per_unit": 0.04,
    "dose_label": {
     "ru": "мг/кг метилксантинов (теобромин и кофеин)",
-    "en": "mg/kg of methylxanthines (theobromine and caffeine)"
+    "en": "mg/kg of methylxanthines (theobromine and caffeine)",
+    "uz": "mg/kg metilksantinlar (teobromin va kofein)"
    },
    "levels": [
     {
@@ -298,7 +335,8 @@
      "level": "low",
      "message": {
       "ru": "Обычно без серьёзных симптомов, но может быть рвота или понос. Следите 24 часа: беспокойство, частое дыхание, дрожь — звоните врачу.",
-      "en": "Usually no serious symptoms, but vomiting or diarrhea may occur. Watch for 24 hours: restlessness, fast breathing, trembling: call a vet."
+      "en": "Usually no serious symptoms, but vomiting or diarrhea may occur. Watch for 24 hours: restlessness, fast breathing, trembling: call a vet.",
+      "uz": "Odatda jiddiy belgilar bo‘lmaydi, lekin qusish yoki ich ketishi mumkin. 24 soat kuzating: bezovtalik, tez nafas, titroq bo‘lsa, veterinarga qo‘ng‘iroq qiling."
      }
     },
     {
@@ -306,7 +344,8 @@
      "level": "urgent",
      "message": {
       "ru": "Вероятны рвота, понос, жажда, возбуждение. Врач может вызвать рвоту, если прошло меньше 2 часов.",
-      "en": "Vomiting, diarrhea, thirst and excitement are likely. A vet may induce vomiting if less than 2 hours have passed."
+      "en": "Vomiting, diarrhea, thirst and excitement are likely. A vet may induce vomiting if less than 2 hours have passed.",
+      "uz": "Qusish, ich ketishi, chanqash va bezovtalik bo‘lishi mumkin. 2 soatdan kam o‘tgan bo‘lsa, veterinar itni qustirishi mumkin."
      }
     },
     {
@@ -314,7 +353,8 @@
      "level": "emergency",
      "message": {
       "ru": "Доза может влиять на сердце: учащённый пульс, нарушения ритма.",
-      "en": "This dose can affect the heart: fast pulse, irregular rhythm."
+      "en": "This dose can affect the heart: fast pulse, irregular rhythm.",
+      "uz": "Bu doza yurakka ta’sir qilishi mumkin: tez puls, notekis ritm."
      }
     },
     {
@@ -322,7 +362,8 @@
      "level": "emergency",
      "message": {
       "ru": "Опасная доза: возможны судороги. Не ждите симптомов.",
-      "en": "Dangerous dose: seizures are possible. Do not wait for symptoms."
+      "en": "Dangerous dose: seizures are possible. Do not wait for symptoms.",
+      "uz": "Xavfli doza: tirishish boshlanishi mumkin. Belgilarni kutmang."
      }
     }
    ],
@@ -331,14 +372,16 @@
    ],
    "basis": {
     "ru": "Пороги 20, 40 и 60 мг/кг и содержание теобромина и кофеина взяты из справочника. Срок наблюдения 24 часа взят с запасом.",
-    "en": "The 20, 40 and 60 mg/kg thresholds and the theobromine and caffeine content come from the manual. Watching for 24 hours is our safety margin."
+    "en": "The 20, 40 and 60 mg/kg thresholds and the theobromine and caffeine content come from the manual. Watching for 24 hours is our safety margin.",
+    "uz": "20, 40 va 60 mg/kg chegaralari hamda teobromin va kofein miqdori qo‘llanmadan olingan. 24 soat kuzatish bizning ehtiyot choramiz."
    }
   },
   {
    "id": "grapes",
    "name": {
     "ru": "Виноград или изюм",
-    "en": "Grapes or raisins"
+    "en": "Grapes or raisins",
+    "uz": "Uzum yoki mayiz"
    },
    "amount": "pieces",
    "dose": "none",
@@ -348,7 +391,8 @@
      "level": "urgent",
      "message": {
       "ru": "Безопасной дозы нет: даже несколько ягод могут повредить почки у некоторых собак. Чем раньше врач вызовет рвоту, тем лучше.",
-      "en": "There is no safe dose: even a few grapes can damage the kidneys in some dogs. The sooner a vet induces vomiting, the better."
+      "en": "There is no safe dose: even a few grapes can damage the kidneys in some dogs. The sooner a vet induces vomiting, the better.",
+      "uz": "Xavfsiz doza yo‘q: ayrim itlarda bir necha dona uzum ham buyrakka zarar yetkazishi mumkin. Veterinar itni qancha tez qustirsa, shuncha yaxshi."
      }
     }
    ],
@@ -357,14 +401,16 @@
    ],
    "basis": {
     "ru": "Безопасной дозы нет, поэтому вес не нужен. Число ягод попадёт в сводку для врача.",
-    "en": "There is no safe dose, so weight is not needed. The number of grapes goes into the summary for the vet."
+    "en": "There is no safe dose, so weight is not needed. The number of grapes goes into the summary for the vet.",
+    "uz": "Xavfsiz doza yo‘q, shuning uchun vazn kerak emas. Uzum soni veterinar uchun xulosaga yoziladi."
    }
   },
   {
    "id": "xylitol",
    "name": {
     "ru": "Жвачка или сладости с ксилитом",
-    "en": "Gum or sweets with xylitol"
+    "en": "Gum or sweets with xylitol",
+    "uz": "Ksilitli saqich yoki konfet"
    },
    "amount": "none",
    "dose": "none",
@@ -374,7 +420,8 @@
      "level": "emergency",
      "message": {
       "ru": "Ксилит быстро снижает сахар в крови (слабость, шатание, судороги) и может повредить печень. Возьмите упаковку с собой.",
-      "en": "Xylitol quickly lowers blood sugar (weakness, wobbling, seizures) and can damage the liver. Bring the package with you."
+      "en": "Xylitol quickly lowers blood sugar (weakness, wobbling, seizures) and can damage the liver. Bring the package with you.",
+      "uz": "Ksilit qondagi qandni tez tushiradi (holsizlik, gandiraklash, tirishish) va jigarga zarar yetkazishi mumkin. Qutisini olib boring."
      }
     }
    ],
@@ -383,20 +430,23 @@
    ],
    "basis": {
     "ru": "Мы считаем опасным любое количество, поэтому вес не нужен.",
-    "en": "We treat any amount as dangerous, so weight is not needed."
+    "en": "We treat any amount as dangerous, so weight is not needed.",
+    "uz": "Har qanday miqdorni xavfli deb hisoblaymiz, shuning uchun vazn kerak emas."
    }
   },
   {
    "id": "onion",
    "name": {
     "ru": "Лук (сырой, варёный, жареный)",
-    "en": "Onion (raw, boiled, fried)"
+    "en": "Onion (raw, boiled, fried)",
+    "uz": "Piyoz (xom, qaynatilgan, qovurilgan)"
    },
    "amount": "grams",
    "dose": "g_per_kg",
    "dose_label": {
     "ru": "г на кг веса",
-    "en": "g per kg of body weight"
+    "en": "g per kg of body weight",
+    "uz": "1 kg vaznga gramm"
    },
    "levels": [
     {
@@ -404,7 +454,8 @@
      "level": "low",
      "message": {
       "ru": "Лук и чеснок разрушают эритроциты: анемия появляется через 1–5 дней. Следите за дёснами (бледные?), цветом мочи (тёмная?) и слабостью — это модуль «Бледные дёсны, кровь».",
-      "en": "Onion and garlic destroy red blood cells: anemia appears after 1 to 5 days. Watch the gums (pale?), urine color (dark?) and weakness: this is the “Pale gums, bleeding” module."
+      "en": "Onion and garlic destroy red blood cells: anemia appears after 1 to 5 days. Watch the gums (pale?), urine color (dark?) and weakness: this is the “Pale gums, bleeding” module.",
+      "uz": "Piyoz va sarimsoq qizil qon tanachalarini yemiradi: anemiya 1–5 kundan keyin paydo bo‘ladi. Milk (oqarganmi?), siydik rangi (to‘qmi?) va holsizlikni kuzating: bu “Oqargan milk, qon ketishi” moduli."
      }
     },
     {
@@ -412,7 +463,8 @@
      "level": "call",
      "message": {
       "ru": "Лук и чеснок разрушают эритроциты: анемия появляется через 1–5 дней. Следите за дёснами (бледные?), цветом мочи (тёмная?) и слабостью — это модуль «Бледные дёсны, кровь».",
-      "en": "Onion and garlic destroy red blood cells: anemia appears after 1 to 5 days. Watch the gums (pale?), urine color (dark?) and weakness: this is the “Pale gums, bleeding” module."
+      "en": "Onion and garlic destroy red blood cells: anemia appears after 1 to 5 days. Watch the gums (pale?), urine color (dark?) and weakness: this is the “Pale gums, bleeding” module.",
+      "uz": "Piyoz va sarimsoq qizil qon tanachalarini yemiradi: anemiya 1–5 kundan keyin paydo bo‘ladi. Milk (oqarganmi?), siydik rangi (to‘qmi?) va holsizlikni kuzating: bu “Oqargan milk, qon ketishi” moduli."
      }
     },
     {
@@ -420,13 +472,15 @@
      "level": "urgent",
      "message": {
       "ru": "Лук и чеснок разрушают эритроциты: анемия появляется через 1–5 дней. Следите за дёснами (бледные?), цветом мочи (тёмная?) и слабостью — это модуль «Бледные дёсны, кровь».",
-      "en": "Onion and garlic destroy red blood cells: anemia appears after 1 to 5 days. Watch the gums (pale?), urine color (dark?) and weakness: this is the “Pale gums, bleeding” module."
+      "en": "Onion and garlic destroy red blood cells: anemia appears after 1 to 5 days. Watch the gums (pale?), urine color (dark?) and weakness: this is the “Pale gums, bleeding” module.",
+      "uz": "Piyoz va sarimsoq qizil qon tanachalarini yemiradi: anemiya 1–5 kundan keyin paydo bo‘ladi. Milk (oqarganmi?), siydik rangi (to‘qmi?) va holsizlikni kuzating: bu “Oqargan milk, qon ketishi” moduli."
      }
     }
    ],
    "hint": {
     "ru": "Жареный лук теряет воду и становится легче: указывайте вес до жарки.",
-    "en": "Fried onion loses water and weighs less: enter the weight before frying."
+    "en": "Fried onion loses water and weighs less: enter the weight before frying.",
+    "uz": "Qovurilgan piyoz suvini yo‘qotib, yengillashadi: qovurishdan oldingi vaznini kiriting."
    },
    "refs": [
     "merck_allium",
@@ -434,21 +488,24 @@
    ],
    "basis": {
     "ru": "«Срочно» от 5 г/кг: отравление отмечают, если съедено больше 0,5% веса. «Позвоните» от 2,5 г/кг это наш запас.",
-    "en": "“Urgent” from 5 g/kg: poisoning is seen when more than 0.5% of body weight is eaten. “Call” from 2.5 g/kg is our safety margin."
+    "en": "“Urgent” from 5 g/kg: poisoning is seen when more than 0.5% of body weight is eaten. “Call” from 2.5 g/kg is our safety margin.",
+    "uz": "“Shoshilinch” 5 g/kg dan: it tana vaznining 0,5% idan ko‘p yeganda zaharlanish kuzatiladi. “Qo‘ng‘iroq qiling” 2,5 g/kg dan, bu bizning ehtiyot choramiz."
    }
   },
   {
    "id": "onion_dry",
    "name": {
     "ru": "Сушёный лук (порошок, хлопья, суп из пакетика)",
-    "en": "Dried onion (powder, flakes, soup mix)"
+    "en": "Dried onion (powder, flakes, soup mix)",
+    "uz": "Quritilgan piyoz (kukun, parcha, sho‘rva aralashmasi)"
    },
    "amount": "grams",
    "dose": "g_per_kg",
    "raw_equivalent": 9,
    "dose_label": {
     "ru": "г на кг веса в пересчёте на сырой лук",
-    "en": "g per kg of body weight, as raw onion"
+    "en": "g per kg of body weight, as raw onion",
+    "uz": "1 kg vaznga gramm, xom piyoz hisobida"
    },
    "levels": [
     {
@@ -456,7 +513,8 @@
      "level": "low",
      "message": {
       "ru": "Лук и чеснок разрушают эритроциты: анемия появляется через 1–5 дней. Следите за дёснами (бледные?), цветом мочи (тёмная?) и слабостью — это модуль «Бледные дёсны, кровь».",
-      "en": "Onion and garlic destroy red blood cells: anemia appears after 1 to 5 days. Watch the gums (pale?), urine color (dark?) and weakness: this is the “Pale gums, bleeding” module."
+      "en": "Onion and garlic destroy red blood cells: anemia appears after 1 to 5 days. Watch the gums (pale?), urine color (dark?) and weakness: this is the “Pale gums, bleeding” module.",
+      "uz": "Piyoz va sarimsoq qizil qon tanachalarini yemiradi: anemiya 1–5 kundan keyin paydo bo‘ladi. Milk (oqarganmi?), siydik rangi (to‘qmi?) va holsizlikni kuzating: bu “Oqargan milk, qon ketishi” moduli."
      }
     },
     {
@@ -464,7 +522,8 @@
      "level": "call",
      "message": {
       "ru": "Лук и чеснок разрушают эритроциты: анемия появляется через 1–5 дней. Следите за дёснами (бледные?), цветом мочи (тёмная?) и слабостью — это модуль «Бледные дёсны, кровь».",
-      "en": "Onion and garlic destroy red blood cells: anemia appears after 1 to 5 days. Watch the gums (pale?), urine color (dark?) and weakness: this is the “Pale gums, bleeding” module."
+      "en": "Onion and garlic destroy red blood cells: anemia appears after 1 to 5 days. Watch the gums (pale?), urine color (dark?) and weakness: this is the “Pale gums, bleeding” module.",
+      "uz": "Piyoz va sarimsoq qizil qon tanachalarini yemiradi: anemiya 1–5 kundan keyin paydo bo‘ladi. Milk (oqarganmi?), siydik rangi (to‘qmi?) va holsizlikni kuzating: bu “Oqargan milk, qon ketishi” moduli."
      }
     },
     {
@@ -472,13 +531,15 @@
      "level": "urgent",
      "message": {
       "ru": "Лук и чеснок разрушают эритроциты: анемия появляется через 1–5 дней. Следите за дёснами (бледные?), цветом мочи (тёмная?) и слабостью — это модуль «Бледные дёсны, кровь».",
-      "en": "Onion and garlic destroy red blood cells: anemia appears after 1 to 5 days. Watch the gums (pale?), urine color (dark?) and weakness: this is the “Pale gums, bleeding” module."
+      "en": "Onion and garlic destroy red blood cells: anemia appears after 1 to 5 days. Watch the gums (pale?), urine color (dark?) and weakness: this is the “Pale gums, bleeding” module.",
+      "uz": "Piyoz va sarimsoq qizil qon tanachalarini yemiradi: anemiya 1–5 kundan keyin paydo bo‘ladi. Milk (oqarganmi?), siydik rangi (to‘qmi?) va holsizlikni kuzating: bu “Oqargan milk, qon ketishi” moduli."
      }
     }
    ],
    "hint": {
     "ru": "1 г сушёного лука считается как 9 г сырого. Чайная ложка порошка весит примерно 2,5 г.",
-    "en": "1 g of dried onion counts as 9 g of raw onion. A teaspoon of powder weighs about 2.5 g."
+    "en": "1 g of dried onion counts as 9 g of raw onion. A teaspoon of powder weighs about 2.5 g.",
+    "uz": "1 g quritilgan piyoz 9 g xom piyoz deb hisoblanadi. Bir choy qoshiq kukun taxminan 2,5 g."
    },
    "refs": [
     "merck_allium",
@@ -487,20 +548,23 @@
    ],
    "basis": {
     "ru": "Пороги как у сырого лука. Множитель 9 мы посчитали по содержанию воды: в сыром луке 89%, в сушёном около 5%.",
-    "en": "Same thresholds as raw onion. We calculated the factor of 9 from water content: 89% in raw onion, about 5% in dried."
+    "en": "Same thresholds as raw onion. We calculated the factor of 9 from water content: 89% in raw onion, about 5% in dried.",
+    "uz": "Chegaralar xom piyozniki bilan bir xil. 9 koeffitsiyentini suv miqdoridan hisobladik: xom piyozda 89%, quritilganida taxminan 5%."
    }
   },
   {
    "id": "garlic",
    "name": {
     "ru": "Чеснок (свежий)",
-    "en": "Garlic (fresh)"
+    "en": "Garlic (fresh)",
+    "uz": "Sarimsoq (yangi)"
    },
    "amount": "grams",
    "dose": "g_per_kg",
    "dose_label": {
     "ru": "г на кг веса",
-    "en": "g per kg of body weight"
+    "en": "g per kg of body weight",
+    "uz": "1 kg vaznga gramm"
    },
    "levels": [
     {
@@ -508,7 +572,8 @@
      "level": "low",
      "message": {
       "ru": "Лук и чеснок разрушают эритроциты: анемия появляется через 1–5 дней. Следите за дёснами (бледные?), цветом мочи (тёмная?) и слабостью — это модуль «Бледные дёсны, кровь».",
-      "en": "Onion and garlic destroy red blood cells: anemia appears after 1 to 5 days. Watch the gums (pale?), urine color (dark?) and weakness: this is the “Pale gums, bleeding” module."
+      "en": "Onion and garlic destroy red blood cells: anemia appears after 1 to 5 days. Watch the gums (pale?), urine color (dark?) and weakness: this is the “Pale gums, bleeding” module.",
+      "uz": "Piyoz va sarimsoq qizil qon tanachalarini yemiradi: anemiya 1–5 kundan keyin paydo bo‘ladi. Milk (oqarganmi?), siydik rangi (to‘qmi?) va holsizlikni kuzating: bu “Oqargan milk, qon ketishi” moduli."
      }
     },
     {
@@ -516,7 +581,8 @@
      "level": "call",
      "message": {
       "ru": "Лук и чеснок разрушают эритроциты: анемия появляется через 1–5 дней. Следите за дёснами (бледные?), цветом мочи (тёмная?) и слабостью — это модуль «Бледные дёсны, кровь».",
-      "en": "Onion and garlic destroy red blood cells: anemia appears after 1 to 5 days. Watch the gums (pale?), urine color (dark?) and weakness: this is the “Pale gums, bleeding” module."
+      "en": "Onion and garlic destroy red blood cells: anemia appears after 1 to 5 days. Watch the gums (pale?), urine color (dark?) and weakness: this is the “Pale gums, bleeding” module.",
+      "uz": "Piyoz va sarimsoq qizil qon tanachalarini yemiradi: anemiya 1–5 kundan keyin paydo bo‘ladi. Milk (oqarganmi?), siydik rangi (to‘qmi?) va holsizlikni kuzating: bu “Oqargan milk, qon ketishi” moduli."
      }
     },
     {
@@ -524,13 +590,15 @@
      "level": "urgent",
      "message": {
       "ru": "Лук и чеснок разрушают эритроциты: анемия появляется через 1–5 дней. Следите за дёснами (бледные?), цветом мочи (тёмная?) и слабостью — это модуль «Бледные дёсны, кровь».",
-      "en": "Onion and garlic destroy red blood cells: anemia appears after 1 to 5 days. Watch the gums (pale?), urine color (dark?) and weakness: this is the “Pale gums, bleeding” module."
+      "en": "Onion and garlic destroy red blood cells: anemia appears after 1 to 5 days. Watch the gums (pale?), urine color (dark?) and weakness: this is the “Pale gums, bleeding” module.",
+      "uz": "Piyoz va sarimsoq qizil qon tanachalarini yemiradi: anemiya 1–5 kundan keyin paydo bo‘ladi. Milk (oqarganmi?), siydik rangi (to‘qmi?) va holsizlikni kuzating: bu “Oqargan milk, qon ketishi” moduli."
      }
     }
    ],
    "hint": {
     "ru": "Один зубчик весит примерно 3–5 г.",
-    "en": "One clove weighs about 3 to 5 g."
+    "en": "One clove weighs about 3 to 5 g.",
+    "uz": "Bitta bo‘lagi taxminan 3–5 g."
    },
    "refs": [
     "merck_allium",
@@ -538,21 +606,24 @@
    ],
    "basis": {
     "ru": "Чеснок в 3–5 раз токсичнее лука. Точной дозы источники не дают: 1 г/кг это наш расчёт (5 ÷ 5), 0,5 г/кг наш запас.",
-    "en": "Garlic is 3 to 5 times more toxic than onion. The sources give no exact dose: 1 g/kg is our calculation (5 ÷ 5), and 0.5 g/kg is our safety margin."
+    "en": "Garlic is 3 to 5 times more toxic than onion. The sources give no exact dose: 1 g/kg is our calculation (5 ÷ 5), and 0.5 g/kg is our safety margin.",
+    "uz": "Sarimsoq piyozdan 3–5 baravar zaharliroq. Manbalarda aniq doza yo‘q: 1 g/kg bizning hisobimiz (5 ÷ 5), 0,5 g/kg esa ehtiyot choramiz."
    }
   },
   {
    "id": "garlic_dry",
    "name": {
     "ru": "Сушёный чеснок или порошок",
-    "en": "Dried garlic or powder"
+    "en": "Dried garlic or powder",
+    "uz": "Quritilgan sarimsoq yoki kukuni"
    },
    "amount": "grams",
    "dose": "g_per_kg",
    "raw_equivalent": 2.3,
    "dose_label": {
     "ru": "г на кг веса в пересчёте на свежий чеснок",
-    "en": "g per kg of body weight, as fresh garlic"
+    "en": "g per kg of body weight, as fresh garlic",
+    "uz": "1 kg vaznga gramm, yangi sarimsoq hisobida"
    },
    "levels": [
     {
@@ -560,7 +631,8 @@
      "level": "low",
      "message": {
       "ru": "Лук и чеснок разрушают эритроциты: анемия появляется через 1–5 дней. Следите за дёснами (бледные?), цветом мочи (тёмная?) и слабостью — это модуль «Бледные дёсны, кровь».",
-      "en": "Onion and garlic destroy red blood cells: anemia appears after 1 to 5 days. Watch the gums (pale?), urine color (dark?) and weakness: this is the “Pale gums, bleeding” module."
+      "en": "Onion and garlic destroy red blood cells: anemia appears after 1 to 5 days. Watch the gums (pale?), urine color (dark?) and weakness: this is the “Pale gums, bleeding” module.",
+      "uz": "Piyoz va sarimsoq qizil qon tanachalarini yemiradi: anemiya 1–5 kundan keyin paydo bo‘ladi. Milk (oqarganmi?), siydik rangi (to‘qmi?) va holsizlikni kuzating: bu “Oqargan milk, qon ketishi” moduli."
      }
     },
     {
@@ -568,7 +640,8 @@
      "level": "call",
      "message": {
       "ru": "Лук и чеснок разрушают эритроциты: анемия появляется через 1–5 дней. Следите за дёснами (бледные?), цветом мочи (тёмная?) и слабостью — это модуль «Бледные дёсны, кровь».",
-      "en": "Onion and garlic destroy red blood cells: anemia appears after 1 to 5 days. Watch the gums (pale?), urine color (dark?) and weakness: this is the “Pale gums, bleeding” module."
+      "en": "Onion and garlic destroy red blood cells: anemia appears after 1 to 5 days. Watch the gums (pale?), urine color (dark?) and weakness: this is the “Pale gums, bleeding” module.",
+      "uz": "Piyoz va sarimsoq qizil qon tanachalarini yemiradi: anemiya 1–5 kundan keyin paydo bo‘ladi. Milk (oqarganmi?), siydik rangi (to‘qmi?) va holsizlikni kuzating: bu “Oqargan milk, qon ketishi” moduli."
      }
     },
     {
@@ -576,13 +649,15 @@
      "level": "urgent",
      "message": {
       "ru": "Лук и чеснок разрушают эритроциты: анемия появляется через 1–5 дней. Следите за дёснами (бледные?), цветом мочи (тёмная?) и слабостью — это модуль «Бледные дёсны, кровь».",
-      "en": "Onion and garlic destroy red blood cells: anemia appears after 1 to 5 days. Watch the gums (pale?), urine color (dark?) and weakness: this is the “Pale gums, bleeding” module."
+      "en": "Onion and garlic destroy red blood cells: anemia appears after 1 to 5 days. Watch the gums (pale?), urine color (dark?) and weakness: this is the “Pale gums, bleeding” module.",
+      "uz": "Piyoz va sarimsoq qizil qon tanachalarini yemiradi: anemiya 1–5 kundan keyin paydo bo‘ladi. Milk (oqarganmi?), siydik rangi (to‘qmi?) va holsizlikni kuzating: bu “Oqargan milk, qon ketishi” moduli."
      }
     }
    ],
    "hint": {
     "ru": "1 г сушёного чеснока считается как 2,3 г свежего.",
-    "en": "1 g of dried garlic counts as 2.3 g of fresh garlic."
+    "en": "1 g of dried garlic counts as 2.3 g of fresh garlic.",
+    "uz": "1 g quritilgan sarimsoq 2,3 g yangi sarimsoq deb hisoblanadi."
    },
    "refs": [
     "merck_allium",
@@ -591,21 +666,24 @@
    ],
    "basis": {
     "ru": "Пороги как у свежего чеснока, это наш расчёт. Множитель 2,3 мы посчитали по содержанию воды: в свежем 59%, в порошке 6%.",
-    "en": "Same thresholds as fresh garlic, which are our calculation. We calculated the factor of 2.3 from water content: 59% in fresh garlic, 6% in powder."
+    "en": "Same thresholds as fresh garlic, which are our calculation. We calculated the factor of 2.3 from water content: 59% in fresh garlic, 6% in powder.",
+    "uz": "Chegaralar yangi sarimsoqniki bilan bir xil, ular bizning hisobimiz. 2,3 koeffitsiyentini suv miqdoridan hisobladik: yangi sarimsoqda 59%, kukunida 6%."
    }
   },
   {
    "id": "ibu",
    "name": {
     "ru": "Ибупрофен (Нурофен)",
-    "en": "Ibuprofen (Nurofen)"
+    "en": "Ibuprofen (Nurofen)",
+    "uz": "Ibuprofen (Nurofen)"
    },
    "amount": "tablets",
    "dose": "mg_per_kg",
    "mg_per_tablet_default": 200,
    "dose_label": {
     "ru": "мг/кг",
-    "en": "mg/kg"
+    "en": "mg/kg",
+    "uz": "mg/kg"
    },
    "levels": [
     {
@@ -613,7 +691,8 @@
      "level": "call",
      "message": {
       "ru": "Небольшая доза, но лекарства для людей опасны для собак: позвоните врачу.",
-      "en": "A small dose, but human medicines are dangerous for dogs: call a vet."
+      "en": "A small dose, but human medicines are dangerous for dogs: call a vet.",
+      "uz": "Doza kichik, lekin odamlar dorisi it uchun xavfli: veterinarga qo‘ng‘iroq qiling."
      }
     },
     {
@@ -621,7 +700,8 @@
      "level": "urgent",
      "message": {
       "ru": "Риск язвы желудка: рвота с кровью или чёрный стул в ближайшие дни.",
-      "en": "Risk of stomach ulcer: bloody vomit or black stool in the coming days."
+      "en": "Risk of stomach ulcer: bloody vomit or black stool in the coming days.",
+      "uz": "Oshqozon yarasi xavfi: yaqin kunlarda qonli qusish yoki qora najas bo‘lishi mumkin."
      }
     },
     {
@@ -629,7 +709,8 @@
      "level": "emergency",
      "message": {
       "ru": "Риск повреждения почек.",
-      "en": "Risk of kidney damage."
+      "en": "Risk of kidney damage.",
+      "uz": "Buyrak shikastlanishi xavfi bor."
      }
     },
     {
@@ -637,7 +718,8 @@
      "level": "emergency",
      "message": {
       "ru": "Опасно для жизни: возможны судороги и кома. Не ждите симптомов.",
-      "en": "Life-threatening: seizures and coma are possible. Do not wait for symptoms."
+      "en": "Life-threatening: seizures and coma are possible. Do not wait for symptoms.",
+      "uz": "Hayot uchun xavfli: tirishish va koma bo‘lishi mumkin. Belgilarni kutmang."
      }
     }
    ],
@@ -647,21 +729,24 @@
    ],
    "basis": {
     "ru": "Пороги 25, 175 и 400 мг/кг взяты из источников.",
-    "en": "The 25, 175 and 400 mg/kg thresholds come from the sources."
+    "en": "The 25, 175 and 400 mg/kg thresholds come from the sources.",
+    "uz": "25, 175 va 400 mg/kg chegaralari manbalardan olingan."
    }
   },
   {
    "id": "para",
    "name": {
     "ru": "Парацетамол",
-    "en": "Paracetamol"
+    "en": "Paracetamol",
+    "uz": "Paratsetamol"
    },
    "amount": "tablets",
    "dose": "mg_per_kg",
    "mg_per_tablet_default": 500,
    "dose_label": {
     "ru": "мг/кг",
-    "en": "mg/kg"
+    "en": "mg/kg",
+    "uz": "mg/kg"
    },
    "levels": [
     {
@@ -669,7 +754,8 @@
      "level": "call",
      "message": {
       "ru": "Небольшая доза, но позвоните врачу: собаки чувствительнее людей.",
-      "en": "A small dose, but call a vet: dogs are more sensitive than people."
+      "en": "A small dose, but call a vet: dogs are more sensitive than people.",
+      "uz": "Doza kichik, lekin veterinarga qo‘ng‘iroq qiling: itlar odamlardan ko‘ra sezgirroq."
      }
     },
     {
@@ -677,7 +763,8 @@
      "level": "urgent",
      "message": {
       "ru": "Парацетамол опасен для печени и крови собаки.",
-      "en": "Paracetamol is dangerous for a dog's liver and blood."
+      "en": "Paracetamol is dangerous for a dog's liver and blood.",
+      "uz": "Paratsetamol itning jigari va qoni uchun xavfli."
      }
     },
     {
@@ -685,7 +772,8 @@
      "level": "emergency",
      "message": {
       "ru": "Парацетамол опасен для печени и крови собаки.",
-      "en": "Paracetamol is dangerous for a dog's liver and blood."
+      "en": "Paracetamol is dangerous for a dog's liver and blood.",
+      "uz": "Paratsetamol itning jigari va qoni uchun xavfli."
      }
     }
    ],
@@ -694,14 +782,16 @@
    ],
    "basis": {
     "ru": "100 мг/кг взято из справочника, 50 мг/кг это наш запас.",
-    "en": "100 mg/kg comes from the manual, and 50 mg/kg is our safety margin."
+    "en": "100 mg/kg comes from the manual, and 50 mg/kg is our safety margin.",
+    "uz": "100 mg/kg qo‘llanmadan olingan, 50 mg/kg esa bizning ehtiyot choramiz."
    }
   },
   {
    "id": "rat",
    "name": {
     "ru": "Яд от крыс и мышей",
-    "en": "Rat and mouse poison"
+    "en": "Rat and mouse poison",
+    "uz": "Kalamush va sichqon zahari"
    },
    "amount": "none",
    "dose": "none",
@@ -711,7 +801,8 @@
      "level": "emergency",
      "message": {
       "ru": "Многие крысиные яды нарушают свёртывание крови: кровотечение обычно начинается через 3–7 дней, а лечение лучше начать до него. Некоторые яды действуют уже в первые часы или сутки. Возьмите упаковку с собой.",
-      "en": "Many rat poisons stop the blood from clotting: bleeding usually starts after 3 to 7 days, and treatment works best before that. Some poisons act within hours or a day. Bring the package with you."
+      "en": "Many rat poisons stop the blood from clotting: bleeding usually starts after 3 to 7 days, and treatment works best before that. Some poisons act within hours or a day. Bring the package with you.",
+      "uz": "Ko‘p kalamush zaharlari qon ivishini to‘xtatadi: qon ketishi odatda 3–7 kundan keyin boshlanadi, davolash esa undan oldin eng yaxshi yordam beradi. Ayrim zaharlar bir necha soat yoki bir kunda ta’sir qiladi. Qutisini olib boring."
      }
     }
    ],
@@ -721,14 +812,16 @@
    ],
    "basis": {
     "ru": "Яды бывают очень разные, поэтому к врачу нужно при любом количестве и вес не нужен.",
-    "en": "These poisons differ a lot, so any amount needs a vet and weight is not needed."
+    "en": "These poisons differ a lot, so any amount needs a vet and weight is not needed.",
+    "uz": "Bu zaharlar juda har xil, shuning uchun har qanday miqdorda veterinar kerak va vazn kerak emas."
    }
   },
   {
    "id": "bones",
    "name": {
     "ru": "Варёные кости",
-    "en": "Cooked bones"
+    "en": "Cooked bones",
+    "uz": "Pishirilgan suyaklar"
    },
    "amount": "none",
    "dose": "none",
@@ -738,7 +831,8 @@
      "level": "call",
      "message": {
       "ru": "Варёные кости ломаются на острые осколки. Не вызывайте рвоту. Рвота, запор, кровь в стуле или боль в животе — к врачу.",
-      "en": "Cooked bones break into sharp splinters. Do not induce vomiting. Vomiting, constipation, blood in stool or belly pain: see a vet."
+      "en": "Cooked bones break into sharp splinters. Do not induce vomiting. Vomiting, constipation, blood in stool or belly pain: see a vet.",
+      "uz": "Pishirilgan suyak o‘tkir bo‘laklarga sinadi. Itni qustirmang. Qusish, ich qotishi, najasda qon yoki qorin og‘rig‘i bo‘lsa, veterinarga ko‘rsating."
      }
     }
    ],
@@ -748,7 +842,8 @@
    ],
    "basis": {
     "ru": "Опасны осколки, а не доза, поэтому вес не нужен.",
-    "en": "The danger is the splinters, not the dose, so weight is not needed."
+    "en": "The danger is the splinters, not the dose, so weight is not needed.",
+    "uz": "Xavf dozada emas, o‘tkir bo‘laklarda, shuning uchun vazn kerak emas."
    }
   }
  ],

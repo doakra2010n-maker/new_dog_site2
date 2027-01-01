@@ -25,12 +25,12 @@ DATA = Path(__file__).resolve().parent.parent / "data"
 
 # ---------------------------------------------------------------- загрузка данных
 def localize(x, lang):
-    """В JSON тексты хранятся как {"ru": ..., "en": ...}. Оставляем один язык."""
+    """В JSON тексты хранятся как {"ru": ..., "en": ..., "uz": ...}. Оставляем один язык."""
     if isinstance(x, list):
         return [localize(v, lang) for v in x]
     if isinstance(x, dict):
-        if set(x) == {"ru", "en"}:
-            return x[lang]
+        if {"ru", "en"} <= set(x):
+            return x.get(lang, x["en"])
         return {k: localize(v, lang) for k, v in x.items()}
     return x
 

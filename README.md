@@ -2,7 +2,7 @@
 
 **A free website that helps dog owners decide how soon their dog needs a vet.**
 
-[Open the site](https://doakra2010n-maker.github.io/new_dog_site2/) · works on phone and computer · English and Russian · no account
+[Open the site](https://doakra2010n-maker.github.io/new_dog_site2/) · works on phone and computer · English, Russian and Uzbek · no account
 
 ![Home page: the question "What's wrong with your dog?" and a drawn dog with glasses looking out of the grass](docs/home.jpg)
 

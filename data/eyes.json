@@ -30,7 +30,8 @@
    ],
    "message": {
     "ru": "Выпавший или выпирающий глаз, травма с кровью или внезапная слепота: к врачу сейчас. Если глаз выпал, накройте его чистой тканью, смоченной водой или физраствором, и не давайте собаке тереть.",
-    "en": "An eye that has popped out or bulges, an injury with blood, or sudden blindness: go to a vet now. If the eye has popped out, cover it with a clean cloth soaked in water or saline, and don't let the dog rub it."
+    "en": "An eye that has popped out or bulges, an injury with blood, or sudden blindness: go to a vet now. If the eye has popped out, cover it with a clean cloth soaked in water or saline, and don't let the dog rub it.",
+    "uz": "Ko‘z joyidan chiqib ketgan yoki bo‘rtib qolgan, qonli jarohat bor yoki it birdan ko‘rmay qolgan: hozir veterinarga boring. Ko‘z chiqib ketgan bo‘lsa, uni suv yoki fiziologik eritma bilan ho‘llangan toza mato bilan yoping va itga ko‘zini ishqalatmang."
    }
   },
   {
@@ -41,7 +42,8 @@
    ],
    "message": {
     "ru": "Глаз мутный или голубой и болит или краснеет: это может быть глаукома. Зрение можно потерять за часы — к врачу сейчас.",
-    "en": "The eye is cloudy or blue and painful or red: this may be glaucoma. Sight can be lost within hours: go to a vet now."
+    "en": "The eye is cloudy or blue and painful or red: this may be glaucoma. Sight can be lost within hours: go to a vet now.",
+    "uz": "Ko‘z xira yoki ko‘kimtir va og‘riyapti yoki qizargan: bu glaukoma bo‘lishi mumkin. It bir necha soatda ko‘rish qobiliyatini yo‘qotishi mumkin: hozir veterinarga boring."
    },
    "any": [
     "squint",
@@ -57,7 +59,8 @@
    ],
    "message": {
     "ru": "Щурится или держит глаз закрытым: глазу больно. Это может быть язва роговицы или соринка. К врачу сегодня. Не трите глаз и не капайте капли для людей.",
-    "en": "Squinting or keeping the eye closed means the eye hurts. It may be a corneal ulcer or something in the eye. See a vet today. Don't rub the eye or use human drops."
+    "en": "Squinting or keeping the eye closed means the eye hurts. It may be a corneal ulcer or something in the eye. See a vet today. Don't rub the eye or use human drops.",
+    "uz": "It ko‘zini qissa yoki yumib tursa, ko‘zi og‘riyapti. Shox pardada yara yoki ko‘z ichida begona narsa bo‘lishi mumkin. Bugun veterinarga ko‘rsating. Ko‘zni ishqalamang va odamlar tomchisini tomizmang."
    }
   },
   {
@@ -68,7 +71,8 @@
    ],
    "message": {
     "ru": "Мутное пятно на поверхности глаза: возможна язва роговицы. К врачу сегодня.",
-    "en": "A cloudy spot on the surface of the eye: possibly a corneal ulcer. See a vet today."
+    "en": "A cloudy spot on the surface of the eye: possibly a corneal ulcer. See a vet today.",
+    "uz": "Ko‘z yuzasida xira dog‘ bor: shox parda yarasi bo‘lishi mumkin. Bugun veterinarga ko‘rsating."
    }
   },
   {
@@ -79,7 +83,8 @@
    ],
    "message": {
     "ru": "Весь глаз стал мутным или голубым: к врачу сегодня.",
-    "en": "The whole eye turned cloudy or blue: see a vet today."
+    "en": "The whole eye turned cloudy or blue: see a vet today.",
+    "uz": "Butun ko‘z xiralashgan yoki ko‘karib qolgan: bugun veterinarga ko‘rsating."
    }
   },
   {
@@ -90,7 +95,8 @@
    ],
    "message": {
     "ru": "Глаз болит и собака вялая: к врачу сегодня.",
-    "en": "The eye hurts and the dog is lethargic: see a vet today."
+    "en": "The eye hurts and the dog is lethargic: see a vet today.",
+    "uz": "Ko‘z og‘riyapti va it lanj: bugun veterinarga ko‘rsating."
    }
   },
   {
@@ -101,7 +107,8 @@
    ],
    "message": {
     "ru": "Густые жёлтые или зелёные выделения: покажите врачу в ближайшие дни. Протирайте глаз ватным диском, смоченным тёплой кипячёной водой, от наружного угла к носу, отдельный диск для каждого глаза.",
-    "en": "Thick yellow or green discharge: see a vet in the next few days. Wipe the eye with a cotton pad soaked in warm boiled water, from the outer corner towards the nose, a new pad for each eye."
+    "en": "Thick yellow or green discharge: see a vet in the next few days. Wipe the eye with a cotton pad soaked in warm boiled water, from the outer corner towards the nose, a new pad for each eye.",
+    "uz": "Quyuq sariq yoki yashil ajralma: yaqin kunlarda veterinarga ko‘rsating. Ko‘zni iliq qaynatilgan suv bilan ho‘llangan paxta diskda tashqi burchakdan burun tomonga arting, har bir ko‘z uchun yangi disk oling."
    }
   },
   {
@@ -112,7 +119,8 @@
    ],
    "message": {
     "ru": "Липкие выделения и тусклый глаз: возможен сухой глаз. Покажите врачу в ближайшие дни.",
-    "en": "Sticky discharge and a dull eye: possibly dry eye. See a vet in the next few days."
+    "en": "Sticky discharge and a dull eye: possibly dry eye. See a vet in the next few days.",
+    "uz": "Yopishqoq ajralma va xira ko‘z: “quruq ko‘z” bo‘lishi mumkin. Yaqin kunlarda veterinarga ko‘rsating."
    }
   },
   {
@@ -123,7 +131,8 @@
    ],
    "message": {
     "ru": "Красный шарик в углу глаза: покажите врачу в ближайшие дни, не пытайтесь вправить сами.",
-    "en": "A red lump in the corner of the eye: see a vet in the next few days; don't try to push it back."
+    "en": "A red lump in the corner of the eye: see a vet in the next few days; don't try to push it back.",
+    "uz": "Ko‘z burchagida qizil shish: yaqin kunlarda veterinarga ko‘rsating, uni o‘zingiz ichkariga itarmang."
    }
   },
   {
@@ -132,7 +141,8 @@
    "all": [],
    "message": {
     "ru": "Зрачок мутнеет или собака хуже видит: покажите врачу в ближайшие недели. Если глаз начнёт болеть или краснеть — сразу.",
-    "en": "The pupil is turning cloudy or the dog sees worse: see a vet in the next few weeks. If the eye becomes painful or red, go right away."
+    "en": "The pupil is turning cloudy or the dog sees worse: see a vet in the next few weeks. If the eye becomes painful or red, go right away.",
+    "uz": "Qorachiq xiralashyapti yoki it yomonroq ko‘ryapti: yaqin haftalarda veterinarga ko‘rsating. Ko‘z og‘risa yoki qizarsa, darhol boring."
    },
    "any": [
     "cloudy=lens",
@@ -147,7 +157,8 @@
    ],
    "message": {
     "ru": "Веко завёрнуто или волоски трут глаз: покажите врачу в ближайшие дни, это может поцарапать глаз.",
-    "en": "The eyelid rolls in or hairs rub the eye: see a vet in the next few days, as it can scratch the eye."
+    "en": "The eyelid rolls in or hairs rub the eye: see a vet in the next few days, as it can scratch the eye.",
+    "uz": "Qovoq ichkariga qayrilgan yoki jun ko‘zga tegyapti: yaqin kunlarda veterinarga ko‘rsating, bu ko‘zni tirnashi mumkin."
    }
   },
   {
@@ -158,7 +169,8 @@
    ],
    "message": {
     "ru": "Беспокоит больше недели: покажите врачу в ближайшие дни.",
-    "en": "It has gone on for more than a week: see a vet in the next few days."
+    "en": "It has gone on for more than a week: see a vet in the next few days.",
+    "uz": "Bir haftadan ko‘p davom etyapti: yaqin kunlarda veterinarga ko‘rsating."
    }
   },
   {
@@ -169,26 +181,31 @@
    ],
    "message": {
     "ru": "Щенок младше 3 недель: в этом возрасте состояние ухудшается за часы. К врачу сегодня, даже если признак кажется лёгким. По дороге держите щенка в тепле.",
-    "en": "A puppy under 3 weeks old can get worse within hours. See a vet today, even if the sign looks mild. Keep the puppy warm on the way."
+    "en": "A puppy under 3 weeks old can get worse within hours. See a vet today, even if the sign looks mild. Keep the puppy warm on the way.",
+    "uz": "3 haftaga to‘lmagan kuchukchaning ahvoli bir necha soatda yomonlashishi mumkin. Belgi yengil ko‘rinsa ham, bugun veterinarga ko‘rsating. Yo‘lda kuchukchani issiq tuting."
    }
   }
  ],
  "heads": {
   "emergency": {
    "ru": "ЭКСТРЕННО: поезжайте к ветеринару сейчас.",
-   "en": "EMERGENCY: go to a vet now."
+   "en": "EMERGENCY: go to a vet now.",
+   "uz": "O‘TA SHOSHILINCH: hozir veterinarga olib boring."
   },
   "urgent": {
    "ru": "СРОЧНО: нужен осмотр ветеринара сегодня.",
-   "en": "URGENT: the dog needs a vet exam today."
+   "en": "URGENT: the dog needs a vet exam today.",
+   "uz": "SHOSHILINCH: itni bugun veterinar ko‘rishi kerak."
   },
   "check": {
    "ru": "Не экстренно. Покажите собаку врачу в ближайшие дни.",
-   "en": "Not an emergency. Take the dog to a vet in the next few days."
+   "en": "Not an emergency. Take the dog to a vet in the next few days.",
+   "uz": "Shoshilinch emas. Itni yaqin kunlarda veterinarga ko‘rsating."
   },
   "watch": {
    "ru": "Опасных признаков не найдено. Протирайте глаз тёплой кипячёной водой и наблюдайте 1–2 дня. Не капайте капли для людей. Если начнёт щуриться, помутнеет или не станет лучше за 2 дня — к врачу.",
-   "en": "No danger signs found. Wipe the eye with warm boiled water and watch for 1–2 days. Don't use human eye drops. If the dog starts squinting, the eye turns cloudy, or it isn't better in 2 days, see a vet."
+   "en": "No danger signs found. Wipe the eye with warm boiled water and watch for 1–2 days. Don't use human eye drops. If the dog starts squinting, the eye turns cloudy, or it isn't better in 2 days, see a vet.",
+   "uz": "Xavfli belgilar topilmadi. Ko‘zni iliq qaynatilgan suv bilan arting va 1–2 kun kuzating. Odamlar uchun ko‘z tomchisini ishlatmang. It ko‘zini qissa, ko‘z xiralashsa yoki 2 kunda yaxshilanmasa, veterinarga ko‘rsating."
   }
  },
  "clusters": {},
@@ -196,7 +213,8 @@
   "age_class": {
    "text": {
     "ru": "Возраст",
-    "en": "Age"
+    "en": "Age",
+    "uz": "Yoshi"
    },
    "mode": "auto",
    "kind": "categorical",
@@ -210,236 +228,281 @@
   "danger": {
    "text": {
     "ru": "Есть ли что-то из этого: глаз выпал или сильно выпирает из глазницы; травма глаза с кровью; глаз стал заметно больше другого; собака вдруг перестала видеть (натыкается на предметы)?",
-    "en": "Do you see any of these: the eye has popped out or bulges strongly; an eye injury with blood; one eye is clearly bigger than the other; the dog suddenly went blind (bumps into things)?"
+    "en": "Do you see any of these: the eye has popped out or bulges strongly; an eye injury with blood; one eye is clearly bigger than the other; the dog suddenly went blind (bumps into things)?",
+    "uz": "Quyidagilardan biri bormi: ko‘z joyidan chiqqan yoki qattiq bo‘rtgan; ko‘z qonli jarohatlangan; bir ko‘z ikkinchisidan aniq katta; it birdan ko‘rmay qolgan (narsalarga urilyapti)?"
    },
    "short": {
     "ru": "опасные признаки",
-    "en": "danger signs"
+    "en": "danger signs",
+    "uz": "xavfli belgilar"
    },
    "kind": "binary"
   },
   "which": {
    "text": {
     "ru": "Сколько глаз беспокоит?",
-    "en": "How many eyes are affected?"
+    "en": "How many eyes are affected?",
+    "uz": "Nechta ko‘zda muammo bor?"
    },
    "short": {
     "ru": "какой глаз",
-    "en": "which eye"
+    "en": "which eye",
+    "uz": "qaysi ko‘z"
    },
    "kind": "categorical",
    "options": {
     "one": {
      "ru": "Один",
-     "en": "One"
+     "en": "One",
+     "uz": "Bittasida"
     },
     "both": {
      "ru": "Оба",
-     "en": "Both"
+     "en": "Both",
+     "uz": "Ikkalasida"
     }
    }
   },
   "squint": {
    "text": {
     "ru": "Щурится, держит глаз закрытым или боится света?",
-    "en": "Is the dog squinting, keeping the eye closed, or avoiding light?"
+    "en": "Is the dog squinting, keeping the eye closed, or avoiding light?",
+    "uz": "It ko‘zini qisyaptimi, yumib turibdimi yoki yorug‘likdan qochyaptimi?"
    },
    "short": {
     "ru": "щурится",
-    "en": "squinting"
+    "en": "squinting",
+    "uz": "ko‘zini qisadi"
    },
    "kind": "binary"
   },
   "discharge": {
    "text": {
     "ru": "Какие выделения из глаза?",
-    "en": "What kind of discharge?"
+    "en": "What kind of discharge?",
+    "uz": "Ko‘zdan qanday ajralma kelyapti?"
    },
    "short": {
     "ru": "выделения",
-    "en": "discharge"
+    "en": "discharge",
+    "uz": "ajralma"
    },
    "kind": "categorical",
    "options": {
     "none": {
      "ru": "Нет",
-     "en": "None"
+     "en": "None",
+     "uz": "Yo‘q"
     },
     "watery": {
      "ru": "Прозрачные слёзы",
-     "en": "Clear tears"
+     "en": "Clear tears",
+     "uz": "Tiniq yosh"
     },
     "thick": {
      "ru": "Густые жёлтые или зелёные",
-     "en": "Thick yellow or green"
+     "en": "Thick yellow or green",
+     "uz": "Quyuq sariq yoki yashil"
     },
     "sticky": {
      "ru": "Липкие серые нитки, глаз тусклый",
-     "en": "Sticky grey strands, the eye looks dull"
+     "en": "Sticky grey strands, the eye looks dull",
+     "uz": "Yopishqoq kulrang iplar, ko‘z xira"
     }
    }
   },
   "red": {
    "text": {
     "ru": "Белок глаза или веки красные?",
-    "en": "Is the white of the eye or the eyelid red?"
+    "en": "Is the white of the eye or the eyelid red?",
+    "uz": "Ko‘z oqi yoki qovoq qizarganmi?"
    },
    "short": {
     "ru": "покраснение",
-    "en": "redness"
+    "en": "redness",
+    "uz": "qizarish"
    },
    "kind": "binary"
   },
   "cloudy": {
    "text": {
     "ru": "Есть ли помутнение?",
-    "en": "Is there any cloudiness?"
+    "en": "Is there any cloudiness?",
+    "uz": "Xiralik bormi?"
    },
    "short": {
     "ru": "помутнение",
-    "en": "cloudiness"
+    "en": "cloudiness",
+    "uz": "xiralik"
    },
    "kind": "categorical",
    "options": {
     "none": {
      "ru": "Нет",
-     "en": "No"
+     "en": "No",
+     "uz": "Yo‘q"
     },
     "blue_whole": {
      "ru": "Весь глаз мутный или голубой",
-     "en": "The whole eye looks cloudy or blue"
+     "en": "The whole eye looks cloudy or blue",
+     "uz": "Butun ko‘z xira yoki ko‘kimtir"
     },
     "spot": {
      "ru": "Белое или мутное пятно на поверхности глаза",
-     "en": "A white or cloudy spot on the surface of the eye"
+     "en": "A white or cloudy spot on the surface of the eye",
+     "uz": "Ko‘z yuzasida oq yoki xira dog‘"
     },
     "lens": {
      "ru": "Зрачок постепенно стал мутным или белым",
-     "en": "The pupil slowly turned cloudy or white"
+     "en": "The pupil slowly turned cloudy or white",
+     "uz": "Qorachiq asta-sekin xira yoki oq bo‘lib qolgan"
     }
    }
   },
   "lump": {
    "text": {
     "ru": "Во внутреннем углу глаза красный «шарик» или припухлость?",
-    "en": "Is there a red “ball” or swelling in the inner corner of the eye?"
+    "en": "Is there a red “ball” or swelling in the inner corner of the eye?",
+    "uz": "Ko‘zning ichki burchagida qizil “sharcha” yoki shish bormi?"
    },
    "short": {
     "ru": "красный шарик в углу",
-    "en": "red lump in the corner"
+    "en": "red lump in the corner",
+    "uz": "burchakda qizil shish"
    },
    "kind": "binary"
   },
   "rubbing": {
    "text": {
     "ru": "Трёт глаз лапой или о мебель?",
-    "en": "Does it rub the eye with a paw or against furniture?"
+    "en": "Does it rub the eye with a paw or against furniture?",
+    "uz": "Ko‘zini panjasi bilan yoki mebelga ishqalaydimi?"
    },
    "short": {
     "ru": "трёт глаз",
-    "en": "rubs the eye"
+    "en": "rubs the eye",
+    "uz": "ko‘zini ishqalaydi"
    },
    "kind": "binary"
   },
   "sudden_walk": {
    "text": {
     "ru": "Началось внезапно, после прогулки, игры в кустах, ветра или драки?",
-    "en": "Did it start suddenly, after a walk, playing in bushes, wind or a fight?"
+    "en": "Did it start suddenly, after a walk, playing in bushes, wind or a fight?",
+    "uz": "Bu sayrdan, butalar orasidagi o‘yindan, shamoldan yoki urishgandan keyin birdan boshlandimi?"
    },
    "short": {
     "ru": "внезапно после прогулки",
-    "en": "sudden after a walk"
+    "en": "sudden after a walk",
+    "uz": "sayrdan keyin birdan"
    },
    "kind": "binary"
   },
   "itchy_skin": {
    "text": {
     "ru": "Также чешет морду, лапы или уши; хуже весной или летом?",
-    "en": "Does it also scratch its face, paws or ears; worse in spring or summer?"
+    "en": "Does it also scratch its face, paws or ears; worse in spring or summer?",
+    "uz": "Yuzi, panjalari yoki quloqlarini ham qashiydimi, bahor yoki yozda kuchayadimi?"
    },
    "short": {
     "ru": "зуд кожи",
-    "en": "itchy skin"
+    "en": "itchy skin",
+    "uz": "teri qichishi"
    },
    "kind": "binary"
   },
   "flat_face": {
    "text": {
     "ru": "Порода с короткой мордой и выпуклыми глазами (мопс, ши-тцу, пекинес, французский бульдог)?",
-    "en": "Is it a short-nosed breed with prominent eyes (pug, shih tzu, pekingese, French bulldog)?"
+    "en": "Is it a short-nosed breed with prominent eyes (pug, shih tzu, pekingese, French bulldog)?",
+    "uz": "Itning zoti kalta burunli va bo‘rtib turgan ko‘zlimi (mops, shi-tsu, pekines, fransuz buldogi)?"
    },
    "short": {
     "ru": "короткая морда",
-    "en": "short nose"
+    "en": "short nose",
+    "uz": "kalta burun"
    },
    "kind": "binary"
   },
   "brown_stain": {
    "text": {
     "ru": "Под глазами коричневые или рыжие дорожки от слёз?",
-    "en": "Are there brown or reddish tear stains under the eyes?"
+    "en": "Are there brown or reddish tear stains under the eyes?",
+    "uz": "Ko‘z ostida jigarrang yoki qizg‘ish yosh izlari bormi?"
    },
    "short": {
     "ru": "слёзные дорожки",
-    "en": "tear stains"
+    "en": "tear stains",
+    "uz": "yosh izlari"
    },
    "kind": "binary"
   },
   "hair_touch": {
    "text": {
     "ru": "Веко завёрнуто внутрь или волоски касаются глаза?",
-    "en": "Does the eyelid roll inwards, or do hairs touch the eye?"
+    "en": "Does the eyelid roll inwards, or do hairs touch the eye?",
+    "uz": "Qovoq ichkariga qayrilganmi yoki jun ko‘zga tegadimi?"
    },
    "short": {
     "ru": "веко внутрь",
-    "en": "eyelid rolls in"
+    "en": "eyelid rolls in",
+    "uz": "qovoq qayrilgan"
    },
    "kind": "binary"
   },
   "vision": {
    "text": {
     "ru": "Стала хуже видеть: натыкается в темноте, неуверенно на лестнице?",
-    "en": "Seeing worse: bumps into things in the dark, unsure on stairs?"
+    "en": "Seeing worse: bumps into things in the dark, unsure on stairs?",
+    "uz": "Yomonroq ko‘ryaptimi: qorong‘ida narsalarga uriladi, zinada ikkilanadi?"
    },
    "short": {
     "ru": "хуже видит",
-    "en": "sees worse"
+    "en": "sees worse",
+    "uz": "yomon ko‘radi"
    },
    "kind": "binary"
   },
   "pain_head": {
    "text": {
     "ru": "Не даёт трогать голову, вялая, хуже ест?",
-    "en": "Doesn't let you touch its head, lethargic, eating less?"
+    "en": "Doesn't let you touch its head, lethargic, eating less?",
+    "uz": "Boshini ushlatmaydimi, lanjmi, kam yeyaptimi?"
    },
    "short": {
     "ru": "боль, вялость",
-    "en": "pain, lethargy"
+    "en": "pain, lethargy",
+    "uz": "og‘riq, lanjlik"
    },
    "kind": "binary"
   },
   "duration": {
    "text": {
     "ru": "Как долго это длится?",
-    "en": "How long has this been going on?"
+    "en": "How long has this been going on?",
+    "uz": "Bu qancha vaqtdan beri davom etyapti?"
    },
    "short": {
     "ru": "сколько длится",
-    "en": "duration"
+    "en": "duration",
+    "uz": "davomiyligi"
    },
    "kind": "categorical",
    "options": {
     "hours": {
      "ru": "Меньше суток",
-     "en": "Less than a day"
+     "en": "Less than a day",
+     "uz": "Bir kundan kam"
     },
     "days": {
      "ru": "1–7 дней",
-     "en": "1–7 days"
+     "en": "1–7 days",
+     "uz": "1–7 kun"
     },
     "weeks": {
      "ru": "Больше недели",
-     "en": "More than a week"
+     "en": "More than a week",
+     "uz": "Bir haftadan ko‘p"
     }
    }
   }
@@ -449,16 +512,19 @@
    "id": "conj",
    "name": {
     "ru": "Конъюнктивит (воспаление слизистой глаза)",
-    "en": "Conjunctivitis (inflamed eye lining)"
+    "en": "Conjunctivitis (inflamed eye lining)",
+    "uz": "Konyunktivit (ko‘z shilliq pardasining yallig‘lanishi)"
    },
    "prior": 0.2,
    "confirm": {
     "ru": "Осмотр глаза, иногда тест с краской и тест на количество слёз.",
-    "en": "Eye exam, sometimes a dye test and a tear test."
+    "en": "Eye exam, sometimes a dye test and a tear test.",
+    "uz": "Ko‘zni ko‘rish, ba’zan bo‘yoqli test va ko‘z yoshi testi."
    },
    "home": {
     "ru": "Протирайте глаз ватным диском, смоченным тёплой кипячёной водой, от наружного угла к носу, отдельный диск для каждого глаза. Покажите врачу, если выделения густые или не проходят за 2 дня. Не капайте капли для людей без врача: некоторые из них вредят глазу собаки.",
-    "en": "Wipe the eye with a cotton pad soaked in warm boiled water, from the outer corner towards the nose, a new pad for each eye. See a vet if the discharge is thick or doesn't clear in 2 days. Don't use human eye drops without a vet: some of them harm a dog's eye."
+    "en": "Wipe the eye with a cotton pad soaked in warm boiled water, from the outer corner towards the nose, a new pad for each eye. See a vet if the discharge is thick or doesn't clear in 2 days. Don't use human eye drops without a vet: some of them harm a dog's eye.",
+    "uz": "Ko‘zni iliq qaynatilgan suv bilan ho‘llangan paxta diskda tashqi burchakdan burun tomonga arting, har bir ko‘z uchun yangi disk oling. Ajralma quyuq bo‘lsa yoki 2 kunda o‘tmasa, veterinarga ko‘rsating. Veterinarsiz odamlar uchun ko‘z tomchisini ishlatmang: ayrimlari itning ko‘ziga zarar qiladi."
    },
    "p": {
     "age_class": {
@@ -528,16 +594,19 @@
    "id": "allergy",
    "name": {
     "ru": "Аллергия (слезятся оба глаза)",
-    "en": "Allergy (both eyes watery)"
+    "en": "Allergy (both eyes watery)",
+    "uz": "Allergiya (ikkala ko‘z yoshlanadi)"
    },
    "prior": 0.15,
    "confirm": {
     "ru": "Осмотр; врач подберёт лечение аллергии.",
-    "en": "Exam; the vet chooses allergy treatment."
+    "en": "Exam; the vet chooses allergy treatment.",
+    "uz": "Ko‘rik; allergiya davosini veterinar tanlaydi."
    },
    "home": {
     "ru": "После прогулок протирайте морду и глаза влажной салфеткой. Если щурится или появился гной — к врачу. Не капайте капли для людей без врача: некоторые из них вредят глазу собаки.",
-    "en": "After walks wipe the face and eyes with a damp cloth. If the dog squints or pus appears, see a vet. Don't use human eye drops without a vet: some of them harm a dog's eye."
+    "en": "After walks wipe the face and eyes with a damp cloth. If the dog squints or pus appears, see a vet. Don't use human eye drops without a vet: some of them harm a dog's eye.",
+    "uz": "Sayrdan keyin yuzi va ko‘zlarini nam mato bilan arting. It ko‘zini qissa yoki yiring paydo bo‘lsa, veterinarga ko‘rsating. Veterinarsiz odamlar uchun ko‘z tomchisini ishlatmang: ayrimlari itning ko‘ziga zarar qiladi."
    },
    "p": {
     "age_class": {
@@ -607,16 +676,19 @@
    "id": "foreign",
    "name": {
     "ru": "Соринка или травинка в глазу",
-    "en": "Something in the eye (dust, grass)"
+    "en": "Something in the eye (dust, grass)",
+    "uz": "Ko‘zga biror narsa tushgan (chang, o‘t)"
    },
    "prior": 0.07,
    "confirm": {
     "ru": "Осмотр под увеличением, промывание, тест с краской на царапины.",
-    "en": "Exam under magnification, flushing, a dye test for scratches."
+    "en": "Exam under magnification, flushing, a dye test for scratches.",
+    "uz": "Kattalashtirib ko‘rish, yuvish, tirnalishni ko‘rsatadigan bo‘yoqli test."
    },
    "home": {
     "ru": "Можно аккуратно промыть глаз тёплой кипячёной водой или физраствором. Не пытайтесь достать соринку пальцами или пинцетом. Если щурится дольше пары часов — к врачу сегодня. Не капайте капли для людей без врача: некоторые из них вредят глазу собаки.",
-    "en": "You can gently rinse the eye with warm boiled water or saline. Don't try to remove it with fingers or tweezers. If the dog squints for more than a couple of hours, see a vet today. Don't use human eye drops without a vet: some of them harm a dog's eye."
+    "en": "You can gently rinse the eye with warm boiled water or saline. Don't try to remove it with fingers or tweezers. If the dog squints for more than a couple of hours, see a vet today. Don't use human eye drops without a vet: some of them harm a dog's eye.",
+    "uz": "Ko‘zni iliq qaynatilgan suv yoki fiziologik eritma bilan ohista yuvish mumkin. Barmoq yoki pinset bilan olishga urinmang. It bir-ikki soatdan ko‘p ko‘zini qissa, bugun veterinarga ko‘rsating. Veterinarsiz odamlar uchun ko‘z tomchisini ishlatmang: ayrimlari itning ko‘ziga zarar qiladi."
    },
    "p": {
     "age_class": {
@@ -686,16 +758,19 @@
    "id": "ulcer",
    "name": {
     "ru": "Царапина или язва роговицы",
-    "en": "Scratch or ulcer on the eye surface (cornea)"
+    "en": "Scratch or ulcer on the eye surface (cornea)",
+    "uz": "Ko‘z yuzasi (shox parda) tirnalgan yoki yara bo‘lgan"
    },
    "prior": 0.1,
    "confirm": {
     "ru": "Тест с флуоресцеином (краска показывает язву).",
-    "en": "Fluorescein test (a dye shows the ulcer)."
+    "en": "Fluorescein test (a dye shows the ulcer).",
+    "uz": "Flyuoressein testi (bo‘yoq yarani ko‘rsatadi)."
    },
    "home": {
     "ru": "К врачу сегодня: язва может быстро углубиться. Не давайте тереть глаз (воротник, если есть). Не капайте капли для людей без врача: некоторые из них вредят глазу собаки.",
-    "en": "See a vet today: an ulcer can deepen quickly. Don't let the dog rub the eye (use a cone if you have one). Don't use human eye drops without a vet: some of them harm a dog's eye."
+    "en": "See a vet today: an ulcer can deepen quickly. Don't let the dog rub the eye (use a cone if you have one). Don't use human eye drops without a vet: some of them harm a dog's eye.",
+    "uz": "Bugun veterinarga ko‘rsating: yara tez chuqurlashishi mumkin. Itga ko‘zini ishqalatmang (himoya yoqasi bo‘lsa, taqing). Veterinarsiz odamlar uchun ko‘z tomchisini ishlatmang: ayrimlari itning ko‘ziga zarar qiladi."
    },
    "p": {
     "age_class": {
@@ -765,16 +840,19 @@
    "id": "dry",
    "name": {
     "ru": "Сухой глаз (мало слёз)",
-    "en": "Dry eye (not enough tears)"
+    "en": "Dry eye (not enough tears)",
+    "uz": "Quruq ko‘z (ko‘z yoshi yetishmaydi)"
    },
    "prior": 0.06,
    "confirm": {
     "ru": "Тест Ширмера (полоска измеряет количество слёз).",
-    "en": "Schirmer test (a strip measures tear production)."
+    "en": "Schirmer test (a strip measures tear production).",
+    "uz": "Shirmer testi (maxsus tasma ko‘z yoshi miqdorini o‘lchaydi)."
    },
    "home": {
     "ru": "Протирайте глаз ватным диском, смоченным тёплой кипячёной водой, от наружного угла к носу, отдельный диск для каждого глаза. Обычно нужно лечение на долгое время — покажите врачу в ближайшие дни. Не капайте капли для людей без врача: некоторые из них вредят глазу собаки.",
-    "en": "Wipe the eye with a cotton pad soaked in warm boiled water, from the outer corner towards the nose, a new pad for each eye. It usually needs long-term treatment; see a vet in the next few days. Don't use human eye drops without a vet: some of them harm a dog's eye."
+    "en": "Wipe the eye with a cotton pad soaked in warm boiled water, from the outer corner towards the nose, a new pad for each eye. It usually needs long-term treatment; see a vet in the next few days. Don't use human eye drops without a vet: some of them harm a dog's eye.",
+    "uz": "Ko‘zni iliq qaynatilgan suv bilan ho‘llangan paxta diskda tashqi burchakdan burun tomonga arting, har bir ko‘z uchun yangi disk oling. Odatda uzoq davolash kerak bo‘ladi, yaqin kunlarda veterinarga ko‘rsating. Veterinarsiz odamlar uchun ko‘z tomchisini ishlatmang: ayrimlari itning ko‘ziga zarar qiladi."
    },
    "p": {
     "age_class": {
@@ -844,16 +922,19 @@
    "id": "cherry",
    "name": {
     "ru": "Выпадение железы третьего века («вишнёвый глаз»)",
-    "en": "Prolapsed third-eyelid gland (“cherry eye”)"
+    "en": "Prolapsed third-eyelid gland (“cherry eye”)",
+    "uz": "Uchinchi qovoq bezining chiqib qolishi (“olcha ko‘z”)"
    },
    "prior": 0.04,
    "confirm": {
     "ru": "Осмотр; часто нужна небольшая операция, чтобы вернуть железу на место.",
-    "en": "Exam; often a small surgery to put the gland back."
+    "en": "Exam; often a small surgery to put the gland back.",
+    "uz": "Ko‘rik; ko‘pincha bezni joyiga qaytarish uchun kichik operatsiya qilinadi."
    },
    "home": {
     "ru": "Не пытайтесь вправить сами. Покажите врачу в ближайшие дни. Не капайте капли для людей без врача: некоторые из них вредят глазу собаки.",
-    "en": "Don't try to push it back yourself. See a vet in the next few days. Don't use human eye drops without a vet: some of them harm a dog's eye."
+    "en": "Don't try to push it back yourself. See a vet in the next few days. Don't use human eye drops without a vet: some of them harm a dog's eye.",
+    "uz": "Uni o‘zingiz ichkariga itarmang. Yaqin kunlarda veterinarga ko‘rsating. Veterinarsiz odamlar uchun ko‘z tomchisini ishlatmang: ayrimlari itning ko‘ziga zarar qiladi."
    },
    "p": {
     "age_class": {
@@ -923,16 +1004,19 @@
    "id": "eyelid",
    "name": {
     "ru": "Заворот века или ресницы трут глаз",
-    "en": "Eyelid rolling in, or lashes rubbing the eye"
+    "en": "Eyelid rolling in, or lashes rubbing the eye",
+    "uz": "Qovoq ichkariga qayrilgan yoki kipriklar ko‘zga ishqalanadi"
    },
    "prior": 0.06,
    "confirm": {
     "ru": "Осмотр век; иногда нужна операция.",
-    "en": "Eyelid exam; sometimes surgery is needed."
+    "en": "Eyelid exam; sometimes surgery is needed.",
+    "uz": "Qovoqlarni ko‘rish; ba’zan operatsiya kerak bo‘ladi."
    },
    "home": {
     "ru": "Протирайте глаз ватным диском, смоченным тёплой кипячёной водой, от наружного угла к носу, отдельный диск для каждого глаза. Покажите врачу в ближайшие дни: трение может поцарапать глаз. Не капайте капли для людей без врача: некоторые из них вредят глазу собаки.",
-    "en": "Wipe the eye with a cotton pad soaked in warm boiled water, from the outer corner towards the nose, a new pad for each eye. See a vet in the next few days: rubbing can scratch the eye. Don't use human eye drops without a vet: some of them harm a dog's eye."
+    "en": "Wipe the eye with a cotton pad soaked in warm boiled water, from the outer corner towards the nose, a new pad for each eye. See a vet in the next few days: rubbing can scratch the eye. Don't use human eye drops without a vet: some of them harm a dog's eye.",
+    "uz": "Ko‘zni iliq qaynatilgan suv bilan ho‘llangan paxta diskda tashqi burchakdan burun tomonga arting, har bir ko‘z uchun yangi disk oling. Yaqin kunlarda veterinarga ko‘rsating: ishqalanish ko‘zni tirnashi mumkin. Veterinarsiz odamlar uchun ko‘z tomchisini ishlatmang: ayrimlari itning ko‘ziga zarar qiladi."
    },
    "p": {
     "age_class": {
@@ -1002,16 +1086,19 @@
    "id": "glaucoma",
    "name": {
     "ru": "Глаукома (высокое давление в глазу)",
-    "en": "Glaucoma (high pressure in the eye)"
+    "en": "Glaucoma (high pressure in the eye)",
+    "uz": "Glaukoma (ko‘z ichidagi yuqori bosim)"
    },
    "prior": 0.025,
    "confirm": {
     "ru": "Измерение давления в глазу (тонометрия).",
-    "en": "Measuring the pressure in the eye (tonometry)."
+    "en": "Measuring the pressure in the eye (tonometry).",
+    "uz": "Ko‘z ichi bosimini o‘lchash (tonometriya)."
    },
    "home": {
     "ru": "К врачу сейчас: при глаукоме зрение можно потерять за часы. Не капайте капли для людей без врача: некоторые из них вредят глазу собаки.",
-    "en": "Go to a vet now: with glaucoma, sight can be lost within hours. Don't use human eye drops without a vet: some of them harm a dog's eye."
+    "en": "Go to a vet now: with glaucoma, sight can be lost within hours. Don't use human eye drops without a vet: some of them harm a dog's eye.",
+    "uz": "Hozir veterinarga boring: glaukomada it bir necha soatda ko‘rmay qolishi mumkin. Veterinarsiz odamlar uchun ko‘z tomchisini ishlatmang: ayrimlari itning ko‘ziga zarar qiladi."
    },
    "p": {
     "age_class": {
@@ -1081,16 +1168,19 @@
    "id": "uveitis",
    "name": {
     "ru": "Воспаление внутри глаза (увеит)",
-    "en": "Inflammation inside the eye (uveitis)"
+    "en": "Inflammation inside the eye (uveitis)",
+    "uz": "Ko‘z ichining yallig‘lanishi (uveit)"
    },
    "prior": 0.035,
    "confirm": {
     "ru": "Осмотр глаза, давление, анализы крови на причину.",
-    "en": "Eye exam, pressure check, blood tests for the cause."
+    "en": "Eye exam, pressure check, blood tests for the cause.",
+    "uz": "Ko‘zni ko‘rish, bosimni o‘lchash, sababni topish uchun qon tahlili."
    },
    "home": {
     "ru": "К врачу сегодня. Держите собаку в полутёмной комнате, если ей больно от света. Не капайте капли для людей без врача: некоторые из них вредят глазу собаки.",
-    "en": "See a vet today. Keep the dog in a dim room if light hurts. Don't use human eye drops without a vet: some of them harm a dog's eye."
+    "en": "See a vet today. Keep the dog in a dim room if light hurts. Don't use human eye drops without a vet: some of them harm a dog's eye.",
+    "uz": "Bugun veterinarga ko‘rsating. Yorug‘lik og‘ritsa, itni xiraroq xonada saqlang. Veterinarsiz odamlar uchun ko‘z tomchisini ishlatmang: ayrimlari itning ko‘ziga zarar qiladi."
    },
    "p": {
     "age_class": {
@@ -1160,16 +1250,19 @@
    "id": "cataract",
    "name": {
     "ru": "Помутнение хрусталика (катаракта или возрастное)",
-    "en": "Cloudy lens (cataract or age-related)"
+    "en": "Cloudy lens (cataract or age-related)",
+    "uz": "Ko‘z gavharining xiralashishi (katarakta yoki yoshga bog‘liq)"
    },
    "prior": 0.1,
    "confirm": {
     "ru": "Осмотр глаза; врач отличит катаракту от безвредного возрастного помутнения.",
-    "en": "Eye exam; the vet tells a cataract from harmless age-related cloudiness."
+    "en": "Eye exam; the vet tells a cataract from harmless age-related cloudiness.",
+    "uz": "Ko‘zni ko‘rish; veterinar kataraktani yoshga bog‘liq zararsiz xiralikdan ajratadi."
    },
    "home": {
     "ru": "Не срочно, если глаз не болит и не красный. Не переставляйте мебель, чтобы собаке было легче ориентироваться. Покажите врачу в ближайшие недели. Не капайте капли для людей без врача: некоторые из них вредят глазу собаки.",
-    "en": "Not urgent if the eye isn't painful or red. Don't move furniture around, so the dog can find its way. See a vet in the next few weeks. Don't use human eye drops without a vet: some of them harm a dog's eye."
+    "en": "Not urgent if the eye isn't painful or red. Don't move furniture around, so the dog can find its way. See a vet in the next few weeks. Don't use human eye drops without a vet: some of them harm a dog's eye.",
+    "uz": "Ko‘z og‘rimasa va qizarmasa, shoshilinch emas. It yo‘lini topa olishi uchun mebelni joyidan surmang. Yaqin haftalarda veterinarga ko‘rsating. Veterinarsiz odamlar uchun ko‘z tomchisini ishlatmang: ayrimlari itning ko‘ziga zarar qiladi."
    },
    "p": {
     "age_class": {
@@ -1239,16 +1332,19 @@
    "id": "tear_stain",
    "name": {
     "ru": "Слёзные дорожки (обычно безвредно)",
-    "en": "Tear stains (usually harmless)"
+    "en": "Tear stains (usually harmless)",
+    "uz": "Ko‘z yoshi izlari (odatda zararsiz)"
    },
    "prior": 0.08,
    "confirm": {
     "ru": "Осмотр век и слёзных протоков.",
-    "en": "Exam of the eyelids and tear ducts."
+    "en": "Exam of the eyelids and tear ducts.",
+    "uz": "Qovoq va ko‘z yoshi yo‘llarini ko‘rish."
    },
    "home": {
     "ru": "Протирайте шерсть под глазами влажной салфеткой каждый день и подстригайте волоски у глаз. Если глаз красный или щурится — к врачу. Не капайте капли для людей без врача: некоторые из них вредят глазу собаки.",
-    "en": "Wipe the fur under the eyes with a damp cloth daily and trim hairs near the eyes. If the eye is red or the dog squints, see a vet. Don't use human eye drops without a vet: some of them harm a dog's eye."
+    "en": "Wipe the fur under the eyes with a damp cloth daily and trim hairs near the eyes. If the eye is red or the dog squints, see a vet. Don't use human eye drops without a vet: some of them harm a dog's eye.",
+    "uz": "Ko‘z ostidagi junni har kuni nam mato bilan arting va ko‘z yonidagi junni qisqartiring. Ko‘z qizarsa yoki it ko‘zini qissa, veterinarga ko‘rsating. Veterinarsiz odamlar uchun ko‘z tomchisini ishlatmang: ayrimlari itning ko‘ziga zarar qiladi."
    },
    "p": {
     "age_class": {
@@ -1318,7 +1414,8 @@
    "id": "other",
    "name": {
     "ru": "Другая причина (нет в этом модуле)",
-    "en": "Another cause (not in this module)"
+    "en": "Another cause (not in this module)",
+    "uz": "Boshqa sabab (bu modulda yo‘q)"
    },
    "prior": 0.08,
    "p": {

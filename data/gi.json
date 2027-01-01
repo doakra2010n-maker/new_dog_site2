@@ -32,7 +32,8 @@
    ],
    "message": {
     "ru": "Опасные признаки: это может быть вздутие и заворот желудка, сильное кровотечение или отравление. Поезжайте к врачу сейчас и позвоните в клинику по дороге.",
-    "en": "Danger signs: this may be bloat with a twisted stomach, heavy bleeding or poisoning. Go to a vet now and call the clinic on the way."
+    "en": "Danger signs: this may be bloat with a twisted stomach, heavy bleeding or poisoning. Go to a vet now and call the clinic on the way.",
+    "uz": "Xavfli belgilar: bu oshqozonning damlab buralishi, kuchli qon ketishi yoki zaharlanish bo‘lishi mumkin. Hozir veterinarga boring va yo‘lda klinikaga qo‘ng‘iroq qiling."
    }
   },
   {
@@ -43,7 +44,8 @@
    ],
    "message": {
     "ru": "Возможно отравление: звоните врачу сейчас и возьмите упаковку. Во вкладке «Съел что-то?» можно оценить дозу.",
-    "en": "Possible poisoning: call a vet now and bring the package. The “Ate something?” tab can estimate the dose."
+    "en": "Possible poisoning: call a vet now and bring the package. The “Ate something?” tab can estimate the dose.",
+    "uz": "Zaharlanish ehtimoli bor: hozir veterinarga qo‘ng‘iroq qiling va qutisini olib boring. “Nimadir yedimi?” bo‘limida dozani baholash mumkin."
    }
   },
   {
@@ -54,7 +56,8 @@
    ],
    "message": {
     "ru": "Непривитый щенок с рвотой или поносом: это может быть парвовирус. К врачу сегодня, как можно раньше. Позвоните заранее: это заразно для других собак.",
-    "en": "An unvaccinated puppy with vomiting or diarrhea may have parvovirus. See a vet today, as early as possible. Call ahead: it is contagious to other dogs."
+    "en": "An unvaccinated puppy with vomiting or diarrhea may have parvovirus. See a vet today, as early as possible. Call ahead: it is contagious to other dogs.",
+    "uz": "Emlanmagan kuchukcha qussa yoki ichi ketsa, parvovirus bo‘lishi mumkin. Bugun, iloji boricha tezroq veterinarga ko‘rsating. Oldindan qo‘ng‘iroq qiling: bu boshqa itlarga yuqadi."
    }
   },
   {
@@ -65,7 +68,8 @@
    ],
    "message": {
     "ru": "Новорождённые щенки очень быстро теряют воду. К врачу сегодня.",
-    "en": "Newborn puppies lose water very fast. See a vet today."
+    "en": "Newborn puppies lose water very fast. See a vet today.",
+    "uz": "Yangi tug‘ilgan kuchukchalar juda tez suvsizlanadi. Bugun veterinarga ko‘rsating."
    }
   },
   {
@@ -76,7 +80,8 @@
    ],
    "message": {
     "ru": "Рвота много раз или не держится вода: есть риск обезвоживания и непроходимости. К врачу сегодня.",
-    "en": "Repeated vomiting or can't keep water down: risk of dehydration and blockage. See a vet today."
+    "en": "Repeated vomiting or can't keep water down: risk of dehydration and blockage. See a vet today.",
+    "uz": "Qayta-qayta qusyapti yoki suvni ham ushlab turolmayapti: suvsizlanish va ichak tiqilishi xavfi bor. Bugun veterinarga ko‘rsating."
    }
   },
   {
@@ -87,7 +92,8 @@
    ],
    "message": {
     "ru": "Проглоченный предмет и рвота, боль или отказ от еды: возможна непроходимость. К врачу сегодня. Не вызывайте рвоту сами.",
-    "en": "Swallowed object plus vomiting, pain or not eating: possible blockage. See a vet today. Don't make the dog vomit yourself."
+    "en": "Swallowed object plus vomiting, pain or not eating: possible blockage. See a vet today. Don't make the dog vomit yourself.",
+    "uz": "Biror narsa yutgan va qusyapti, og‘rig‘i bor yoki yemayapti: ichak tiqilgan bo‘lishi mumkin. Bugun veterinarga ko‘rsating. Itni o‘zingiz qustirmang."
    },
    "any": [
     "repeated_vomit",
@@ -101,7 +107,8 @@
    "all": [],
    "message": {
     "ru": "Много крови в стуле или чёрный стул: к врачу сегодня.",
-    "en": "A lot of blood in the stool, or black stool: see a vet today."
+    "en": "A lot of blood in the stool, or black stool: see a vet today.",
+    "uz": "Najasda qon ko‘p yoki najas qora: bugun veterinarga ko‘rsating."
    },
    "any": [
     "blood=jam",
@@ -117,7 +124,8 @@
    ],
    "message": {
     "ru": "Вялость и отказ от еды больше суток: к врачу сегодня.",
-    "en": "Lethargic and not eating for more than a day: see a vet today."
+    "en": "Lethargic and not eating for more than a day: see a vet today.",
+    "uz": "It lanj va bir kundan ko‘p yemayapti: bugun veterinarga ko‘rsating."
    }
   },
   {
@@ -128,7 +136,8 @@
    ],
    "message": {
     "ru": "Боль в животе: это может быть панкреатит или непроходимость. К врачу сегодня.",
-    "en": "Belly pain: this may be pancreatitis or a blockage. See a vet today."
+    "en": "Belly pain: this may be pancreatitis or a blockage. See a vet today.",
+    "uz": "Qorni og‘riyapti: bu pankreatit yoki ichak tiqilishi bo‘lishi mumkin. Bugun veterinarga ko‘rsating."
    }
   },
   {
@@ -137,7 +146,8 @@
    "all": [],
    "message": {
     "ru": "Длится долго или есть другие изменения (худеет, пьёт больше): покажите собаку врачу в ближайшие дни. Поможет анализ кала и крови.",
-    "en": "It has gone on for a while, or there are other changes (weight loss, drinking more): see a vet in the next few days. A stool test and a blood test help."
+    "en": "It has gone on for a while, or there are other changes (weight loss, drinking more): see a vet in the next few days. A stool test and a blood test help.",
+    "uz": "Uzoq davom etyapti yoki boshqa o‘zgarishlar ham bor (ozish, ko‘p suv ichish): yaqin kunlarda veterinarga ko‘rsating. Najas va qon tahlili yordam beradi."
    },
    "any": [
     "duration=weeks",
@@ -151,7 +161,8 @@
    "all": [],
    "message": {
     "ru": "Собака вялая или не ест: это уже не «просто расстройство». Если за сутки не лучше, к врачу; при ухудшении сразу.",
-    "en": "The dog is lethargic or not eating: this is more than a simple upset. If not better within a day, see a vet; if worse, go right away."
+    "en": "The dog is lethargic or not eating: this is more than a simple upset. If not better within a day, see a vet; if worse, go right away.",
+    "uz": "It lanj yoki yemayapti: bu oddiy oshqozon buzilishidan jiddiyroq. Bir kunda yaxshilanmasa, veterinarga ko‘rsating, yomonlashsa, darhol boring."
    },
    "any": [
     "lethargy",
@@ -166,7 +177,8 @@
    ],
    "message": {
     "ru": "Щенки быстро теряют воду: если щенок вялый, не пьёт или за 12 часов не лучше, к врачу.",
-    "en": "Puppies lose water fast: if the puppy is lethargic, not drinking or not better in 12 hours, see a vet."
+    "en": "Puppies lose water fast: if the puppy is lethargic, not drinking or not better in 12 hours, see a vet.",
+    "uz": "Kuchukchalar tez suvsizlanadi: kuchukcha lanj bo‘lsa, suv ichmasa yoki 12 soatda yaxshilanmasa, veterinarga ko‘rsating."
    }
   },
   {
@@ -177,7 +189,8 @@
    ],
    "message": {
     "ru": "У пожилых собак рвота и понос чаще связаны с другими болезнями. Если повторяется, покажите врачу в ближайшие дни.",
-    "en": "In older dogs, vomiting and diarrhea are more often linked to other illnesses. If it happens again, see a vet in the next few days."
+    "en": "In older dogs, vomiting and diarrhea are more often linked to other illnesses. If it happens again, see a vet in the next few days.",
+    "uz": "Keksa itlarda qusish va ich ketishi ko‘pincha boshqa kasalliklar bilan bog‘liq. Takrorlansa, yaqin kunlarda veterinarga ko‘rsating."
    }
   },
   {
@@ -188,26 +201,31 @@
    ],
    "message": {
     "ru": "Болеют и другие собаки: причина может быть заразной (вирус, паразиты). Держите собаку отдельно и скажите врачу.",
-    "en": "Other dogs are sick too: the cause may be contagious (a virus, parasites). Keep the dog apart and tell the vet."
+    "en": "Other dogs are sick too: the cause may be contagious (a virus, parasites). Keep the dog apart and tell the vet.",
+    "uz": "Boshqa itlar ham kasal: sababi yuqumli bo‘lishi mumkin (virus, parazitlar). Itni alohida saqlang va veterinarga ayting."
    }
   }
  ],
  "heads": {
   "emergency": {
    "ru": "ЭКСТРЕННО: поезжайте к ветеринару сейчас.",
-   "en": "EMERGENCY: go to a vet now."
+   "en": "EMERGENCY: go to a vet now.",
+   "uz": "O‘TA SHOSHILINCH: hozir veterinarga olib boring."
   },
   "urgent": {
    "ru": "СРОЧНО: нужен осмотр ветеринара сегодня.",
-   "en": "URGENT: the dog needs a vet exam today."
+   "en": "URGENT: the dog needs a vet exam today.",
+   "uz": "SHOSHILINCH: itni bugun veterinar ko‘rishi kerak."
   },
   "check": {
    "ru": "Не экстренно. Покажите собаку врачу в ближайшие дни.",
-   "en": "Not an emergency. Take the dog to a vet in the next few days."
+   "en": "Not an emergency. Take the dog to a vet in the next few days.",
+   "uz": "Shoshilinch emas. Itni yaqin kunlarda veterinarga ko‘rsating."
   },
   "watch": {
    "ru": "Опасных признаков не найдено. Если собака в остальном бодрая, можно наблюдать дома 24 часа. Не лучше или появились новые признаки — к врачу.",
-   "en": "No danger signs found. If the dog is otherwise lively, you can watch at home for 24 hours. If it is not better, or new signs appear, see a vet."
+   "en": "No danger signs found. If the dog is otherwise lively, you can watch at home for 24 hours. If it is not better, or new signs appear, see a vet.",
+   "uz": "Xavfli belgilar topilmadi. It boshqa jihatdan tetik bo‘lsa, uni uyda 24 soat kuzatish mumkin. Yaxshilanmasa yoki yangi belgilar paydo bo‘lsa, veterinarga ko‘rsating."
   }
  },
  "clusters": {},
@@ -215,7 +233,8 @@
   "age_class": {
    "text": {
     "ru": "Возраст",
-    "en": "Age"
+    "en": "Age",
+    "uz": "Yoshi"
    },
    "mode": "auto",
    "kind": "categorical",
@@ -229,33 +248,39 @@
   "danger": {
    "text": {
     "ru": "Есть ли что-то из этого: пытается рвать, но ничего не выходит, а живот вздут и твёрдый; собака упала или очень слабая, дёсны бледные или белые; рвота кровью или «кофейной гущей»; судороги или дрожь?",
-    "en": "Do you see any of these: tries to vomit but nothing comes up, and the belly is swollen and hard; the dog collapsed or is very weak, gums pale or white; vomiting blood or “coffee grounds”; seizures or trembling?"
+    "en": "Do you see any of these: tries to vomit but nothing comes up, and the belly is swollen and hard; the dog collapsed or is very weak, gums pale or white; vomiting blood or “coffee grounds”; seizures or trembling?",
+    "uz": "Quyidagilardan biri bormi: qusishga urinadi, lekin hech narsa chiqmaydi, qorni shishgan va qattiq; it yiqilgan yoki juda holsiz, milklari oqargan; qon yoki “kofe quyqasi”ga o‘xshash narsa qusyapti; tirishish yoki titroq bor?"
    },
    "short": {
     "ru": "опасные признаки",
-    "en": "danger signs"
+    "en": "danger signs",
+    "uz": "xavfli belgilar"
    },
    "kind": "binary"
   },
   "toxin": {
    "text": {
     "ru": "Могла ли собака съесть яд или опасное: крысиную приманку, лекарства людей, шоколад, ксилит (жвачка), виноград или изюм, удобрения, антифриз?",
-    "en": "Could the dog have eaten poison or something dangerous: rat bait, human medicines, chocolate, xylitol (gum), grapes or raisins, fertilizer, antifreeze?"
+    "en": "Could the dog have eaten poison or something dangerous: rat bait, human medicines, chocolate, xylitol (gum), grapes or raisins, fertilizer, antifreeze?",
+    "uz": "It zahar yoki xavfli narsa yegan bo‘lishi mumkinmi: kalamush zahari, odamlar dorisi, shokolad, ksilit (saqich), uzum yoki mayiz, o‘g‘it, antifriz?"
    },
    "short": {
     "ru": "мог съесть яд",
-    "en": "possible poison"
+    "en": "possible poison",
+    "uz": "zaharlanish ehtimoli"
    },
    "kind": "binary"
   },
   "vaccinated": {
    "text": {
     "ru": "Щенок получил все прививки, и последняя была в 16 недель или позже?",
-    "en": "Has the puppy had all its vaccines, with the last one at 16 weeks or older?"
+    "en": "Has the puppy had all its vaccines, with the last one at 16 weeks or older?",
+    "uz": "Kuchukcha barcha emlashlarni olganmi, oxirgisi 16 haftalik yoki undan katta bo‘lganda qilinganmi?"
    },
    "short": {
     "ru": "привит",
-    "en": "vaccinated"
+    "en": "vaccinated",
+    "uz": "emlangan"
    },
    "kind": "binary",
    "ask_if": {
@@ -267,244 +292,290 @@
   "main": {
    "text": {
     "ru": "Что сейчас главное?",
-    "en": "What is the main problem?"
+    "en": "What is the main problem?",
+    "uz": "Asosiy muammo nima?"
    },
    "short": {
     "ru": "главное",
-    "en": "main sign"
+    "en": "main sign",
+    "uz": "asosiy belgi"
    },
    "kind": "categorical",
    "options": {
     "vomit": {
      "ru": "Рвота",
-     "en": "Vomiting"
+     "en": "Vomiting",
+     "uz": "Qusish"
     },
     "diarrhea": {
      "ru": "Понос (жидкий стул)",
-     "en": "Diarrhea (loose stool)"
+     "en": "Diarrhea (loose stool)",
+     "uz": "Ich ketishi (suyuq najas)"
     },
     "both": {
      "ru": "И то, и другое",
-     "en": "Both"
+     "en": "Both",
+     "uz": "Ikkalasi ham"
     }
    }
   },
   "ate_garbage": {
    "text": {
     "ru": "За последние 2 дня собака ела что-то необычное: мусор, объедки со стола, кости, что-то на прогулке?",
-    "en": "In the last 2 days, did the dog eat something unusual: garbage, table scraps, bones, something on a walk?"
+    "en": "In the last 2 days, did the dog eat something unusual: garbage, table scraps, bones, something on a walk?",
+    "uz": "So‘nggi 2 kunda it odatdan tashqari narsa yedimi: axlat, dasturxon qoldig‘i, suyak, sayrda biror narsa?"
    },
    "short": {
     "ru": "ела необычное",
-    "en": "ate something unusual"
+    "en": "ate something unusual",
+    "uz": "odatdan tashqari narsa yegan"
    },
    "kind": "binary"
   },
   "fatty_food": {
    "text": {
     "ru": "Ела жирное: жир от мяса, колбасу, плов, шкурки?",
-    "en": "Did it eat fatty food: meat fat, sausage, plov, skin?"
+    "en": "Did it eat fatty food: meat fat, sausage, plov, skin?",
+    "uz": "Yog‘li ovqat yedimi: dumba yoki go‘sht yog‘i, kolbasa, osh, teri?"
    },
    "short": {
     "ru": "жирная еда",
-    "en": "fatty food"
+    "en": "fatty food",
+    "uz": "yog‘li ovqat"
    },
    "kind": "binary"
   },
   "ate_object": {
    "text": {
     "ru": "Пропала игрушка, носок, кость или кукурузный початок, или вы видели, что собака что-то проглотила?",
-    "en": "Is a toy, sock, bone or corn cob missing, or did you see the dog swallow an object?"
+    "en": "Is a toy, sock, bone or corn cob missing, or did you see the dog swallow an object?",
+    "uz": "O‘yinchoq, paypoq, suyak yoki makkajo‘xori so‘tasi yo‘qolganmi yoki it biror narsa yutganini ko‘rdingizmi?"
    },
    "short": {
     "ru": "проглотила предмет",
-    "en": "swallowed an object"
+    "en": "swallowed an object",
+    "uz": "biror narsa yutgan"
    },
    "kind": "binary"
   },
   "food_change": {
    "text": {
     "ru": "За последнюю неделю меняли корм или давали новые лакомства?",
-    "en": "In the last week, did you change the food or give new treats?"
+    "en": "In the last week, did you change the food or give new treats?",
+    "uz": "So‘nggi haftada yemini almashtirdingizmi yoki yangi shirinlik berdingizmi?"
    },
    "short": {
     "ru": "новый корм",
-    "en": "new food"
+    "en": "new food",
+    "uz": "yangi yem"
    },
    "kind": "binary"
   },
   "repeated_vomit": {
    "text": {
     "ru": "Рвота много раз (больше 3 раз за день) или не держится даже вода?",
-    "en": "Vomiting many times (more than 3 times a day), or can't keep even water down?"
+    "en": "Vomiting many times (more than 3 times a day), or can't keep even water down?",
+    "uz": "Ko‘p marta qusyaptimi (kuniga 3 martadan ko‘p) yoki suvni ham ushlab turolmayaptimi?"
    },
    "short": {
     "ru": "рвота много раз",
-    "en": "repeated vomiting"
+    "en": "repeated vomiting",
+    "uz": "qayta-qayta qusish"
    },
    "kind": "binary"
   },
   "blood": {
    "text": {
     "ru": "Есть ли кровь в стуле?",
-    "en": "Is there blood in the stool?"
+    "en": "Is there blood in the stool?",
+    "uz": "Najasda qon bormi?"
    },
    "short": {
     "ru": "кровь",
-    "en": "blood"
+    "en": "blood",
+    "uz": "qon"
    },
    "kind": "categorical",
    "options": {
     "none": {
      "ru": "Нет",
-     "en": "No"
+     "en": "No",
+     "uz": "Yo‘q"
     },
     "fresh": {
      "ru": "Немного: прожилки крови или слизь",
-     "en": "A little: streaks of blood or mucus"
+     "en": "A little: streaks of blood or mucus",
+     "uz": "Ozgina: qon izlari yoki shilimshiq"
     },
     "jam": {
      "ru": "Много: жидкий красный стул, как малиновое варенье",
-     "en": "A lot: liquid red stool, like raspberry jam"
+     "en": "A lot: liquid red stool, like raspberry jam",
+     "uz": "Ko‘p: malina murabbosiga o‘xshash suyuq qizil najas"
     },
     "black": {
      "ru": "Чёрный, как дёготь",
-     "en": "Black, like tar"
+     "en": "Black, like tar",
+     "uz": "Qora, qatronga o‘xshash"
     }
    }
   },
   "lethargy": {
    "text": {
     "ru": "Собака вялая: не хочет играть, лежит, прячется?",
-    "en": "Is the dog lethargic: doesn't want to play, lies around, hides?"
+    "en": "Is the dog lethargic: doesn't want to play, lies around, hides?",
+    "uz": "It lanjmi: o‘ynagisi kelmaydi, yotadi, yashirinadi?"
    },
    "short": {
     "ru": "вялость",
-    "en": "lethargy"
+    "en": "lethargy",
+    "uz": "lanjlik"
    },
    "kind": "binary"
   },
   "not_eating": {
    "text": {
     "ru": "Не ест больше суток?",
-    "en": "Not eating for more than a day?"
+    "en": "Not eating for more than a day?",
+    "uz": "Bir kundan ko‘p yemayaptimi?"
    },
    "short": {
     "ru": "не ест",
-    "en": "not eating"
+    "en": "not eating",
+    "uz": "yemayapti"
    },
    "kind": "binary"
   },
   "belly_pain": {
    "text": {
     "ru": "Живот болит при касании, или собака стоит сгорбившись или в «позе молитвы» (грудь у пола, зад поднят)?",
-    "en": "Is the belly painful to touch, or does the dog stand hunched or in a “praying” position (chest down, rear up)?"
+    "en": "Is the belly painful to touch, or does the dog stand hunched or in a “praying” position (chest down, rear up)?",
+    "uz": "Qornini ushlaganda og‘riydimi yoki it bukchayib yoxud “ibodat” holatida turadimi (ko‘kragi pastda, orqasi yuqorida)?"
    },
    "short": {
     "ru": "боль в животе",
-    "en": "belly pain"
+    "en": "belly pain",
+    "uz": "qorin og‘rig‘i"
    },
    "kind": "binary"
   },
   "dewormed": {
    "text": {
     "ru": "Давали таблетку от глистов за последние 3 месяца?",
-    "en": "Did the dog get a deworming tablet in the last 3 months?"
+    "en": "Did the dog get a deworming tablet in the last 3 months?",
+    "uz": "So‘nggi 3 oyda itga gijja dorisi berilganmi?"
    },
    "short": {
     "ru": "глистогонное",
-    "en": "dewormed"
+    "en": "dewormed",
+    "uz": "gijja dorisi berilgan"
    },
    "kind": "binary"
   },
   "worms_seen": {
    "text": {
     "ru": "Видели глистов в стуле или рвоте (как спагетти или рисовые зёрна)?",
-    "en": "Have you seen worms in the stool or vomit (like spaghetti or grains of rice)?"
+    "en": "Have you seen worms in the stool or vomit (like spaghetti or grains of rice)?",
+    "uz": "Najas yoki qusuqda gijja ko‘rdingizmi (spagetti yoki guruch donasiga o‘xshash)?"
    },
    "short": {
     "ru": "видны глисты",
-    "en": "worms seen"
+    "en": "worms seen",
+    "uz": "gijja ko‘rilgan"
    },
    "kind": "binary"
   },
   "stress": {
    "text": {
     "ru": "Недавно был стресс: поездка, передержка, гости, переезд, салют?",
-    "en": "Any recent stress: a trip, boarding, guests, moving, fireworks?"
+    "en": "Any recent stress: a trip, boarding, guests, moving, fireworks?",
+    "uz": "Yaqinda stress bo‘ldimi: safar, begona joyda qolish, mehmonlar, ko‘chish, mushakbozlik?"
    },
    "short": {
     "ru": "стресс",
-    "en": "stress"
+    "en": "stress",
+    "uz": "stress"
    },
    "kind": "binary"
   },
   "duration": {
    "text": {
     "ru": "Как долго это длится?",
-    "en": "How long has this been going on?"
+    "en": "How long has this been going on?",
+    "uz": "Bu qancha vaqtdan beri davom etyapti?"
    },
    "short": {
     "ru": "сколько длится",
-    "en": "duration"
+    "en": "duration",
+    "uz": "davomiyligi"
    },
    "kind": "categorical",
    "options": {
     "hours": {
      "ru": "Меньше суток",
-     "en": "Less than a day"
+     "en": "Less than a day",
+     "uz": "Bir kundan kam"
     },
     "days": {
      "ru": "1–3 дня",
-     "en": "1–3 days"
+     "en": "1–3 days",
+     "uz": "1–3 kun"
     },
     "weeks": {
      "ru": "Дольше или повторяется снова и снова",
-     "en": "Longer, or it keeps coming back"
+     "en": "Longer, or it keeps coming back",
+     "uz": "Uzoqroq yoki qayta-qayta takrorlanadi"
     }
    }
   },
   "weight_loss": {
    "text": {
     "ru": "Собака худеет: рёбра и позвоночник стали заметнее?",
-    "en": "Is the dog losing weight: ribs and spine more visible?"
+    "en": "Is the dog losing weight: ribs and spine more visible?",
+    "uz": "It ozyaptimi: qovurg‘a va umurtqasi ko‘proq bilinib qoldimi?"
    },
    "short": {
     "ru": "худеет",
-    "en": "weight loss"
+    "en": "weight loss",
+    "uz": "ozish"
    },
    "kind": "binary"
   },
   "drink_more": {
    "text": {
     "ru": "Пьёт и писает намного больше, чем раньше?",
-    "en": "Drinking and urinating much more than before?"
+    "en": "Drinking and urinating much more than before?",
+    "uz": "Avvalgidan ancha ko‘p suv ichib, ko‘p siyadimi?"
    },
    "short": {
     "ru": "пьёт больше",
-    "en": "drinks more"
+    "en": "drinks more",
+    "uz": "ko‘proq suv ichadi"
    },
    "kind": "binary"
   },
   "straining": {
    "text": {
     "ru": "Часто ходит в туалет понемногу и тужится, в стуле слизь?",
-    "en": "Goes to the toilet often, passes small amounts and strains, mucus in the stool?"
+    "en": "Goes to the toilet often, passes small amounts and strains, mucus in the stool?",
+    "uz": "Tez-tez tashqariga chiqib, oz-ozdan kuchanib qiladimi, najasda shilimshiq bormi?"
    },
    "short": {
     "ru": "тужится, слизь",
-    "en": "straining, mucus"
+    "en": "straining, mucus",
+    "uz": "kuchanish, shilimshiq"
    },
    "kind": "binary"
   },
   "others_sick": {
    "text": {
     "ru": "Другие собаки дома или те, с кем она общается, тоже болеют?",
-    "en": "Are other dogs at home, or dogs it meets, also sick?"
+    "en": "Are other dogs at home, or dogs it meets, also sick?",
+    "uz": "Uydagi yoki it uchrashadigan boshqa itlar ham kasalmi?"
    },
    "short": {
     "ru": "другие собаки болеют",
-    "en": "other dogs sick"
+    "en": "other dogs sick",
+    "uz": "boshqa itlar kasal"
    },
    "kind": "binary"
   }
@@ -514,16 +585,19 @@
    "id": "dietary",
    "name": {
     "ru": "Съела что-то не то (пищевое расстройство)",
-    "en": "Ate something it shouldn't (dietary upset)"
+    "en": "Ate something it shouldn't (dietary upset)",
+    "uz": "Yaramaydigan narsa yegan (ovqatdan buzilish)"
    },
    "prior": 0.25,
    "confirm": {
     "ru": "Осмотр и пальпация живота; если не проходит, анализ кала и рентген.",
-    "en": "Exam and feeling the belly; if it doesn't pass, a stool test and an X-ray."
+    "en": "Exam and feeling the belly; if it doesn't pass, a stool test and an X-ray.",
+    "uz": "Ko‘rik va qorinni paypaslash; o‘tmasa, najas tahlili va rentgen."
    },
    "home": {
     "ru": "Давайте воду маленькими порциями часто. 1–2 дня кормите мало и часто простой едой (варёная курица без кожи и рис), потом постепенно возвращайте обычный корм. Не давайте лекарства людей. Если за 24 часа не лучше или появились опасные признаки, к врачу.",
-    "en": "Give small amounts of water often. For 1–2 days feed small, frequent meals of plain food (boiled skinless chicken and rice), then go back to the usual food gradually. Don't give human medicines. If not better in 24 hours, or danger signs appear, see a vet."
+    "en": "Give small amounts of water often. For 1–2 days feed small, frequent meals of plain food (boiled skinless chicken and rice), then go back to the usual food gradually. Don't give human medicines. If not better in 24 hours, or danger signs appear, see a vet.",
+    "uz": "Suvni oz-ozdan tez-tez bering. 1–2 kun yengil ovqatni (qaynatilgan terisiz tovuq va guruch) kam-kamdan tez-tez bering, keyin asta-sekin odatdagi yemga qayting. Odamlar uchun dori bermang. 24 soatda yaxshilanmasa yoki xavfli belgilar paydo bo‘lsa, veterinarga ko‘rsating."
    },
    "p": {
     "age_class": {
@@ -600,16 +674,19 @@
    "id": "food_change",
    "name": {
     "ru": "Резкая смена корма или новые лакомства",
-    "en": "Sudden food change or new treats"
+    "en": "Sudden food change or new treats",
+    "uz": "Yemni keskin almashtirish yoki yangi shirinliklar"
    },
    "prior": 0.1,
    "confirm": {
     "ru": "Осмотр; спросит, какой корм и как меняли.",
-    "en": "Exam; will ask which food and how it was changed."
+    "en": "Exam; will ask which food and how it was changed.",
+    "uz": "Ko‘rik; qaysi yem bo‘lgani va qanday almashtirilganini so‘raydi."
    },
    "home": {
     "ru": "Вернитесь к прежнему корму. Новый корм вводите за 7–10 дней, понемногу смешивая со старым. Вода маленькими порциями.",
-    "en": "Go back to the old food. Switch to a new food over 7–10 days, mixing a little more of it in each day. Small amounts of water often."
+    "en": "Go back to the old food. Switch to a new food over 7–10 days, mixing a little more of it in each day. Small amounts of water often.",
+    "uz": "Eski yemga qayting. Yangi yemga 7–10 kunda o‘ting, har kuni uni biroz ko‘proq qo‘shing. Suvni oz-ozdan tez-tez bering."
    },
    "p": {
     "age_class": {
@@ -685,16 +762,19 @@
    "id": "stress_colitis",
    "name": {
     "ru": "Стрессовый колит (воспаление толстой кишки)",
-    "en": "Stress colitis (inflamed large bowel)"
+    "en": "Stress colitis (inflamed large bowel)",
+    "uz": "Stress koliti (yo‘g‘on ichak yallig‘lanishi)"
    },
    "prior": 0.1,
    "confirm": {
     "ru": "Осмотр, анализ кала, чтобы исключить паразитов.",
-    "en": "Exam and a stool test to rule out parasites."
+    "en": "Exam and a stool test to rule out parasites.",
+    "uz": "Ko‘rik va parazitlar yo‘qligini tekshirish uchun najas tahlili."
    },
    "home": {
     "ru": "Спокойный режим, простая еда маленькими порциями, вода. Обычно проходит за 1–3 дня. Если кровь становится обильной или собака вялая, к врачу.",
-    "en": "Keep things calm, small meals of plain food, water. It usually passes in 1–3 days. If the blood becomes heavy or the dog is lethargic, see a vet."
+    "en": "Keep things calm, small meals of plain food, water. It usually passes in 1–3 days. If the blood becomes heavy or the dog is lethargic, see a vet.",
+    "uz": "Tinchlik, yengil ovqat kam-kamdan, suv. Odatda 1–3 kunda o‘tadi. Qon ko‘paysa yoki it lanj bo‘lsa, veterinarga ko‘rsating."
    },
    "p": {
     "age_class": {
@@ -770,16 +850,19 @@
    "id": "parasites",
    "name": {
     "ru": "Глисты или лямблии",
-    "en": "Worms or Giardia"
+    "en": "Worms or Giardia",
+    "uz": "Gijja yoki lyambliya"
    },
    "prior": 0.1,
    "confirm": {
     "ru": "Анализ кала (иногда несколько раз), тест на лямблии.",
-    "en": "Stool test (sometimes several times), a Giardia test."
+    "en": "Stool test (sometimes several times), a Giardia test.",
+    "uz": "Najas tahlili (ba’zan bir necha marta), lyambliya testi."
    },
    "home": {
     "ru": "Отнесите врачу свежий образец кала. Убирайте за собакой сразу и мойте руки: некоторые глисты передаются людям. Препарат и дозу выберет врач.",
-    "en": "Bring a fresh stool sample to the vet. Pick up stool right away and wash your hands: some worms can pass to people. The vet will choose the medicine and dose."
+    "en": "Bring a fresh stool sample to the vet. Pick up stool right away and wash your hands: some worms can pass to people. The vet will choose the medicine and dose.",
+    "uz": "Veterinarga yangi najas namunasini olib boring. Najasni darhol yig‘ishtiring va qo‘lingizni yuving: ayrim gijjalar odamga yuqadi. Dori va dozani veterinar tanlaydi."
    },
    "p": {
     "age_class": {
@@ -856,16 +939,19 @@
    "id": "chronic_gi",
    "name": {
     "ru": "Хроническая болезнь кишечника (непереносимость корма, ВЗК)",
-    "en": "Chronic bowel disease (food intolerance, IBD)"
+    "en": "Chronic bowel disease (food intolerance, IBD)",
+    "uz": "Surunkali ichak kasalligi (yemni ko‘tara olmaslik, IBD)"
    },
    "prior": 0.08,
    "confirm": {
     "ru": "Анализы кала и крови, диета-проба, иногда УЗИ или эндоскопия.",
-    "en": "Stool and blood tests, a diet trial, sometimes ultrasound or endoscopy."
+    "en": "Stool and blood tests, a diet trial, sometimes ultrasound or endoscopy.",
+    "uz": "Najas va qon tahlillari, sinov parhezi, ba’zan UTT (UZI) yoki endoskopiya."
    },
    "home": {
     "ru": "Записывайте, что собака ест и когда бывает понос или рвота. Не меняйте корм часто. Покажите записи врачу.",
-    "en": "Write down what the dog eats and when the vomiting or diarrhea happens. Don't change foods often. Show the notes to the vet."
+    "en": "Write down what the dog eats and when the vomiting or diarrhea happens. Don't change foods often. Show the notes to the vet.",
+    "uz": "It nima yegani va qachon qusgani yoki ichi ketganini yozib boring. Yemni tez-tez almashtirmang. Yozuvlarni veterinarga ko‘rsating."
    },
    "p": {
     "age_class": {
@@ -941,16 +1027,19 @@
    "id": "parvo",
    "name": {
     "ru": "Парвовирус",
-    "en": "Parvovirus"
+    "en": "Parvovirus",
+    "uz": "Parvovirus"
    },
    "prior": 0.04,
    "confirm": {
     "ru": "Экспресс-тест на парвовирус из кала, анализ крови.",
-    "en": "A quick parvovirus test from stool, a blood test."
+    "en": "A quick parvovirus test from stool, a blood test.",
+    "uz": "Najasdan tezkor parvovirus testi, qon tahlili."
    },
    "home": {
     "ru": "Сегодня к врачу, как можно раньше. Позвоните заранее: это заразно для других собак. Не кормите насильно и не давайте лекарства.",
-    "en": "See a vet today, as early as possible. Call ahead: it is contagious to other dogs. Don't force food or give medicines."
+    "en": "See a vet today, as early as possible. Call ahead: it is contagious to other dogs. Don't force food or give medicines.",
+    "uz": "Bugun, iloji boricha tezroq veterinarga ko‘rsating. Oldindan qo‘ng‘iroq qiling: bu boshqa itlarga yuqadi. Zo‘rlab ovqat yedirmang va dori bermang."
    },
    "p": {
     "age_class": {
@@ -1026,16 +1115,19 @@
    "id": "foreign_body",
    "name": {
     "ru": "Проглоченный предмет (непроходимость)",
-    "en": "Swallowed object (blockage)"
+    "en": "Swallowed object (blockage)",
+    "uz": "Yutilgan narsa (ichak tiqilishi)"
    },
    "prior": 0.05,
    "confirm": {
     "ru": "Рентген или УЗИ живота.",
-    "en": "X-ray or ultrasound of the belly."
+    "en": "X-ray or ultrasound of the belly.",
+    "uz": "Qorinni rentgen yoki UTT (UZI) qilish."
    },
    "home": {
     "ru": "Не вызывайте рвоту и не давайте слабительное без врача. Не кормите. Возьмите с собой такой же предмет или его остатки, если есть.",
-    "en": "Don't make the dog vomit or give laxatives without a vet. Don't feed. Bring a similar object or what is left of it, if you have it."
+    "en": "Don't make the dog vomit or give laxatives without a vet. Don't feed. Bring a similar object or what is left of it, if you have it.",
+    "uz": "Veterinarsiz itni qustirmang va surgi bermang. Ovqat bermang. Bo‘lsa, o‘xshash narsani yoki uning qolganini olib boring."
    },
    "p": {
     "age_class": {
@@ -1111,16 +1203,19 @@
    "id": "poisoning",
    "name": {
     "ru": "Отравление",
-    "en": "Poisoning"
+    "en": "Poisoning",
+    "uz": "Zaharlanish"
    },
    "prior": 0.04,
    "confirm": {
     "ru": "Осмотр, анализы крови; лечение зависит от вещества.",
-    "en": "Exam and blood tests; treatment depends on the substance."
+    "en": "Exam and blood tests; treatment depends on the substance.",
+    "uz": "Ko‘rik va qon tahlillari; davolash qaysi modda ekaniga bog‘liq."
    },
    "home": {
     "ru": "Звоните врачу сейчас. Возьмите упаковку. Не вызывайте рвоту сами, если врач не сказал. Проверьте вкладку «Съел что-то?».",
-    "en": "Call a vet now. Bring the package. Don't make the dog vomit unless a vet tells you to. Check the “Ate something?” tab."
+    "en": "Call a vet now. Bring the package. Don't make the dog vomit unless a vet tells you to. Check the “Ate something?” tab.",
+    "uz": "Hozir veterinarga qo‘ng‘iroq qiling. Qutisini olib boring. Veterinar aytmasa, itni qustirmang. “Nimadir yedimi?” bo‘limida tekshiring."
    },
    "p": {
     "age_class": {
@@ -1196,16 +1291,19 @@
    "id": "pancreatitis",
    "name": {
     "ru": "Панкреатит (воспаление поджелудочной)",
-    "en": "Pancreatitis"
+    "en": "Pancreatitis",
+    "uz": "Pankreatit"
    },
    "prior": 0.05,
    "confirm": {
     "ru": "Анализ крови (тест на липазу), УЗИ живота.",
-    "en": "Blood test (pancreatic lipase), belly ultrasound."
+    "en": "Blood test (pancreatic lipase), belly ultrasound.",
+    "uz": "Qon tahlili (pankreatik lipaza), qorin UTTsi (UZI)."
    },
    "home": {
     "ru": "К врачу сегодня. Не давайте жирное и лакомства. Вода маленькими порциями, если не рвёт.",
-    "en": "See a vet today. No fatty food or treats. Small amounts of water if not vomiting."
+    "en": "See a vet today. No fatty food or treats. Small amounts of water if not vomiting.",
+    "uz": "Bugun veterinarga ko‘rsating. Yog‘li ovqat va shirinlik bermang. Qusmayotgan bo‘lsa, suvni oz-ozdan bering."
    },
    "p": {
     "age_class": {
@@ -1281,16 +1379,19 @@
    "id": "hge",
    "name": {
     "ru": "Острый геморрагический понос (ГЭ)",
-    "en": "Acute hemorrhagic diarrhea (HGE)"
+    "en": "Acute hemorrhagic diarrhea (HGE)",
+    "uz": "O‘tkir qonli ich ketishi (HGE)"
    },
    "prior": 0.04,
    "confirm": {
     "ru": "Анализ крови (гематокрит), осмотр; часто нужна капельница.",
-    "en": "Blood test (packed cell volume) and exam; often needs a drip."
+    "en": "Blood test (packed cell volume) and exam; often needs a drip.",
+    "uz": "Qon tahlili (gematokrit) va ko‘rik; ko‘pincha tomchi dori (kapelnitsa) kerak bo‘ladi."
    },
    "home": {
     "ru": "К врачу сегодня: при таком поносе собака быстро теряет воду. Не давайте лекарства людей.",
-    "en": "See a vet today: with this kind of diarrhea a dog loses water fast. Don't give human medicines."
+    "en": "See a vet today: with this kind of diarrhea a dog loses water fast. Don't give human medicines.",
+    "uz": "Bugun veterinarga ko‘rsating: bunday ich ketishida it tez suvsizlanadi. Odamlar uchun dori bermang."
    },
    "p": {
     "age_class": {
@@ -1366,16 +1467,19 @@
    "id": "gdv",
    "name": {
     "ru": "Вздутие и заворот желудка",
-    "en": "Bloat and twisted stomach (GDV)"
+    "en": "Bloat and twisted stomach (GDV)",
+    "uz": "Oshqozonning damlab buralishi (GDV)"
    },
    "prior": 0.01,
    "confirm": {
     "ru": "Рентген живота; это неотложная операция.",
-    "en": "Belly X-ray; it needs emergency surgery."
+    "en": "Belly X-ray; it needs emergency surgery.",
+    "uz": "Qorin rentgeni; shoshilinch operatsiya kerak."
    },
    "home": {
     "ru": "Сразу к врачу, без ожидания. Не кормите и не поите. Позвоните в клинику по дороге.",
-    "en": "Go to a vet immediately, don't wait. No food or water. Call the clinic on the way."
+    "en": "Go to a vet immediately, don't wait. No food or water. Call the clinic on the way.",
+    "uz": "Darhol veterinarga boring, kutmang. Ovqat ham, suv ham bermang. Yo‘lda klinikaga qo‘ng‘iroq qiling."
    },
    "p": {
     "age_class": {
@@ -1451,16 +1555,19 @@
    "id": "organ",
    "name": {
     "ru": "Болезнь другого органа (почки, печень)",
-    "en": "Illness of another organ (kidneys, liver)"
+    "en": "Illness of another organ (kidneys, liver)",
+    "uz": "Boshqa a’zo kasalligi (buyrak, jigar)"
    },
    "prior": 0.05,
    "confirm": {
     "ru": "Анализы крови и мочи, УЗИ.",
-    "en": "Blood and urine tests, ultrasound."
+    "en": "Blood and urine tests, ultrasound.",
+    "uz": "Qon va siydik tahlili, UTT (UZI)."
    },
    "home": {
     "ru": "К врачу в ближайшие дни. Запишите, сколько собака пьёт и ест. Не меняйте корм резко.",
-    "en": "See a vet in the next few days. Note how much the dog drinks and eats. Don't change the food suddenly."
+    "en": "See a vet in the next few days. Note how much the dog drinks and eats. Don't change the food suddenly.",
+    "uz": "Yaqin kunlarda veterinarga ko‘rsating. It qancha suv ichib, qancha yeganini yozib boring. Yemni keskin almashtirmang."
    },
    "p": {
     "age_class": {
@@ -1536,7 +1643,8 @@
    "id": "other",
    "name": {
     "ru": "Другая причина (нет в этом модуле)",
-    "en": "Another cause (not in this module)"
+    "en": "Another cause (not in this module)",
+    "uz": "Boshqa sabab (bu modulda yo‘q)"
    },
    "prior": 0.09,
    "p": {

@@ -24,6 +24,18 @@ const TXT={
   clear:'Clear module results',noRes:'No results yet. Use Symptoms, Ate something? or Check, and the summary will appear here.'}};
 Object.assign(TXT.ru, {next: 'Ближайшие обработки', edit: 'Изменить', ready: 'Готово', none: 'не указано', nothing: 'Нет записей', full: 'Весь текст сводки', send: 'Скопировать для Telegram', okN: 'норма', noCheck: 'ничего не проверено', partOk: 'среди проверенного ничего тревожного'});
 Object.assign(TXT.en, {next: 'Next treatments', edit: 'Edit', ready: 'Done', none: 'not given', nothing: 'Nothing recorded', full: 'Full text of the summary', send: 'Copy for Telegram', okN: 'normal', noCheck: 'nothing was checked', partOk: 'nothing worrying among the items checked'});
+// Uzbek (Latin letters)
+TXT.uz = {tabs: ["Profil", "Veterinar uchun"], months: ["yan", "fev", "mar", "apr", "may", "iyn", "iyl", "avg", "sen", "okt", "noy", "dek"],
+  setDate: "sanani kiriting", overdue: "muddati o‘tgan", thisMonth: "shu oyda", until: "muddati: ", reminders: "Eslatmalar", remNote: "Oraliqlar taxminiy: aniq jadvalni veterinar belgilaydi va u dori turiga bog‘liq.", tips: "Maslahatlar",
+  profTitle: "It profili", profIntro: "Bir marta to‘ldiring. Sayt emlash va dorilarni eslatadi va maslahatlarni zotga moslaydi.",
+  name: "Laqabi", age: "Yoshi", kg: "Vazni, kg", breed: "Zot turi", local: "Ma’lumotlar faqat shu qurilmada saqlanadi.", kgErr: "Vazn 0,5 dan 100 kg gacha bo‘lishi kerak.",
+  date: "Sana", dog: "It", noKg: "vazni ko‘rsatilmagan", kgU: " kg", worryL: "Nima bezovta qilyapti", medsL: "Dorilar va yem",
+  symH: "Belgilar", result: "Natija", likely: "Nimaga o‘xshaydi", important: "Muhim", answers: "Egasining javoblari",
+  toxH: "Yegani", checkH: "Chek-ap", findings: "Topilmalar", noFindings: "xavotirli narsa yo‘q", notChecked: "tekshirilmagan",
+  vetTitle: "Veterinar uchun xulosa", vetIntro: "Klinikada ko‘rsatish yoki veterinarga Telegram orqali yuborish mumkin bo‘lgan bitta sahifa. Bo‘limlar natijalari bu yerga o‘zi qo‘shiladi.", worry: "Nima bezovta qilyapti va qaysi kundan beri", meds: "Dorilar, yem, odatdan tashqari yegan narsasi",
+  summary: "Xulosa", copy: "Matnni nusxalash", copied: "Nusxalandi.", copyFail: "Nusxalab bo‘lmadi: matnni qo‘lda belgilang.", copyManual: "Matnni qo‘lda belgilang.",
+  clear: "Bo‘limlar natijalarini tozalash", noRes: "Hozircha natija yo‘q. “Belgilar”, “Nimadir yedimi?” yoki “Chek-ap” bo‘limidan o‘ting, natija shu yerda paydo bo‘ladi.",
+  next: "Yaqin muolajalar", edit: "O‘zgartirish", ready: "Tayyor", none: "ko‘rsatilmagan", nothing: "Yozuv yo‘q", full: "Xulosaning to‘liq matni", send: "Telegram uchun nusxalash", okN: "me’yorda", noCheck: "hech narsa tekshirilmagan", partOk: "tekshirilganlar orasida xavotirli narsa yo‘q"};
 let t, MN, V, P = null, S = {}, editing = null;
 const loadS = () => { S = Object.assign({name: '', age: 'adult', kg: '', breed: 'mid', vac: '', worm: '', tick: '', worry: '', meds: ''}, readStore(PROF_KEY)); };
 const save = () => writeStore(PROF_KEY, S);

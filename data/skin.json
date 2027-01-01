@@ -29,7 +29,8 @@
    ],
    "message": {
     "ru": "Наклон головы, потеря равновесия, отёк морды или глаза, вялость: это может быть глубокое воспаление уха, аллергическая реакция или общая болезнь. Если собаке тяжело дышать, поезжайте немедленно.",
-    "en": "Head tilt, loss of balance, swollen face or eye, lethargy: this may be a deep ear infection, an allergic reaction or a general illness. If the dog struggles to breathe, go immediately."
+    "en": "Head tilt, loss of balance, swollen face or eye, lethargy: this may be a deep ear infection, an allergic reaction or a general illness. If the dog struggles to breathe, go immediately.",
+    "uz": "Boshi qiyshaygan, muvozanati buzilgan, yuzi yoki ko‘zi shishgan, lanj: bu quloqning chuqur infeksiyasi, allergik reaksiya yoki umumiy kasallik bo‘lishi mumkin. It nafas olishga qiynalsa, darhol boring."
    }
   },
   {
@@ -42,7 +43,8 @@
    ],
    "message": {
     "ru": "Внезапно, одно ухо, сразу после травы: похоже на ость в ухе. Ничего не капайте, к врачу сегодня или завтра.",
-    "en": "Sudden, one ear, right after grass: looks like a grass seed in the ear. Don't put anything in; see a vet today or tomorrow."
+    "en": "Sudden, one ear, right after grass: looks like a grass seed in the ear. Don't put anything in; see a vet today or tomorrow.",
+    "uz": "Birdan, bir quloqda, o‘t orasidan keyin: quloqqa o‘t boshog‘i kirganga o‘xshaydi. Quloqqa hech narsa tomizmang; bugun yoki ertaga veterinarga ko‘rsating."
    }
   },
   {
@@ -54,7 +56,8 @@
    "all": [],
    "message": {
     "ru": "Зуд или сыпь у людей и других животных: причина может быть заразной (чесотка, лишай, клещи). Мойте руки и скажите об этом врачу.",
-    "en": "Itching or rash in people and other pets: the cause may be contagious (scabies, ringworm, mites). Wash your hands and tell the vet."
+    "en": "Itching or rash in people and other pets: the cause may be contagious (scabies, ringworm, mites). Wash your hands and tell the vet.",
+    "uz": "Odamlar va boshqa hayvonlarda ham qichishish yoki toshma: sababi yuqumli bo‘lishi mumkin (qo‘tir, temiratki, kanachalar). Qo‘lingizni yuving va veterinarga ayting."
    }
   },
   {
@@ -65,26 +68,31 @@
    ],
    "message": {
     "ru": "Щенок младше 3 недель: в этом возрасте состояние ухудшается за часы. К врачу сегодня, даже если признак кажется лёгким. По дороге держите щенка в тепле.",
-    "en": "A puppy under 3 weeks old can get worse within hours. See a vet today, even if the sign looks mild. Keep the puppy warm on the way."
+    "en": "A puppy under 3 weeks old can get worse within hours. See a vet today, even if the sign looks mild. Keep the puppy warm on the way.",
+    "uz": "3 haftaga to‘lmagan kuchukchaning ahvoli bir necha soatda yomonlashishi mumkin. Belgi yengil ko‘rinsa ham, bugun veterinarga ko‘rsating. Yo‘lda kuchukchani issiq tuting."
    }
   }
  ],
  "heads": {
   "urgent": {
    "ru": "СРОЧНО: нужен осмотр ветеринара сегодня.",
-   "en": "URGENT: the dog needs a vet exam today."
+   "en": "URGENT: the dog needs a vet exam today.",
+   "uz": "SHOSHILINCH: itni bugun veterinar ko‘rishi kerak."
   },
   "check": {
    "ru": "Не экстренно. Покажите собаку врачу в ближайшие дни.",
-   "en": "Not an emergency. Take the dog to a vet in the next few days."
+   "en": "Not an emergency. Take the dog to a vet in the next few days.",
+   "uz": "Shoshilinch emas. Itni yaqin kunlarda veterinarga ko‘rsating."
   },
   "emergency": {
    "ru": "ЭКСТРЕННО: поезжайте к ветеринару сейчас.",
-   "en": "EMERGENCY: go to a vet now."
+   "en": "EMERGENCY: go to a vet now.",
+   "uz": "O‘TA SHOSHILINCH: hozir veterinarga olib boring."
   },
   "watch": {
    "ru": "Срочных признаков нет.",
-   "en": "No urgent signs."
+   "en": "No urgent signs.",
+   "uz": "Shoshilinch belgilar yo‘q."
   }
  },
  "clusters": {},
@@ -92,7 +100,8 @@
   "age_class": {
    "text": {
     "ru": "Возраст",
-    "en": "Age"
+    "en": "Age",
+    "uz": "Yoshi"
    },
    "mode": "auto",
    "kind": "categorical",
@@ -106,11 +115,13 @@
   "danger": {
    "text": {
     "ru": "Есть ли что-то из этого: голова наклонена набок или собака теряет равновесие; внезапно опухла морда или губы; опух или закрылся глаз; собака вялая и не ест?",
-    "en": "Do you see any of these: head tilted or loss of balance; sudden swelling of the face or lips; a swollen or closed eye; the dog is lethargic and not eating?"
+    "en": "Do you see any of these: head tilted or loss of balance; sudden swelling of the face or lips; a swollen or closed eye; the dog is lethargic and not eating?",
+    "uz": "Quyidagilardan biri bormi: boshi qiyshaygan yoki muvozanati buzilgan; yuzi yoki lablari birdan shishgan; ko‘zi shishgan yoki yumilgan; it lanj va yemayapti?"
    },
    "short": {
     "ru": "опасные признаки",
-    "en": "danger signs"
+    "en": "danger signs",
+    "uz": "xavfli belgilar"
    },
    "kind": "binary",
    "mode": "visual"
@@ -118,11 +129,13 @@
   "itch": {
    "text": {
     "ru": "Собака часто чешется, вылизывается или грызёт кожу?",
-    "en": "Does the dog often scratch, lick or chew its skin?"
+    "en": "Does the dog often scratch, lick or chew its skin?",
+    "uz": "It terisini tez-tez qashiydimi, yalaydimi yoki tishlaydimi?"
    },
    "short": {
     "ru": "частый зуд",
-    "en": "frequent itching"
+    "en": "frequent itching",
+    "uz": "tez-tez qichishish"
    },
    "kind": "binary",
    "mode": "visual"
@@ -130,41 +143,50 @@
   "location": {
    "text": {
     "ru": "Где проблема заметнее всего?",
-    "en": "Where is the problem most visible?"
+    "en": "Where is the problem most visible?",
+    "uz": "Muammo eng ko‘p qayerda ko‘rinadi?"
    },
    "short": {
     "ru": "место",
-    "en": "location"
+    "en": "location",
+    "uz": "joyi"
    },
    "kind": "categorical",
    "options": {
     "rump": {
      "ru": "Спина у хвоста, задние лапы",
-     "en": "Lower back near the tail, hind legs"
+     "en": "Lower back near the tail, hind legs",
+     "uz": "Bel, dum yoni, orqa oyoqlar"
     },
     "paws_face": {
      "ru": "Лапы, морда, подмышки, живот",
-     "en": "Paws, face, armpits, belly"
+     "en": "Paws, face, armpits, belly",
+     "uz": "Panjalar, yuz, qo‘ltiq, qorin"
     },
     "ears_elbows": {
      "ru": "Края ушей, локти, грудь",
-     "en": "Ear edges, elbows, chest"
+     "en": "Ear edges, elbows, chest",
+     "uz": "Quloq chetlari, tirsaklar, ko‘krak"
     },
     "one_spot": {
      "ru": "Одно место",
-     "en": "One spot"
+     "en": "One spot",
+     "uz": "Bitta joyda"
     },
     "eyes_face": {
      "ru": "Вокруг глаз и рта",
-     "en": "Around the eyes and mouth"
+     "en": "Around the eyes and mouth",
+     "uz": "Ko‘z va og‘iz atrofida"
     },
     "flanks": {
      "ru": "Бока, одинаково с двух сторон",
-     "en": "Flanks, the same on both sides"
+     "en": "Flanks, the same on both sides",
+     "uz": "Biqinlar, ikkala tomonda bir xil"
     },
     "ears_only": {
      "ru": "Только уши, кожа в порядке",
-     "en": "Only the ears, skin is fine"
+     "en": "Only the ears, skin is fine",
+     "uz": "Faqat quloqlar, terisi toza"
     }
    },
    "mode": "visual"
@@ -172,11 +194,13 @@
   "head_shake": {
    "text": {
     "ru": "Трясёт головой или чешет ухо лапой?",
-    "en": "Shakes its head or scratches an ear with a paw?"
+    "en": "Shakes its head or scratches an ear with a paw?",
+    "uz": "Boshini silkitadimi yoki qulog‘ini panjasi bilan qashiydimi?"
    },
    "short": {
     "ru": "трясёт головой",
-    "en": "head shaking"
+    "en": "head shaking",
+    "uz": "boshini silkitadi"
    },
    "kind": "binary",
    "mode": "visual"
@@ -184,11 +208,13 @@
   "one_ear": {
    "text": {
     "ru": "Беспокоит только одно ухо?",
-    "en": "Only one ear is affected?"
+    "en": "Only one ear is affected?",
+    "uz": "Faqat bitta quloqdami?"
    },
    "short": {
     "ru": "одно ухо",
-    "en": "one ear"
+    "en": "one ear",
+    "uz": "bitta quloq"
    },
    "kind": "binary",
    "parent": "head_shake",
@@ -197,11 +223,13 @@
   "sudden_grass": {
    "text": {
     "ru": "Началось внезапно, сразу после прогулки в высокой или сухой траве?",
-    "en": "Did it start suddenly, right after a walk in tall or dry grass?"
+    "en": "Did it start suddenly, right after a walk in tall or dry grass?",
+    "uz": "Bu baland yoki quruq o‘tda sayr qilgandan keyin birdan boshlandimi?"
    },
    "short": {
     "ru": "внезапно после травы",
-    "en": "sudden after grass"
+    "en": "sudden after grass",
+    "uz": "o‘tdan keyin birdan"
    },
    "kind": "binary",
    "parent": "head_shake",
@@ -210,11 +238,13 @@
   "ear_dark": {
    "text": {
     "ru": "В ухе тёмные сухие крошки, похожие на молотый кофе?",
-    "en": "Dark dry crumbs in the ear that look like coffee grounds?"
+    "en": "Dark dry crumbs in the ear that look like coffee grounds?",
+    "uz": "Quloqda kofe quyqasiga o‘xshash quruq qora ushoqlar bormi?"
    },
    "short": {
     "ru": "«кофейные» крошки в ухе",
-    "en": "“coffee ground” crumbs in the ear"
+    "en": "“coffee ground” crumbs in the ear",
+    "uz": "quloqda “kofe quyqasi”ga o‘xshash ushoq"
    },
    "kind": "binary",
    "parent": "head_shake",
@@ -223,11 +253,13 @@
   "ear_smell": {
    "text": {
     "ru": "Из уха неприятный запах или влажные жёлтые или коричневые выделения?",
-    "en": "Bad smell from the ear, or moist yellow or brown discharge?"
+    "en": "Bad smell from the ear, or moist yellow or brown discharge?",
+    "uz": "Quloqdan yomon hid yoki nam sariq yoxud jigarrang ajralma keladimi?"
    },
    "short": {
     "ru": "запах или выделения из уха",
-    "en": "ear smell or discharge"
+    "en": "ear smell or discharge",
+    "uz": "quloqdan hid yoki ajralma"
    },
    "kind": "binary",
    "parent": "head_shake",
@@ -236,11 +268,13 @@
   "fleas_seen": {
    "text": {
     "ru": "Видели блох или чёрные крупинки в шерсти? (На мокрой салфетке крупинки краснеют.)",
-    "en": "Have you seen fleas or black specks in the coat? (On a wet tissue the specks turn red.)"
+    "en": "Have you seen fleas or black specks in the coat? (On a wet tissue the specks turn red.)",
+    "uz": "Junida burga yoki qora donachalar ko‘rdingizmi? (Nam salfetkada donachalar qizaradi.)"
    },
    "short": {
     "ru": "блохи или «блошиная грязь»",
-    "en": "fleas or “flea dirt”"
+    "en": "fleas or “flea dirt”",
+    "uz": "burga yoki uning izi"
    },
    "kind": "binary",
    "mode": "visual"
@@ -248,11 +282,13 @@
   "flea_prev": {
    "text": {
     "ru": "Вы обрабатываете собаку от блох каждый месяц?",
-    "en": "Do you treat the dog for fleas every month?"
+    "en": "Do you treat the dog for fleas every month?",
+    "uz": "Itga har oy burgaga qarshi vosita ishlatasizmi?"
    },
    "short": {
     "ru": "регулярная обработка от блох",
-    "en": "regular flea treatment"
+    "en": "regular flea treatment",
+    "uz": "burgaga qarshi muntazam vosita"
    },
    "kind": "binary",
    "mode": "visual"
@@ -260,11 +296,13 @@
   "night_itch": {
    "text": {
     "ru": "Зуд очень сильный: чешется даже ночью и прерывает еду?",
-    "en": "Is the itching very strong: scratching even at night and interrupting meals?"
+    "en": "Is the itching very strong: scratching even at night and interrupting meals?",
+    "uz": "Qichishish juda kuchlimi: kechasi ham qashinadi, ovqatdan ham chalg‘iydi?"
    },
    "short": {
     "ru": "очень сильный зуд",
-    "en": "very strong itching"
+    "en": "very strong itching",
+    "uz": "juda kuchli qichishish"
    },
    "kind": "binary",
    "mode": "visual"
@@ -272,11 +310,13 @@
   "seasonal": {
    "text": {
     "ru": "Зуд сильнее в определённое время года (весна или лето)?",
-    "en": "Is the itching worse at a certain time of year (spring or summer)?"
+    "en": "Is the itching worse at a certain time of year (spring or summer)?",
+    "uz": "Qichishish yilning ma’lum paytida (bahor yoki yozda) kuchayadimi?"
    },
    "short": {
     "ru": "сезонность",
-    "en": "seasonal"
+    "en": "seasonal",
+    "uz": "mavsumiy"
    },
    "kind": "binary",
    "mode": "visual"
@@ -284,11 +324,13 @@
   "gi_signs": {
    "text": {
     "ru": "Также часто мягкий стул, газы или стул больше 3 раз в день?",
-    "en": "Also often soft stool, gas or stool more than 3 times a day?"
+    "en": "Also often soft stool, gas or stool more than 3 times a day?",
+    "uz": "Najasi ham tez-tez yumshoqmi, dam bo‘ladimi yoki kuniga 3 martadan ko‘pmi?"
    },
    "short": {
     "ru": "проблемы со стулом",
-    "en": "stool problems"
+    "en": "stool problems",
+    "uz": "najas muammosi"
    },
    "kind": "binary",
    "mode": "visual"
@@ -296,11 +338,13 @@
   "moist_patch": {
    "text": {
     "ru": "Внезапно появилось влажное, красное, мокнущее пятно, которое быстро растёт?",
-    "en": "Did a moist, red, oozing patch appear suddenly and grow fast?"
+    "en": "Did a moist, red, oozing patch appear suddenly and grow fast?",
+    "uz": "Nam, qizil, suv chiqib turadigan dog‘ birdan paydo bo‘lib, tez kattalashdimi?"
    },
    "short": {
     "ru": "мокнущее пятно",
-    "en": "oozing patch"
+    "en": "oozing patch",
+    "uz": "suv chiqadigan dog‘"
    },
    "kind": "binary",
    "mode": "visual"
@@ -308,11 +352,13 @@
   "round_patches": {
    "text": {
     "ru": "Есть круглые пятна без шерсти с шелушением?",
-    "en": "Are there round hairless patches with flaking?"
+    "en": "Are there round hairless patches with flaking?",
+    "uz": "Po‘st tashlaydigan dumaloq junsiz joylar bormi?"
    },
    "short": {
     "ru": "круглые лысые пятна",
-    "en": "round bald patches"
+    "en": "round bald patches",
+    "uz": "dumaloq junsiz joylar"
    },
    "kind": "binary",
    "mode": "visual"
@@ -320,11 +366,13 @@
   "pustules": {
    "text": {
     "ru": "На коже гнойнички, корочки или «прыщики»?",
-    "en": "Pustules, crusts or “pimples” on the skin?"
+    "en": "Pustules, crusts or “pimples” on the skin?",
+    "uz": "Terida yiringcha, qaloq yoki “husnbuzar”lar bormi?"
    },
    "short": {
     "ru": "гнойнички или корочки",
-    "en": "pustules or crusts"
+    "en": "pustules or crusts",
+    "uz": "yiringcha yoki qaloq"
    },
    "kind": "binary",
    "mode": "visual"
@@ -332,11 +380,13 @@
   "people_itch": {
    "text": {
     "ru": "У людей или других животных в доме тоже появились сыпь или зуд?",
-    "en": "Do people or other pets at home also have a rash or itching?"
+    "en": "Do people or other pets at home also have a rash or itching?",
+    "uz": "Uydagi odamlar yoki boshqa hayvonlarda ham toshma yoki qichishish bormi?"
    },
    "short": {
     "ru": "зуд или сыпь у других",
-    "en": "itch or rash in others"
+    "en": "itch or rash in others",
+    "uz": "boshqalarda ham qichishish"
    },
    "kind": "binary",
    "mode": "visual"
@@ -344,11 +394,13 @@
   "hairloss_noitch": {
    "text": {
     "ru": "Шерсть редеет, но собака почти не чешется?",
-    "en": "The coat is thinning, but the dog hardly scratches?"
+    "en": "The coat is thinning, but the dog hardly scratches?",
+    "uz": "Juni siyraklashyaptiyu, lekin it deyarli qashinmaydimi?"
    },
    "short": {
     "ru": "облысение без зуда",
-    "en": "hair loss without itching"
+    "en": "hair loss without itching",
+    "uz": "qichishishsiz jun to‘kilishi"
    },
    "kind": "binary",
    "mode": "visual"
@@ -356,11 +408,13 @@
   "lethargy_gain": {
    "text": {
     "ru": "Собака стала вялой, набирает вес или ищет тепло?",
-    "en": "Has the dog become sluggish, gaining weight or seeking warmth?"
+    "en": "Has the dog become sluggish, gaining weight or seeking warmth?",
+    "uz": "It sustlashib, semirib qoldimi yoki issiq joy qidiradimi?"
    },
    "short": {
     "ru": "вялость и набор веса",
-    "en": "lethargy and weight gain"
+    "en": "lethargy and weight gain",
+    "uz": "sustlik va semirish"
    },
    "kind": "binary",
    "mode": "visual"
@@ -371,16 +425,19 @@
    "id": "flea_allergy",
    "name": {
     "ru": "Аллергия на блох (блошиный дерматит)",
-    "en": "Flea allergy (flea allergy dermatitis)"
+    "en": "Flea allergy (flea allergy dermatitis)",
+    "uz": "Burgaga allergiya (allergik dermatit)"
    },
    "prior": 0.14,
    "confirm": {
     "ru": "Осмотр шерсти и «блошиной грязи»; часто достаточно пробной обработки от блох.",
-    "en": "Checks the coat for “flea dirt”; often a trial flea treatment is enough."
+    "en": "Checks the coat for “flea dirt”; often a trial flea treatment is enough.",
+    "uz": "Junida burga izlarini tekshiradi; ko‘pincha burgaga qarshi sinov davosi yetarli."
    },
    "home": {
     "ru": "Обработайте от блох всех животных в доме средством, которое подобрал врач, и повторяйте каждый месяц. Постирайте лежанку в горячей воде. Даже одна блоха вызывает сильный зуд.",
-    "en": "Treat all pets in the home with a flea product your vet chose, and repeat monthly. Wash the bedding in hot water. Even one flea can cause strong itching."
+    "en": "Treat all pets in the home with a flea product your vet chose, and repeat monthly. Wash the bedding in hot water. Even one flea can cause strong itching.",
+    "uz": "Uydagi barcha hayvonlarga veterinar tanlagan burga vositasini ishlating va har oy takrorlang. To‘shaklarini issiq suvda yuving. Bitta burga ham kuchli qichishish keltirishi mumkin."
    },
    "p": {
     "age_class": {
@@ -447,16 +504,19 @@
    "id": "atopy",
    "name": {
     "ru": "Аллергия на пыльцу, пыль, клещей дома (атопия)",
-    "en": "Allergy to pollen, dust, house dust mites (atopy)"
+    "en": "Allergy to pollen, dust, house dust mites (atopy)",
+    "uz": "Gulchang, chang va uy kanachalariga allergiya (atopiya)"
    },
    "prior": 0.14,
    "confirm": {
     "ru": "Врач сначала исключает блох, чесотку и пищевую аллергию; лечение подбирается надолго.",
-    "en": "The vet first rules out fleas, scabies and food allergy; treatment is long-term."
+    "en": "The vet first rules out fleas, scabies and food allergy; treatment is long-term.",
+    "uz": "Veterinar avval burga, qo‘tir va ovqat allergiyasi yo‘qligini tekshiradi; davolash uzoq davom etadi."
    },
    "home": {
     "ru": "После прогулки протирайте лапы и морду влажной тканью. Записывайте, когда зуд сильнее (сезон, место прогулки). Не давайте антигистаминные для людей без врача.",
-    "en": "Wipe paws and face with a damp cloth after walks. Note when itching is worse (season, walk location). Don't give human antihistamines without a vet."
+    "en": "Wipe paws and face with a damp cloth after walks. Note when itching is worse (season, walk location). Don't give human antihistamines without a vet.",
+    "uz": "Sayrdan keyin panja va yuzini nam mato bilan arting. Qichishish qachon kuchayishini yozib boring (fasl, sayr joyi). Veterinarsiz odamlar uchun allergiya dorisini bermang."
    },
    "p": {
     "age_class": {
@@ -524,16 +584,19 @@
    "id": "food_allergy",
    "name": {
     "ru": "Пищевая аллергия",
-    "en": "Food allergy"
+    "en": "Food allergy",
+    "uz": "Ovqat allergiyasi"
    },
    "prior": 0.08,
    "confirm": {
     "ru": "Строгая диета 8 недель по плану врача. Анализы крови на аллергию здесь ненадёжны.",
-    "en": "A strict 8-week elimination diet planned by the vet. Blood allergy tests are unreliable here."
+    "en": "A strict 8-week elimination diet planned by the vet. Blood allergy tests are unreliable here.",
+    "uz": "Veterinar tuzgan 8 haftalik qat’iy parhez. Allergiyaga qon testlari bu yerda ishonchsiz."
    },
    "home": {
     "ru": "Не меняйте корм много раз подряд сами: это мешает найти причину. Запишите всё, что собака ест, включая лакомства и еду со стола.",
-    "en": "Don't keep switching food on your own: it hides the cause. Write down everything the dog eats, including treats and table food."
+    "en": "Don't keep switching food on your own: it hides the cause. Write down everything the dog eats, including treats and table food.",
+    "uz": "Yemni o‘zingizcha qayta-qayta almashtirmang: bu sababni yashiradi. It yegan hamma narsani, shirinlik va dasturxondan berilganini ham yozib boring."
    },
    "p": {
     "age_class": {
@@ -601,16 +664,19 @@
    "id": "otitis",
    "name": {
     "ru": "Воспаление уха (наружный отит)",
-    "en": "Ear inflammation (otitis externa)"
+    "en": "Ear inflammation (otitis externa)",
+    "uz": "Quloq yallig‘lanishi (tashqi otit)"
    },
    "prior": 0.18,
    "confirm": {
     "ru": "Осмотр уха отоскопом и мазок из уха под микроскопом (бактерии или дрожжи).",
-    "en": "Looks in the ear with an otoscope and checks an ear swab under the microscope (bacteria or yeast)."
+    "en": "Looks in the ear with an otoscope and checks an ear swab under the microscope (bacteria or yeast).",
+    "uz": "Quloqni otoskop bilan ko‘radi va surtmani mikroskopda tekshiradi (bakteriya yoki achitqi zamburug‘i)."
    },
    "home": {
     "ru": "Ничего не капайте в ухо до осмотра: если барабанная перепонка повреждена, некоторые капли вредны. Не чистите глубоко ватными палочками.",
-    "en": "Don't put anything in the ear before the exam: if the eardrum is damaged, some drops are harmful. Don't clean deep with cotton buds."
+    "en": "Don't put anything in the ear before the exam: if the eardrum is damaged, some drops are harmful. Don't clean deep with cotton buds.",
+    "uz": "Ko‘rikdan oldin quloqqa hech narsa tomizmang: quloq pardasi shikastlangan bo‘lsa, ayrim tomchilar zararli. Paxta tayoqcha bilan chuqur tozalamang."
    },
    "p": {
     "age_class": {
@@ -678,16 +744,19 @@
    "id": "ear_mites",
    "name": {
     "ru": "Ушной клещ (отодектоз)",
-    "en": "Ear mites (otodectes)"
+    "en": "Ear mites (otodectes)",
+    "uz": "Quloq kanachasi (otodektoz)"
    },
    "prior": 0.05,
    "confirm": {
     "ru": "Врач видит клещей в мазке из уха за несколько минут.",
-    "en": "The vet can see mites in an ear swab within minutes."
+    "en": "The vet can see mites in an ear swab within minutes.",
+    "uz": "Veterinar kanachalarni quloq surtmasida bir necha daqiqada ko‘radi."
    },
    "home": {
     "ru": "Проверьте уши других собак и кошек в доме: клещ передаётся. Лечить нужно всех животных одновременно.",
-    "en": "Check the ears of other dogs and cats at home: mites spread. All animals must be treated at the same time."
+    "en": "Check the ears of other dogs and cats at home: mites spread. All animals must be treated at the same time.",
+    "uz": "Uydagi boshqa it va mushuklarning ham quloqlarini tekshiring: kanachalar yuqadi. Hamma hayvonni bir vaqtda davolash kerak."
    },
    "p": {
     "age_class": {
@@ -755,16 +824,19 @@
    "id": "sarcoptes",
    "name": {
     "ru": "Чесотка (саркоптоз)",
-    "en": "Scabies (sarcoptic mange)"
+    "en": "Scabies (sarcoptic mange)",
+    "uz": "Qo‘tir (sarkoptoz)"
    },
    "prior": 0.05,
    "confirm": {
     "ru": "Соскоб кожи. Клещей находят не всегда, поэтому врач может назначить пробное лечение.",
-    "en": "Skin scraping. Mites aren't always found, so the vet may prescribe trial treatment."
+    "en": "Skin scraping. Mites aren't always found, so the vet may prescribe trial treatment.",
+    "uz": "Teridan qirindi olish. Kanachalar har doim ham topilmaydi, shuning uchun veterinar sinov davosini buyurishi mumkin."
    },
    "home": {
     "ru": "Заразно для других собак и может вызывать зуд у людей. Держите собаку отдельно от других животных, постирайте лежанку.",
-    "en": "Contagious to other dogs and can make people itch. Keep the dog away from other animals and wash the bedding."
+    "en": "Contagious to other dogs and can make people itch. Keep the dog away from other animals and wash the bedding.",
+    "uz": "Boshqa itlarga yuqadi va odamlarda ham qichishish keltirishi mumkin. Itni boshqa hayvonlardan uzoq tuting va to‘shagini yuving."
    },
    "p": {
     "age_class": {
@@ -832,16 +904,19 @@
    "id": "hot_spot",
    "name": {
     "ru": "«Горячая точка» (острый мокнущий дерматит)",
-    "en": "“Hot spot” (acute moist dermatitis)"
+    "en": "“Hot spot” (acute moist dermatitis)",
+    "uz": "“Issiq dog‘” (o‘tkir namli dermatit)"
    },
    "prior": 0.07,
    "confirm": {
     "ru": "Осмотр; врач выстригает шерсть, назначает лечение и ищет причину (часто блохи или уши).",
-    "en": "Exam; the vet clips the fur, prescribes treatment and looks for the trigger (often fleas or ears)."
+    "en": "Exam; the vet clips the fur, prescribes treatment and looks for the trigger (often fleas or ears).",
+    "uz": "Ko‘rik; veterinar junni oladi, davo buyuradi va sababini qidiradi (ko‘pincha burga yoki quloq)."
    },
    "home": {
     "ru": "Не давайте лизать это место (воротник или футболка). Не мажьте мазями для людей. Пятно растёт быстро, к врачу в течение 1–2 дней.",
-    "en": "Don't let the dog lick the spot (cone or T-shirt). Don't use human ointments. The spot grows fast: see a vet within 1–2 days."
+    "en": "Don't let the dog lick the spot (cone or T-shirt). Don't use human ointments. The spot grows fast: see a vet within 1–2 days.",
+    "uz": "Itga dog‘ni yalatmang (himoya yoqasi yoki futbolka). Odamlar uchun malham ishlatmang. Dog‘ tez kattalashadi: 1–2 kun ichida veterinarga ko‘rsating."
    },
    "p": {
     "age_class": {
@@ -908,16 +983,19 @@
    "id": "ringworm",
    "name": {
     "ru": "Стригущий лишай (грибок)",
-    "en": "Ringworm (fungus)"
+    "en": "Ringworm (fungus)",
+    "uz": "Temiratki (zamburug‘)"
    },
    "prior": 0.04,
    "confirm": {
     "ru": "Лампа Вуда, посев или ПЦР шерсти.",
-    "en": "Wood's lamp, fungal culture or PCR of hairs."
+    "en": "Wood's lamp, fungal culture or PCR of hairs.",
+    "uz": "Vud lampasi, junni zamburug‘ga ekish yoki PZR tahlili."
    },
    "home": {
     "ru": "Заразно для людей, особенно детей. Мойте руки после контакта, пылесосьте, не пускайте собаку в кровать.",
-    "en": "Contagious to people, especially children. Wash hands after contact, vacuum, keep the dog off the bed."
+    "en": "Contagious to people, especially children. Wash hands after contact, vacuum, keep the dog off the bed.",
+    "uz": "Odamlarga, ayniqsa bolalarga yuqadi. Tekkandan keyin qo‘l yuving, changyutgich bilan tozalang, itni karavotga chiqarmang."
    },
    "p": {
     "age_class": {
@@ -984,16 +1062,19 @@
    "id": "demodex",
    "name": {
     "ru": "Демодекоз",
-    "en": "Demodex mange"
+    "en": "Demodex mange",
+    "uz": "Demodekoz (teri kanachasi)"
    },
    "prior": 0.04,
    "confirm": {
     "ru": "Глубокий соскоб кожи или исследование волосков.",
-    "en": "Deep skin scraping or hair examination."
+    "en": "Deep skin scraping or hair examination.",
+    "uz": "Teridan chuqur qirindi olish yoki junni tekshirish."
    },
    "home": {
     "ru": "Людям не передаётся. У щенков часто проходит сам, но форму болезни должен оценить врач.",
-    "en": "Not contagious to people. In puppies it often clears on its own, but a vet should assess the form."
+    "en": "Not contagious to people. In puppies it often clears on its own, but a vet should assess the form.",
+    "uz": "Odamga yuqmaydi. Kuchukchalarda ko‘pincha o‘zi o‘tib ketadi, lekin shaklini veterinar baholashi kerak."
    },
    "p": {
     "age_class": {
@@ -1061,16 +1142,19 @@
    "id": "pyoderma",
    "name": {
     "ru": "Бактериальная инфекция кожи (пиодермия)",
-    "en": "Bacterial skin infection (pyoderma)"
+    "en": "Bacterial skin infection (pyoderma)",
+    "uz": "Terining bakterial infeksiyasi (piodermiya)"
    },
    "prior": 0.07,
    "confirm": {
     "ru": "Мазок с кожи под микроскопом; врач ищет основную причину, часто это аллергия.",
-    "en": "Skin cytology under the microscope; the vet looks for the underlying cause, often allergy."
+    "en": "Skin cytology under the microscope; the vet looks for the underlying cause, often allergy.",
+    "uz": "Teri surtmasini mikroskopda ko‘rish; veterinar asosiy sababni qidiradi, ko‘pincha bu allergiya."
    },
    "home": {
     "ru": "Не выдавливайте гнойнички. Антибиотики давайте только по назначению врача.",
-    "en": "Don't squeeze the pustules. Give antibiotics only if a vet prescribes them."
+    "en": "Don't squeeze the pustules. Give antibiotics only if a vet prescribes them.",
+    "uz": "Yiringchalarni siqmang. Antibiotikni faqat veterinar buyursa bering."
    },
    "p": {
     "age_class": {
@@ -1137,16 +1221,19 @@
    "id": "hypothyroid",
    "name": {
     "ru": "Гормональная причина облысения (например, гипотиреоз)",
-    "en": "Hormonal hair loss (e.g. hypothyroidism)"
+    "en": "Hormonal hair loss (e.g. hypothyroidism)",
+    "uz": "Gormonal jun to‘kilishi (masalan, gipotireoz)"
    },
    "prior": 0.03,
    "confirm": {
     "ru": "Анализ крови на гормоны щитовидной железы.",
-    "en": "Blood test for thyroid hormones."
+    "en": "Blood test for thyroid hormones.",
+    "uz": "Qalqonsimon bez gormonlariga qon tahlili."
    },
    "home": {
     "ru": "Это не срочно, но само не пройдёт. Запишите, как меняются вес, активность и шерсть.",
-    "en": "Not urgent, but it won't go away on its own. Note changes in weight, energy and coat."
+    "en": "Not urgent, but it won't go away on its own. Note changes in weight, energy and coat.",
+    "uz": "Shoshilinch emas, lekin o‘zi o‘tib ketmaydi. Vazni, tetikligi va junidagi o‘zgarishlarni yozib boring."
    },
    "p": {
     "age_class": {
@@ -1214,16 +1301,19 @@
    "id": "foreign_body_ear",
    "name": {
     "ru": "Инородное тело в ухе (ость травы)",
-    "en": "Foreign body in the ear (grass seed)"
+    "en": "Foreign body in the ear (grass seed)",
+    "uz": "Quloqdagi begona narsa (o‘t boshog‘i)"
    },
    "prior": 0.03,
    "confirm": {
     "ru": "Осмотр отоскопом и извлечение, иногда под лёгким наркозом.",
-    "en": "Otoscope exam and removal, sometimes under light sedation."
+    "en": "Otoscope exam and removal, sometimes under light sedation.",
+    "uz": "Otoskop bilan ko‘rish va olib tashlash, ba’zan yengil tinchlantirish ostida."
    },
    "home": {
     "ru": "Не пытайтесь достать сами и ничего не капайте: ость может уйти глубже.",
-    "en": "Don't try to remove it yourself and don't put drops in: the seed can go deeper."
+    "en": "Don't try to remove it yourself and don't put drops in: the seed can go deeper.",
+    "uz": "O‘zingiz olishga urinmang va tomchi tomizmang: boshoq chuqurroq kirib ketishi mumkin."
    },
    "p": {
     "age_class": {
@@ -1290,16 +1380,19 @@
    "id": "other",
    "name": {
     "ru": "Другая причина (её нет в этом модуле)",
-    "en": "Another cause (not in this module)"
+    "en": "Another cause (not in this module)",
+    "uz": "Boshqa sabab (bu modulda yo‘q)"
    },
    "prior": 0.08,
    "confirm": {
     "ru": "Осмотр врача.",
-    "en": "Vet examination."
+    "en": "Vet examination.",
+    "uz": "Veterinar ko‘rigi."
    },
    "home": {
     "ru": "Запишите, когда началось и что менялось (корм, прогулки, средства).",
-    "en": "Write down when it started and what changed (food, walks, products)."
+    "en": "Write down when it started and what changed (food, walks, products).",
+    "uz": "Qachon boshlanganini va nima o‘zgarganini (yem, sayr, vositalar) yozib qo‘ying."
    },
    "p": {
     "age_class": {
